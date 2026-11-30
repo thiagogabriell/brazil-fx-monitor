@@ -16,6 +16,12 @@
 window.PAGE = (() => {
   let summary, statement, opsDoc, recent, visible = 30;
   let live = { auctions: [], scheduled: [], at: null, lastProbed: null };
+  // Checagem automática: 60 s quando tudo responde; se o site do BC falhar,
+  // o intervalo dobra até 5 min e volta a 60 s na primeira resposta boa.
+  // Com a aba escondida não consulta nada.
+  const AUTO_BASE_MS = 60 * 1000;
+  const AUTO_MAX_MS = 5 * 60 * 1000;
+  let auto = { intervalMs: AUTO_BASE_MS, nextAt: null, timer: null, ticker: null, running: false };
 
   const cents = (value) => BFX.usdCents(value);
   const plural = (count, one, many) =>
@@ -333,30 +339,39 @@ window.PAGE = (() => {
 
   /* ------------------------------------------------------------ ao vivo */
 
-  async function runRefresh(button) {
+  async function runRefresh(button, { automatic = false } = {}) {
     const status = document.getElementById('checked');
     const original = button.textContent;
+    if (auto.running) return;
+    auto.running = true;
+    let healthy = false;
     button.disabled = true;
     button.textContent = 'Consultando o BC…';
     try {
       const result = await BFXLive.refresh({
         lastCommunication: live.lastProbed || (recent && recent.last_communication_number) || null,
-        onProgress: (n) => { button.textContent = `Consultando o BC… (${n})`; }
+        onProgress: (n) => { button.textContent = `Consultando o BC… (${n})`; },
+        auto: automatic
       });
+      healthy = result.ok;
       live.lastProbed = result.lastProbed;
       live.at = new Date();
       live.auctions = result.auctions;
       live.scheduled = result.scheduled;
 
-      const newest = result.reserves[result.reserves.length - 1];
-      const block = summary.reserves.liquidity || summary.reserves.cash;
-      if (newest && block && newest.date > block.reference_date) {
-        block.current_usd = newest.valueUsd;
-        block.reference_date = newest.date;
-        const base = block.changes && block.changes['365'];
-        if (base && base.from_value) {
-          base.change = newest.valueUsd - base.from_value;
-          base.change_pct = ((newest.valueUsd - base.from_value) / base.from_value) * 100;
+      // Cada conceito recebe só a própria série; nunca caixa dentro de liquidez.
+      for (const concept of ['liquidity', 'cash']) {
+        const series = (result.reserves && result.reserves[concept]) || [];
+        const newest = series[series.length - 1];
+        const block = summary.reserves[concept];
+        if (newest && block && newest.date > block.reference_date) {
+          block.current_usd = newest.valueUsd;
+          block.reference_date = newest.date;
+          const base = block.changes && block.changes['365'];
+          if (base && base.from_value) {
+            base.change = newest.valueUsd - base.from_value;
+            base.change_pct = ((newest.valueUsd - base.from_value) / base.from_value) * 100;
+          }
         }
       }
 
@@ -372,7 +387,27 @@ window.PAGE = (() => {
     } finally {
       button.disabled = false;
       button.textContent = original;
+      auto.running = false;
+      scheduleAuto(healthy);
     }
+  }
+
+  function scheduleAuto(healthy) {
+    clearTimeout(auto.timer);
+    auto.intervalMs = healthy ? AUTO_BASE_MS : Math.min(auto.intervalMs * 2, AUTO_MAX_MS);
+    auto.nextAt = Date.now() + auto.intervalMs;
+    auto.timer = setTimeout(() => {
+      if (document.hidden) { auto.nextAt = null; return; }
+      runRefresh(document.getElementById('refresh'), { automatic: true });
+    }, auto.intervalMs);
+  }
+
+  function paintCountdown() {
+    const element = document.getElementById('next-check');
+    if (!element) return;
+    if (document.hidden || !auto.nextAt) { element.textContent = auto.nextAt ? '' : 'pausado com a aba escondida'; return; }
+    const seconds = Math.max(0, Math.round((auto.nextAt - Date.now()) / 1000));
+    element.textContent = auto.running ? 'consultando…' : `próxima consulta em ${seconds} s`;
   }
 
   function paintQuote(quote) {
@@ -436,6 +471,12 @@ window.PAGE = (() => {
     const refresh = document.getElementById('refresh');
     refresh.addEventListener('click', () => runRefresh(refresh));
     runRefresh(refresh);
+    auto.ticker = setInterval(paintCountdown, 1000);
+    document.addEventListener('visibilitychange', () => {
+      // Voltou para a aba: consulta na hora em vez de esperar o relógio.
+      if (!document.hidden && (!auto.nextAt || auto.nextAt <= Date.now())) runRefresh(refresh, { automatic: true });
+      paintCountdown();
+    });
 
     window.addEventListener('bfx:quote', (event) => paintQuote(event.detail));
     if (BFX.lastQuote()) paintQuote(BFX.lastQuote());

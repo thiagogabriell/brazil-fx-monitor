@@ -20,6 +20,8 @@ const BFXLive = (() => {
 
   const LOOKAHEAD = 10;   // quantos números vagos antes de desistir
   const MAX_PROBES = 30;  // teto de requisições por clique
+  const PACE_MS = 250;    // intervalo entre pedidos ao site do BC
+  const AUTO_LOOKAHEAD = 3; // na checagem automática, bastam 3 números vagos
 
   const MONTHS = {
     janeiro: 1, fevereiro: 2, 'março': 3, marco: 3, abril: 4, maio: 5,
@@ -138,16 +140,18 @@ const BFXLive = (() => {
    * a real answer. A request that never reaches the Banco Central is a
    * different thing and is counted apart, so the interface can say "não
    * consegui falar com o BC" instead of "não há nada novo". */
-  async function probe(fromNumber, onProgress) {
+  async function probe(fromNumber, onProgress, lookahead = LOOKAHEAD) {
     const found = [];
     let misses = 0;
     let probes = 0;
     let networkErrors = 0;
     let firstError = null;
     let number = fromNumber;
-    while (misses < LOOKAHEAD && probes < MAX_PROBES) {
+    while (misses < lookahead && probes < MAX_PROBES) {
       number += 1;
       probes += 1;
+      // Pausa curta entre pedidos: a consulta a cada minuto nunca vira rajada.
+      if (probes > 1) await new Promise((resolve) => setTimeout(resolve, PACE_MS));
       if (onProgress) onProgress(probes);
       let item = null;
       try {
@@ -283,15 +287,19 @@ const BFXLive = (() => {
     return scheduled;
   }
 
+  /** Both reserve concepts, each from its own series: 13982 is liquidity
+   * (the headline number), 13621 is cash. Mixing them would paint a cash
+   * figure into the liquidity card. */
   async function reserves() {
-    const rows = await fetchJson(SGS(13621, 3));
-    return rows.map((row) => {
+    const toRows = (rows) => rows.map((row) => {
       const [day, month, year] = row.data.split('/');
       return {
         date: `${year}-${month}-${day}`,
         valueUsd: Math.round(Number(row.valor.replace(',', '.')) * 1e6)
       };
     });
+    const [liquidity, cash] = await Promise.all([fetchJson(SGS(13982, 3)), fetchJson(SGS(13621, 3))]);
+    return { liquidity: toRows(liquidity), cash: toRows(cash) };
   }
 
   async function ptax() {
@@ -303,14 +311,14 @@ const BFXLive = (() => {
   }
 
   /** One round trip to the Banco Central. Returns what is newer than `since`. */
-  async function refresh({ lastCommunication, onProgress }) {
+  async function refresh({ lastCommunication, onProgress, auto = false }) {
     const result = {
       ok: true, errors: [], auctions: [], scheduled: [],
-      reserves: [], ptax: [], probes: 0, lastProbed: lastCommunication
+      reserves: { liquidity: [], cash: [] }, ptax: [], probes: 0, lastProbed: lastCommunication
     };
 
     const [walk, balances, rates] = await Promise.allSettled([
-      lastCommunication ? probe(lastCommunication, onProgress) : Promise.resolve(null),
+      lastCommunication ? probe(lastCommunication, onProgress, auto ? AUTO_LOOKAHEAD : LOOKAHEAD) : Promise.resolve(null),
       reserves(),
       ptax()
     ]);

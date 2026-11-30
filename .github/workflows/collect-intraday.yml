@@ -11,7 +11,7 @@ on:
     # A cada 30 minutos nos dias úteis, das 08h às 19h em São Paulo. Os leilões
     # de câmbio acontecem de manhã e os comunicados saem minutos depois, então
     # esta é a janela em que existe dado novo para buscar. Fora dela não roda.
-    - cron: '*/30 11-22 * * 1-5'
+    - cron: '*/15 11-22 * * 1-5'
   workflow_dispatch:
 
 permissions:

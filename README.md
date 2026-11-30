@@ -54,7 +54,7 @@ repositório; o botão apenas antecipa o que ela gravaria na próxima rodada.
 por 90 segundos e **não declara `Vary: Origin`**. Com isso ele às vezes devolve
 ao navegador o cabeçalho CORS de outra origem, e o pedido é recusado. Não há
 correção possível do nosso lado. Por isso a coleta automática, que não passa por
-CORS, roda **a cada 30 minutos em dias úteis** das 8h às 19h de São Paulo: é ela
+CORS, roda **a cada 15 minutos em dias úteis** das 8h às 19h de São Paulo: é ela
 que garante que o dado chega, com o botão servindo de atalho quando funciona.
 
 ### Operações anunciadas e ainda não realizadas
@@ -230,7 +230,7 @@ severa · 81-100 Pressão crítica.
 
 | Workflow | Quando roda | O que faz |
 |---|---|---|
-| `collect-intraday.yml` | Dias úteis, a cada 30 min, 8h-19h de São Paulo | Comunicados de leilão do dia, PTAX e reservas |
+| `collect-intraday.yml` | Dias úteis, a cada 15 min, 8h-19h de São Paulo | Comunicados de leilão do dia, PTAX e reservas |
 | `collect-daily.yml` | Dias úteis, 17h40 de São Paulo | Todas as fontes |
 | `collect-interventions.yml` | Dias úteis a partir do dia 20 e às segundas | Atuações e comunicados |
 | `validate-sources.yml` | Dias úteis, manhã | Confere endpoints e layout do CSV |
