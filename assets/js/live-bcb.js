@@ -49,6 +49,8 @@ const BFXLive = (() => {
     settlement: /Data de Liquida[cç][aã]o(?:\s+da Opera[cç][aã]o de Venda)?:\s*(\d{2}\/\d{2}\/\d{4})/i,
     repurchase: /Data de Liquida[cç][aã]o da Opera[cç][aã]o de (?:Recompra|Compra):\s*(\d{2}\/\d{2}\/\d{4})/i,
     swapMaturity: /com vencimento em\s*(\d{2}\/\d{2}\/\d{4})/i,
+    swapStart: /Data de in[ií]cio:\s*(\d{2}\/\d{2}\/\d{4})/i,
+    rollover: /para fins de rolagem/i,
     scheduledDate: /leil[oõ]es?\s+(?:ser[aã]o|ser[aá])\s+realizados?\s+no dia\s+(\d{1,2})\s+de\s+(\S+)\s+de\s+(\d{4})/i,
     ceiling: /aceitos?\s+no m[aá]ximo\s+(?:at[eé]\s+)?US\$\s*([\d.,]+)\s*(bilh|milh)/i,
     scheduledSettlement: /liquidad[ao]s?\s+no dia\s+(\d{1,2})\s+de\s+(\S+)\s+de\s+(\d{4})/i
@@ -202,7 +204,7 @@ const BFXLive = (() => {
             kind: isSwap ? 'swap' : 'cambio',
             category: null, nature: null, tradeDate: null,
             settlementDate: null, maturityDate: null,
-            acceptedCents: null, cutRate: null,
+            acceptedCents: null, cutRate: null, purpose: null,
             announcement: null, result: null, live: true
           });
         }
@@ -216,6 +218,11 @@ const BFXLive = (() => {
           entry.settlementDate = entry.settlementDate || isoFromBr(settlement && settlement[1]);
           const repurchase = RE.repurchase.exec(text);
           if (repurchase) entry.maturityDate = isoFromBr(repurchase[1]);
+          if (isSwap) {
+            const start = RE.swapStart.exec(text);
+            if (start && !entry.settlementDate) entry.settlementDate = isoFromBr(start[1]);
+            if (RE.rollover.test(item.subject + ' ' + text)) entry.purpose = 'rolagem';
+          }
           entry.announcement = { number: item.number, url: item.url, publishedAt: item.publishedAt };
         } else if (text.includes('Resultado')) {
           let segment = text;

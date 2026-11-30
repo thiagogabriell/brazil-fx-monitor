@@ -261,6 +261,7 @@ def merge_recent_auctions(
                 "published_identically_times": 1,
                 "ambiguous_duplicate": False,
                 "provisional": True,
+                "purpose": auction.get("purpose"),
             }
         )
 
@@ -1233,6 +1234,8 @@ def build_operations_by_day(
                 "lent_usd_cents": 0,
                 "bought_usd_cents": 0,
                 "swap_notional_usd_cents": 0,
+                "swap_rollover_usd_cents": 0,
+                "swap_starts": [],
                 "sold_settles": [],
                 "lent_returns": [],
                 "operation_count": 0,
@@ -1267,6 +1270,13 @@ def build_operations_by_day(
             entry["bought_usd_cents"] += amount
         elif category in NOTIONAL:
             entry["swap_notional_usd_cents"] += amount
+            # Rolagem: o contrato novo substitui um que vence no dia em que o
+            # novo comeca. O estoque nao cresce; so a data muda.
+            if operation.get("purpose") == "rolagem":
+                entry["swap_rollover_usd_cents"] += amount
+                start = operation.get("settlement_date")
+                if start and start not in entry["swap_starts"]:
+                    entry["swap_starts"].append(start)
         number = operation.get("communication_number")
         if number and operation.get("provisional") and number not in entry["communications"]:
             entry["communications"].append(number)

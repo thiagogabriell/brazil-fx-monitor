@@ -89,6 +89,10 @@ REPURCHASE = re.compile(
 # Swap results publish the notional inside parentheses, in contracts plus USD.
 SWAP_AMOUNT = re.compile(r"\(\s*USD\s*\$?\s*([\d.]+(?:,\d{2})?)\s*\)", re.I)
 SWAP_MATURITY = re.compile(r"com vencimento em\s*(\d{2}/\d{2}/\d{4})", re.I)
+# No aviso de swap, "Data de inicio" e quando o contrato novo passa a valer; numa
+# rolagem coincide com o vencimento do contrato antigo que ele substitui.
+SWAP_START = re.compile(r"Data de in[ií]cio:\s*(\d{2}/\d{2}/\d{4})", re.I)
+ROLLOVER = re.compile(r"para fins de rolagem", re.I)
 
 
 MONTHS = {
@@ -197,6 +201,7 @@ def parse_auctions(communications: list[dict]) -> dict[str, dict]:
                     "maturity_date": None,
                     "accepted_usd_cents": None,
                     "cut_rate": None,
+                    "purpose": None,
                     "announcement": None,
                     "result": None,
                     "parsed": False,
@@ -214,6 +219,12 @@ def parse_auctions(communications: list[dict]) -> dict[str, dict]:
                 repurchase = REPURCHASE.search(text)
                 if repurchase:
                     entry["maturity_date"] = _iso(repurchase.group(1))
+                if is_swap:
+                    start = SWAP_START.search(text)
+                    if start and not entry["settlement_date"]:
+                        entry["settlement_date"] = _iso(start.group(1))
+                    if ROLLOVER.search(item["subject"] + " " + text):
+                        entry["purpose"] = "rolagem"
                 entry["announcement"] = {
                     "communication_number": item["number"],
                     "published_at_sao_paulo": item["published_at_sao_paulo"],

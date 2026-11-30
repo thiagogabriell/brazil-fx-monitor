@@ -728,3 +728,64 @@ def test_operations_by_day_never_mixes_sales_and_lines(operations_document):
         assert by_date[date]["sold_usd_cents"] == amount, date
     for date, amount in lent.items():
         assert by_date[date]["lent_usd_cents"] == amount, date
+
+
+def test_swap_notional_is_contracts_times_fifty_thousand_dollars():
+    """Cada contrato de swap cambial vale US$ 50 mil. O nocional lido do
+    comunicado de resultado tem de ser exatamente contratos x 50.000."""
+    import json
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    path = root / "data" / "interventions" / "communications.json"
+    if not path.exists():
+        pytest.skip("cache de comunicados ausente")
+    cache = json.loads(path.read_text(encoding="utf-8"))["communications"]
+    pattern = re.compile(r"total de ([\d.]+) contratos \(USD \$\s*([\d.]+,\d{2})\s*\)")
+    checked = 0
+    for item in cache:
+        for match in pattern.finditer(item["text"]):
+            contracts = int(match.group(1).replace(".", ""))
+            notional = float(match.group(2).replace(".", "").replace(",", "."))
+            assert contracts * 50_000 == notional, item["number"]
+            checked += 1
+    assert checked >= 10
+
+
+def test_rolled_swaps_never_exceed_the_stock_they_replace(
+    operations_document, recent_auctions
+):
+    """Uma rolagem troca swap que vence por swap novo. O total renovado para
+    uma data de inicio nao pode passar do que vence naquela data."""
+    if not recent_auctions:
+        pytest.skip("comunicados nao coletados")
+    maturing = {}
+    for o in operations_document["operations"]:
+        if o["category"] == "swap_traditional" and o["counts_as_executed"] and o["maturity_date"]:
+            maturing[o["maturity_date"]] = maturing.get(o["maturity_date"], 0) + (
+                o["volume_accepted_usd_cents"] or 0
+            )
+    rolled = {}
+    for a in recent_auctions["auctions"]:
+        if a["category"] != "swap_traditional" or a.get("purpose") != "rolagem":
+            continue
+        assert a["settlement_date"], a["auction"]
+        rolled[a["settlement_date"]] = rolled.get(a["settlement_date"], 0) + (
+            a["accepted_usd_cents"] or 0
+        )
+    assert rolled, "nenhuma rolagem lida"
+    for start, amount in rolled.items():
+        assert amount <= maturing.get(start, 0), (
+            f"rolou {amount} para {start} mas so vencem {maturing.get(start, 0)}"
+        )
+
+
+def test_every_recent_swap_declares_whether_it_is_a_rollover(recent_auctions):
+    if not recent_auctions:
+        pytest.skip("comunicados nao coletados")
+    swaps = [a for a in recent_auctions["auctions"] if a["category"].startswith("swap")]
+    assert swaps
+    for a in swaps:
+        assert a.get("purpose") in ("rolagem", None)
+        assert a["settlement_date"], f"{a['auction']} sem data de inicio"

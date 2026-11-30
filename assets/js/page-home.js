@@ -53,7 +53,8 @@ window.PAGE = (() => {
       if (auction.tradeDate <= opsDoc.covered_until && !number) continue;
       const day = map.get(auction.tradeDate) || {
         date: auction.tradeDate, sold_usd_cents: 0, lent_usd_cents: 0,
-        bought_usd_cents: 0, swap_notional_usd_cents: 0, sold_settles: [],
+        bought_usd_cents: 0, swap_notional_usd_cents: 0, swap_rollover_usd_cents: 0,
+        swap_starts: [], sold_settles: [],
         lent_returns: [], operation_count: 0, provisional: true,
         communications: [], balance_liquidity_usd: null, balance_cash_usd: null,
         live: true
@@ -76,6 +77,13 @@ window.PAGE = (() => {
         day.bought_usd_cents += auction.acceptedCents;
       } else if (String(auction.category).startsWith('swap')) {
         day.swap_notional_usd_cents += auction.acceptedCents;
+        if (auction.purpose === 'rolagem') {
+          day.swap_rollover_usd_cents = (day.swap_rollover_usd_cents || 0) + auction.acceptedCents;
+          day.swap_starts = day.swap_starts || [];
+          if (auction.settlementDate && !day.swap_starts.includes(auction.settlementDate)) {
+            day.swap_starts.push(auction.settlementDate);
+          }
+        }
       }
       if (number && !day.communications.includes(number)) day.communications.push(number);
       map.set(auction.tradeDate, day);
@@ -274,7 +282,14 @@ window.PAGE = (() => {
         ${lent && returns.length
           ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">volta em ${returns.map(BFX.date).join(', ')}</div>` : ''}
       </td>
-      <td class="neutral" style="${swap ? 'color:var(--notional)' : ''}">${swap ? cents(swap) : '—'}</td>
+      <td class="neutral" style="${swap ? 'color:var(--notional)' : ''}">
+        ${swap ? cents(swap) : '—'}
+        ${swap && (day.swap_rollover_usd_cents || 0) >= swap
+          ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">renovação do que vence em ${(day.swap_starts || []).map(BFX.date).join(', ') || 'data não informada'}</div>`
+          : swap && day.swap_rollover_usd_cents
+            ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">${cents(day.swap_rollover_usd_cents)} é renovação</div>`
+            : ''}
+      </td>
       <td>${BFX.usd(balance)}</td>
       <td class="${trend.cls}">${change === null || change === undefined ? '—' : BFX.usd(change, { sign: true })}</td>
     </tr>`;
