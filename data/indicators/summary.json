@@ -1,6 +1,6 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-11-27T19:52:21+00:00",
+ "generated_at": "2026-11-30T07:50:36+00:00",
  "anchors": {
   "reserves": "2026-11-26",
   "interventions": "2026-11-27",
@@ -396,7 +396,7 @@
     "accumulated_12m": 76254.9,
     "year_to_date": 62711.3,
     "moving_average_3m": 6970.77,
-    "moving_average_12m": 6354.57,
+    "moving_average_12m": 6354.58,
     "negative_month_streak": 0,
     "trend": "entrada_liquida"
    },

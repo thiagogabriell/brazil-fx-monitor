@@ -213,3 +213,28 @@ def test_no_credentials_or_tokens_in_the_repository():
             continue
         for pattern in patterns:
             assert not pattern.search(text), f"possible secret in {path}"
+
+
+def test_a_304_from_the_gateway_is_retried_without_cache(monkeypatch):
+    """O gateway do BCB às vezes responde 304 a um pedido sem cabeçalho
+    condicional; isso não é erro do cliente e tem de ser repetido."""
+    import urllib.error
+
+    calls = []
+
+    def fake_urlopen(request, timeout=0):
+        calls.append(request.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(request.full_url, 304, "Not Modified", {}, None)
+
+        class Response:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return b'[{"data":"24/11/2026","valor":"1"}]'
+        return Response()
+
+    monkeypatch.setattr(common.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(common.time, "sleep", lambda seconds: None)
+    assert common.fetch_bytes("https://example.invalid/x?formato=json")
+    assert len(calls) == 2
+    assert "_nocache=" in calls[1]

@@ -1203,6 +1203,99 @@ def build_spending_days(
     }
 
 
+def build_operations_by_day(
+    operations: list[dict],
+    liquidity: Series,
+    cash: Series,
+    consolidated_until: str,
+    covered_until: str,
+) -> dict:
+    """What the Banco Central did on each day, by the date it did it.
+
+    The reconciliation keys operations on the settlement date, because that is
+    when the balance moves. People, and the news, know an operation by the day
+    of the auction. This file answers "what did the BCB do on day X" and keeps
+    the settlement date beside each amount, so the two views never disagree,
+    they just start from different dates.
+
+    Three kinds are kept apart and none is hidden:
+      sold      definitive sale of dollars, does not come back
+      lent      sale with contracted repurchase ("linha"), comes back
+      swap      notional, no dollars leave
+    """
+    days: dict[str, dict] = {}
+
+    def day(date: str) -> dict:
+        if date not in days:
+            days[date] = {
+                "date": date,
+                "sold_usd_cents": 0,
+                "lent_usd_cents": 0,
+                "bought_usd_cents": 0,
+                "swap_notional_usd_cents": 0,
+                "sold_settles": [],
+                "lent_returns": [],
+                "operation_count": 0,
+                "provisional": date > consolidated_until,
+                "communications": [],
+            }
+        return days[date]
+
+    for operation in operations:
+        if not operation["counts_as_executed"] or not operation["trade_date"]:
+            continue
+        amount = operation["volume_accepted_usd_cents"] or 0
+        if amount <= 0:
+            continue
+        category = operation["category"]
+        entry = day(operation["trade_date"])
+        entry["operation_count"] += 1
+        if category == "spot_sale":
+            entry["sold_usd_cents"] += amount
+            if operation["settlement_date"] not in entry["sold_settles"]:
+                entry["sold_settles"].append(operation["settlement_date"])
+        elif category in TEMPORARY:
+            entry["lent_usd_cents"] += amount
+            entry["lent_returns"].append(
+                {
+                    "amount_usd_cents": amount,
+                    "settlement_date": operation["settlement_date"],
+                    "maturity_date": operation["maturity_date"],
+                }
+            )
+        elif category in DIRECT_IN:
+            entry["bought_usd_cents"] += amount
+        elif category in NOTIONAL:
+            entry["swap_notional_usd_cents"] += amount
+        number = operation.get("communication_number")
+        if number and operation.get("provisional") and number not in entry["communications"]:
+            entry["communications"].append(number)
+
+    rows = []
+    for date in sorted(days):
+        entry = days[date]
+        entry["balance_liquidity_usd"] = liquidity.at(date) if liquidity else None
+        entry["balance_cash_usd"] = cash.at(date) if cash else None
+        rows.append(entry)
+
+    return {
+        "schema": "operations-by-day/v1",
+        "generated_at": utc_now_iso(),
+        "unit": "USD cents",
+        "keyed_by": "trade_date",
+        "concept": (
+            "Operacoes do Banco Central no mercado de cambio pela data do "
+            "leilao. Venda definitiva, venda com recompra (linha) e swap ficam "
+            "em campos separados. A data de liquidacao e de retorno acompanha "
+            "cada valor."
+        ),
+        "consolidated_until": consolidated_until,
+        "covered_until": covered_until,
+        "day_count": len(rows),
+        "days": rows,
+    }
+
+
 # --------------------------------------------------------------------------- #
 # summary
 # --------------------------------------------------------------------------- #
@@ -1590,6 +1683,17 @@ def main() -> int:
             consolidated_until,
             recent_auctions,
             reserves.get("liquidity"),
+        ),
+        compact=True,
+    )
+    write_json(
+        DATA / "indicators" / "operations-by-day.json",
+        build_operations_by_day(
+            operations,
+            reserves.get("liquidity") or Series([]),
+            reserves_cash,
+            consolidated_until,
+            anchor_interventions,
         ),
         compact=True,
     )

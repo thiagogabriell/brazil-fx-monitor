@@ -680,3 +680,51 @@ def test_the_communication_parser_reproduces_the_official_monthly_file(
         compared += 1
 
     assert compared >= 1, "nenhuma data em comum entre as duas fontes para comparar"
+
+
+def test_december_2024_by_auction_date_matches_the_widely_reported_total():
+    """Âncora externa: em dezembro de 2024 o BCB vendeu US$ 21,57 bilhões à
+    vista, número amplamente noticiado. Ele só fecha pelo dia do leilão; pela
+    liquidação, US$ 1,8 bilhão cai em janeiro. A página inicial usa o dia do
+    leilão por isso."""
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    document = json.loads(
+        (root / "data" / "indicators" / "operations-by-day.json").read_text(encoding="utf-8")
+    )
+    december = [d for d in document["days"] if d["date"].startswith("2024-12")]
+    total = sum(d["sold_usd_cents"] for d in december)
+    # US$ 21.574,5 milhões no arquivo oficial; noticiado como US$ 21,57 bilhões.
+    assert total == 2_157_450_000_000, total / 100 / 1e9
+
+    # E o dia famoso: 19/12/2024, US$ 8 bilhões em dois leilões.
+    day = next(d for d in december if d["date"] == "2024-12-19")
+    assert day["sold_usd_cents"] == 800_000_000_000
+    assert day["sold_settles"] == ["2024-12-23"]
+
+
+def test_operations_by_day_never_mixes_sales_and_lines(operations_document):
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    document = json.loads(
+        (root / "data" / "indicators" / "operations-by-day.json").read_text(encoding="utf-8")
+    )
+    by_date = {d["date"]: d for d in document["days"]}
+    sold = {}
+    lent = {}
+    for o in operations_document["operations"]:
+        if not o["counts_as_executed"] or not o["trade_date"]:
+            continue
+        amount = o["volume_accepted_usd_cents"] or 0
+        if o["category"] == "spot_sale":
+            sold[o["trade_date"]] = sold.get(o["trade_date"], 0) + amount
+        elif o["category"] in ("sale_with_repurchase", "repurchase_agreement", "loan"):
+            lent[o["trade_date"]] = lent.get(o["trade_date"], 0) + amount
+    for date, amount in sold.items():
+        assert by_date[date]["sold_usd_cents"] == amount, date
+    for date, amount in lent.items():
+        assert by_date[date]["lent_usd_cents"] == amount, date

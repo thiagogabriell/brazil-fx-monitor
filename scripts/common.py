@@ -129,6 +129,11 @@ def fetch_bytes(url: str, *, timeout: int = TIMEOUT_SECONDS) -> bytes:
             # 4xx other than 429 will not be fixed by retrying.
             if exc.code != 429 and 400 <= exc.code < 500:
                 raise SourceUnavailable(f"{url} -> HTTP {exc.code}") from exc
+            if exc.code == 304:
+                # The BCB gateway occasionally answers 304 to a request that
+                # carried no conditional header, which urllib surfaces as an
+                # error with an empty body. Ask again bypassing the cache.
+                url = url + ("&" if "?" in url else "?") + f"_nocache={int(time.time())}"
             log.warning("GET %s -> HTTP %s (attempt %s)", url, exc.code, attempt)
         except Exception as exc:  # noqa: BLE001 - network layer is broad
             last = exc

@@ -7,14 +7,14 @@
 <meta name="description" content="Quanto o Brasil tem de reservas internacionais, quanto mudou em cada dia e quanto o Banco Central vendeu, com dados oficiais.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/css/app.css?v=56baea7c8a">
-<link rel="stylesheet" href="./assets/css/simple.css?v=56baea7c8a">
+<link rel="stylesheet" href="./assets/css/app.css?v=0ce39bb132">
+<link rel="stylesheet" href="./assets/css/simple.css?v=0ce39bb132">
 </head>
 <body class="simple">
 <main id="main"></main>
 <template id="page-template">
 <div class="simple-top">
-  <h1>Quanto o governo está gastando das reservas de dólar</h1>
+  <h1>Quanto o governo está tirando das reservas de dólar</h1>
   <span class="usd" id="usd">buscando o dólar…</span>
   <span class="spacer"></span>
   <button class="btn" type="button" id="refresh">Atualizar agora</button>
@@ -27,14 +27,13 @@
 </div>
 
 <div id="scheduled"></div>
-<div id="not-spending"></div>
 
 <p class="lag" id="lag"></p>
 
 <div class="day-controls">
   <label class="toggle-row">
     <input type="checkbox" id="only-spending" checked>
-    Mostrar só os dias em que houve gasto
+    Mostrar só os dias em que o BC vendeu ou emprestou dólar
   </label>
   <span class="spacer"></span>
   <span style="font-size:11.5px;color:var(--text-dim)" id="row-count"></span>
@@ -53,36 +52,40 @@
   <table class="simple">
     <thead>
       <tr>
-        <th scope="col">Dia</th>
-        <th scope="col">Gasto das reservas</th>
-        <th scope="col">Quanto ainda tinha</th>
-        <th scope="col">Mudança do saldo no dia</th>
-        <th scope="col">Empréstimo (volta depois)</th>
+        <th scope="col">Dia do leilão</th>
+        <th scope="col">Vendeu de vez</th>
+        <th scope="col">Emprestou (volta depois)</th>
+        <th scope="col">Swap (nocional)</th>
+        <th scope="col">Quanto tinha no dia</th>
+        <th scope="col">Mudança do saldo</th>
       </tr>
     </thead>
-    <tbody id="rows"><tr><td colspan="5" class="loading">Carregando…</td></tr></tbody>
+    <tbody id="rows"><tr><td colspan="6" class="loading">Carregando…</td></tr></tbody>
   </table>
 </div>
 
 <div class="foot">
-  <span><strong style="color:var(--text-muted)">Gasto das reservas</strong>: o Banco
-    Central vendeu dólar de vez. Esse dinheiro saiu e não volta.</span>
-  <span><strong style="color:var(--text-muted)">Mudança do saldo no dia</strong>: sobe
-    e desce sozinho por rendimento e por variação entre as moedas guardadas.
-    <em>Não é gasto.</em></span>
-  <span><strong style="color:var(--text-muted)">Empréstimo</strong>: o Banco Central
-    empresta dólar e recebe de volta na data combinada. Também não é gasto.</span>
+  <span><strong style="color:var(--text-muted)">Vendeu de vez</strong>: venda à vista.
+    Sai das reservas e não volta. O dinheiro sai de fato uns dias depois, na data
+    de liquidação que aparece embaixo do valor.</span>
+  <span><strong style="color:var(--text-muted)">Emprestou</strong>: leilão de linha,
+    venda com recompra contratada. O dólar sai do caixa e volta na data indicada.
+    Não muda o conceito liquidez, que é o número que o BC e a imprensa usam.</span>
+  <span><strong style="color:var(--text-muted)">Swap</strong>: contrato liquidado em
+    reais. Não sai dólar da reserva. Mostrado só para você achar o número que leu.</span>
+  <span><strong style="color:var(--text-muted)">Mudança do saldo</strong>: sobe e desce
+    sozinho por rendimento e por variação entre as moedas guardadas.</span>
 </div>
 
 <div class="foot">
-  <span>Fontes: Banco Central do Brasil, séries SGS 13621 e 1 e o conjunto de dados
-    de atuações no mercado de câmbio. Dólar ao vivo de fonte de mercado.</span>
+  <span>Fontes: Banco Central do Brasil, séries SGS 13982 e 13621, conjunto de dados de
+    atuações no mercado de câmbio e comunicados de leilão. Dólar ao vivo de fonte de mercado.</span>
   <span><a href="pages/reserves.html">Ver tudo em detalhe</a></span>
 </div>
 </template>
-<script defer src="./assets/js/core.js?v=56baea7c8a"></script>
-<script defer src="./assets/js/live-bcb.js?v=56baea7c8a"></script>
-<script defer src="./assets/js/page-home.js?v=56baea7c8a"></script>
+<script defer src="./assets/js/core.js?v=0ce39bb132"></script>
+<script defer src="./assets/js/live-bcb.js?v=0ce39bb132"></script>
+<script defer src="./assets/js/page-home.js?v=0ce39bb132"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var start = function () {
