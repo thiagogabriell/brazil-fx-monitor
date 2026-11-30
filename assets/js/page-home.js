@@ -249,9 +249,14 @@ window.PAGE = (() => {
     const sold = day.sold_usd_cents || 0;
     const lent = day.lent_usd_cents || 0;
     const swap = day.swap_notional_usd_cents || 0;
-    const links = (day.communications || []).slice(0, 2).map((number) =>
-      `<a href="${COMMUNICATION_URL(number)}" target="_blank" rel="noopener noreferrer"
-          class="badge badge--preliminary" title="Comunicado ${BFX.escapeHtml(String(number))}">provisório</a>`).join(' ');
+    // Um selo só por dia, apontando para o primeiro comunicado; os demais
+    // ficam no título. Dois leilões no mesmo dia não são dois avisos.
+    const numbers = day.communications || [];
+    const links = numbers.length
+      ? `<a href="${COMMUNICATION_URL(numbers[0])}" target="_blank" rel="noopener noreferrer"
+            class="badge badge--preliminary"
+            title="${BFX.escapeHtml('Comunicado' + (numbers.length > 1 ? 's ' : ' ') + numbers.join(', '))}">provisório</a>`
+      : '<span class="badge badge--preliminary">provisório</span>';
     const returns = [...new Set((day.lent_returns || []).map((l) => l.maturity_date).filter(Boolean))];
     const balance = balanceDay ? balanceDay.closing_usd : day.balance_liquidity_usd;
     const change = balanceDay ? balanceDay.variation_usd : null;
