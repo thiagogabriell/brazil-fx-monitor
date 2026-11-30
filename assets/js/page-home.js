@@ -260,35 +260,35 @@ window.PAGE = (() => {
     // Um selo só por dia, apontando para o primeiro comunicado; os demais
     // ficam no título. Dois leilões no mesmo dia não são dois avisos.
     const numbers = day.communications || [];
-    const links = numbers.length
+    const state = numbers.length
       ? `<a href="${COMMUNICATION_URL(numbers[0])}" target="_blank" rel="noopener noreferrer"
-            class="badge badge--preliminary"
-            title="${BFX.escapeHtml('Comunicado' + (numbers.length > 1 ? 's ' : ' ') + numbers.join(', '))}">provisório</a>`
-      : '<span class="badge badge--preliminary">provisório</span>';
+            class="state"
+            title="${BFX.escapeHtml('Comunicado' + (numbers.length > 1 ? 's ' : ' ') + numbers.join(', ') + '. Vale até o arquivo mensal confirmar.')}">provisório</a>`
+      : '<span class="state" title="Vale até o arquivo mensal confirmar.">provisório</span>';
     const returns = [...new Set((day.lent_returns || []).map((l) => l.maturity_date).filter(Boolean))];
     const balance = balanceDay ? balanceDay.closing_usd : day.balance_liquidity_usd;
     const change = balanceDay ? balanceDay.variation_usd : null;
     const trend = BFX.trend(change);
+    const dates = (list) => list.map(BFX.date).join(', ');
+    const swapNote = !swap ? ''
+      : (day.swap_rollover_usd_cents || 0) >= swap
+        ? `renova o que vence em ${dates(day.swap_starts || []) || 'data não informada'}`
+        : day.swap_rollover_usd_cents ? `${cents(day.swap_rollover_usd_cents)} é renovação` : '';
     return `<tr>
-      <td>${BFX.date(day.date, { withWeekday: true })} ${day.provisional ? links : ''}
-          ${day.live ? '<span class="badge badge--preliminary">ao vivo</span>' : ''}</td>
-      <td class="${sold ? 'neg' : 'neutral'}" style="font-size:15px">
+      <td><span class="day">${BFX.date(day.date, { withWeekday: true })}</span>
+          ${day.provisional ? state : ''}
+          ${day.live ? '<span class="state">ao vivo</span>' : ''}</td>
+      <td class="lead ${sold ? 'neg' : 'neutral'}">
         ${sold ? cents(sold) : 'US$ 0'}
-        ${sold && day.sold_settles.length
-          ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">sai em ${day.sold_settles.map(BFX.date).join(', ')}</div>` : ''}
+        ${sold && day.sold_settles.length ? `<span class="note">sai em ${dates(day.sold_settles)}</span>` : ''}
       </td>
       <td class="${lent ? '' : 'neutral'}" style="${lent ? 'color:var(--warn)' : ''}">
         ${lent ? cents(lent) : '—'}
-        ${lent && returns.length
-          ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">volta em ${returns.map(BFX.date).join(', ')}</div>` : ''}
+        ${lent && returns.length ? `<span class="note">volta em ${dates(returns)}</span>` : ''}
       </td>
       <td class="neutral" style="${swap ? 'color:var(--notional)' : ''}">
         ${swap ? cents(swap) : '—'}
-        ${swap && (day.swap_rollover_usd_cents || 0) >= swap
-          ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">renovação do que vence em ${(day.swap_starts || []).map(BFX.date).join(', ') || 'data não informada'}</div>`
-          : swap && day.swap_rollover_usd_cents
-            ? `<div style="font-size:10.5px;color:var(--text-dim);font-family:var(--sans)">${cents(day.swap_rollover_usd_cents)} é renovação</div>`
-            : ''}
+        ${swapNote ? `<span class="note">${swapNote}</span>` : ''}
       </td>
       <td>${BFX.usd(balance)}</td>
       <td class="${trend.cls}">${change === null || change === undefined ? '—' : BFX.usd(change, { sign: true })}</td>

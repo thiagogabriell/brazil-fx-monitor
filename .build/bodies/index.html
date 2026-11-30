@@ -33,16 +33,16 @@
   <button class="btn" type="button" data-days="540">tudo</button>
 </div>
 
-<div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)">
+<div class="table-scroll">
   <table class="simple">
     <thead>
       <tr>
         <th scope="col">Dia do leilão</th>
-        <th scope="col">Vendeu de vez</th>
-        <th scope="col">Emprestou (volta depois)</th>
-        <th scope="col">Swap (nocional)</th>
-        <th scope="col">Quanto tinha no dia</th>
-        <th scope="col">Mudança do saldo</th>
+        <th scope="col">Vendeu de vez<small>sai e não volta</small></th>
+        <th scope="col">Emprestou<small>volta na data</small></th>
+        <th scope="col">Swap<small>pago em reais</small></th>
+        <th scope="col">Quanto tinha<small>liquidez, fim do dia</small></th>
+        <th scope="col">Mudança<small>em relação à véspera</small></th>
       </tr>
     </thead>
     <tbody id="rows"><tr><td colspan="6" class="loading">Carregando…</td></tr></tbody>

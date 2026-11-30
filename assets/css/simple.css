@@ -1,7 +1,7 @@
 /* Painel simples: uma página só. Reaproveita os tokens de app.css. */
 
 body.simple {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 18px 16px 48px;
 }
@@ -73,19 +73,31 @@ body.simple {
 /* display:flex na classe venceria o [hidden] padrao do navegador. */
 .day-controls[hidden] { display: none; }
 
+/* Tabela: cabecalho pode quebrar linha, primeira coluna fixa, notas curtas
+   embaixo do valor. Nada corta: em tela estreita rola na horizontal com a
+   data sempre visivel. */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  -webkit-overflow-scrolling: touch;
+}
 table.simple {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 13px;
 }
 table.simple th, table.simple td {
-  padding: 9px 10px;
+  padding: 8px 10px;
   border-bottom: 1px solid var(--border);
   text-align: right;
-  white-space: nowrap;
+  vertical-align: middle;
 }
+table.simple tbody tr:last-child td { border-bottom: 0; }
 table.simple th {
   font-size: 10.5px;
+  line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -93,11 +105,53 @@ table.simple th {
   background: var(--bg-raised);
   position: sticky;
   top: 0;
+  z-index: 2;
+  white-space: normal;
+  vertical-align: bottom;
 }
-table.simple th:first-child, table.simple td:first-child { text-align: left; }
-table.simple td { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-table.simple tbody tr:hover { background: var(--bg-hover); }
+table.simple th small {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--text-dim);
+  font-size: 10px;
+}
+table.simple th:first-child, table.simple td:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--bg);
+  box-shadow: 1px 0 0 var(--border);
+}
+table.simple th:first-child { z-index: 3; background: var(--bg-raised); }
+table.simple td { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.simple tbody tr:hover td { background: var(--bg-hover); }
 table.simple td.pending { color: var(--unavailable); font-style: italic; font-family: var(--sans); }
+table.simple td.lead { font-size: 15px; }
+table.simple .day { display: block; }
+table.simple .state {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  color: var(--warn);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--warn-dim);
+}
+table.simple .state:hover { border-bottom-style: solid; }
+table.simple .note {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--text-dim);
+  white-space: normal;
+  max-width: 11em;
+  margin-left: auto;
+}
 
 .foot {
   margin-top: 22px;
@@ -112,5 +166,6 @@ table.simple td.pending { color: var(--unavailable); font-style: italic; font-fa
 
 @media (max-width: 600px) {
   .headline .big { font-size: 27px; }
-  table.simple th, table.simple td { padding: 8px 6px; font-size: 12px; }
+  table.simple th, table.simple td { padding: 7px 8px; font-size: 12px; }
+  table.simple td.lead { font-size: 13px; }
 }
