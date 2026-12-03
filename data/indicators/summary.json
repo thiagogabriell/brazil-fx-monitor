@@ -1,8 +1,8 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-02T16:27:42+00:00",
+ "generated_at": "2026-12-03T13:07:59+00:00",
  "anchors": {
-  "reserves": "2026-12-01",
+  "reserves": "2026-12-02",
   "interventions": "2026-12-02",
   "exchange_rate": "2026-12-02",
   "exchange_flow": "2026-10-01"
@@ -13,118 +13,118 @@
    "concept": "cash",
    "label": "Conceito caixa",
    "unit": "USD",
-   "reference_date": "2026-12-01",
-   "current_usd": 359063000000,
-   "previous_date": "2026-11-30",
-   "previous_usd": 359797000000,
-   "daily_change_usd": -734000000,
-   "daily_change_pct": -0.204,
+   "reference_date": "2026-12-02",
+   "current_usd": 357567000000,
+   "previous_date": "2026-12-01",
+   "previous_usd": 359063000000,
+   "daily_change_usd": -1496000000,
+   "daily_change_pct": -0.4166,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-11-24",
-     "from_value": 361903000000,
-     "change": -2840000000,
-     "change_pct": -0.7847
+     "from_date": "2026-11-25",
+     "from_value": 361634000000,
+     "change": -4067000000,
+     "change_pct": -1.1246
     },
     "30": {
      "days": 30,
      "available": true,
      "from_date": "2026-10-30",
      "from_value": 365019000000,
-     "change": -5956000000,
-     "change_pct": -1.6317
+     "change": -7452000000,
+     "change_pct": -2.0415
     },
     "90": {
      "days": 90,
      "available": true,
-     "from_date": "2026-09-02",
-     "from_value": 371856000000,
-     "change": -12793000000,
-     "change_pct": -3.4403
+     "from_date": "2026-09-03",
+     "from_value": 373396000000,
+     "change": -15829000000,
+     "change_pct": -4.2392
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-01",
-     "from_value": 360430000000,
-     "change": -1367000000,
-     "change_pct": -0.3793
+     "from_date": "2025-12-02",
+     "from_value": 360124000000,
+     "change": -2557000000,
+     "change_pct": -0.71
     }
    },
    "all_time_high_usd": 390510000000,
    "all_time_high_date": "2019-06-25",
-   "gap_to_all_time_high_usd": -31447000000,
-   "gap_to_all_time_high_pct": -8.0528,
-   "low_12m_usd": 358153000000,
-   "low_12m_date": "2026-01-02",
+   "gap_to_all_time_high_usd": -32943000000,
+   "gap_to_all_time_high_pct": -8.4359,
+   "low_12m_usd": 357567000000,
+   "low_12m_date": "2026-12-02",
    "high_12m_usd": 376017000000,
-   "observation_count": 7009,
+   "observation_count": 7010,
    "first_date": "1999-01-04"
   },
   "liquidity": {
    "concept": "liquidity",
    "label": "Conceito liquidez",
    "unit": "USD",
-   "reference_date": "2026-12-01",
-   "current_usd": 365063000000,
-   "previous_date": "2026-11-30",
-   "previous_usd": 365797000000,
-   "daily_change_usd": -734000000,
-   "daily_change_pct": -0.2007,
+   "reference_date": "2026-12-02",
+   "current_usd": 365067000000,
+   "previous_date": "2026-12-01",
+   "previous_usd": 365063000000,
+   "daily_change_usd": 4000000,
+   "daily_change_pct": 0.0011,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-11-24",
-     "from_value": 365903000000,
-     "change": -840000000,
-     "change_pct": -0.2296
+     "from_date": "2026-11-25",
+     "from_value": 365634000000,
+     "change": -567000000,
+     "change_pct": -0.1551
     },
     "30": {
      "days": 30,
      "available": true,
      "from_date": "2026-10-30",
      "from_value": 369019000000,
-     "change": -3956000000,
-     "change_pct": -1.072
+     "change": -3952000000,
+     "change_pct": -1.0709
     },
     "90": {
      "days": 90,
      "available": true,
-     "from_date": "2026-09-02",
-     "from_value": 373856000000,
-     "change": -8793000000,
-     "change_pct": -2.352
+     "from_date": "2026-09-03",
+     "from_value": 375396000000,
+     "change": -10329000000,
+     "change_pct": -2.7515
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-01",
-     "from_value": 370680000000,
-     "change": -5617000000,
-     "change_pct": -1.5153
+     "from_date": "2025-12-02",
+     "from_value": 370374000000,
+     "change": -5307000000,
+     "change_pct": -1.4329
     }
    },
    "all_time_high_usd": 401630000000,
    "all_time_high_date": "2019-08-23",
-   "gap_to_all_time_high_usd": -36567000000,
-   "gap_to_all_time_high_pct": -9.1046,
+   "gap_to_all_time_high_usd": -36563000000,
+   "gap_to_all_time_high_pct": -9.1037,
    "low_12m_usd": 365063000000,
    "low_12m_date": "2026-12-01",
    "high_12m_usd": 382824000000,
-   "observation_count": 4751,
+   "observation_count": 4752,
    "first_date": "2008-01-02"
   }
  },
  "reserves_default_concept": "liquidity",
  "concept_gap": {
-  "date": "2026-12-01",
-  "liquidity_minus_cash_usd": 6000000000,
+  "date": "2026-12-02",
+  "liquidity_minus_cash_usd": 7500000000,
   "open_line_operations_usd": 7500000000.0,
-  "difference_usd": -1500000000.0,
-  "matches": false,
+  "difference_usd": 0.0,
+  "matches": true,
   "explanation": "Uma operacao de linha, venda com recompra contratada, reduz o conceito caixa e nao altera o conceito liquidez. Por isso a diferenca entre os dois conceitos e o saldo das linhas em aberto. Uma venda definitiva de dolares reduz os dois igualmente."
  },
  "interventions": {
@@ -544,13 +544,13 @@
   "not_the_same_as": "Nao e o 'fluxo cambial contratado' semanal (comercial e financeiro) divulgado na nota do setor externo. Esse fluxo nao possui API publica nem serie no SGS; a verificacao do catalogo completo do Portal de Dados Abertos em 2026-11-24 nao retornou nenhum conjunto de dados de cambio contratado."
  },
  "latest_statement_day": {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "concept": "cash",
-  "opening_date": "2026-11-30",
-  "opening_usd": 359797000000,
-  "closing_usd": 359063000000,
-  "variation_usd": -734000000,
-  "variation_pct": -0.204004,
+  "opening_date": "2026-12-01",
+  "opening_usd": 359063000000,
+  "closing_usd": 357567000000,
+  "variation_usd": -1496000000,
+  "variation_pct": -0.41664,
   "calendar_gap_days": 1,
   "interventions_coverage": "not_yet_published",
   "direct_sold_usd_cents": 0,

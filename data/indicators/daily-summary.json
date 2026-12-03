@@ -1,12 +1,12 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-02T16:59:27+00:00",
- "generated_at_sao_paulo": "2026-12-02T13:59:27-03:00",
+ "generated_at": "2026-12-03T13:07:59+00:00",
+ "generated_at_sao_paulo": "2026-12-03T10:07:59-03:00",
  "timezone": "America/Sao_Paulo",
- "date_sao_paulo": "2026-12-02",
+ "date_sao_paulo": "2026-12-03",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
-  "reserves": "2026-12-01",
+  "reserves": "2026-12-02",
   "interventions": "2026-12-02",
   "exchange_rate": "2026-12-02",
   "exchange_flow": "2026-10-01"
@@ -15,16 +15,16 @@
   {
    "key": "reserves_balance",
    "title": "Saldo das reservas internacionais",
-   "text": "Em 1 de dezembro de 2026 as reservas internacionais do Brasil no conceito caixa somavam US$ 359,06 bilhões. A variação em relação a 30 de novembro de 2026, o dia útil anterior publicado, foi de US$ -734,0 milhões (-0,20%).",
+   "text": "Em 2 de dezembro de 2026 as reservas internacionais do Brasil no conceito caixa somavam US$ 357,57 bilhões. A variação em relação a 1 de dezembro de 2026, o dia útil anterior publicado, foi de US$ -1,50 bilhões (-0,42%).",
    "source": "SGS 13621 (BCB)",
-   "reference_date": "2026-12-01"
+   "reference_date": "2026-12-02"
   },
   {
    "key": "reserves_windows",
    "title": "Variação em janelas mais longas",
-   "text": "Nos últimos 7 dias a variação foi de -0,78%; em 30 dias, -1,63%; em 90 dias, -3,44%; e em 365 dias, -0,38%. O maior saldo da série foi US$ 390,51 bilhões em 25 de junho de 2019, ou seja -8,05% em relação ao saldo atual.",
+   "text": "Nos últimos 7 dias a variação foi de -1,12%; em 30 dias, -2,04%; em 90 dias, -4,24%; e em 365 dias, -0,71%. O maior saldo da série foi US$ 390,51 bilhões em 25 de junho de 2019, ou seja -8,44% em relação ao saldo atual.",
    "source": "SGS 13621 (BCB)",
-   "reference_date": "2026-12-01"
+   "reference_date": "2026-12-02"
   },
   {
    "key": "interventions",
@@ -64,36 +64,36 @@
   {
    "key": "reconciliation",
    "title": "Conciliação do último dia",
-   "text": "No dia 1 de dezembro de 2026 o saldo saiu de US$ 359,80 bilhões para US$ 359,06 bilhões. As atuações desse dia ainda não foram publicadas pelo Banco Central, portanto a parte explicada da variação não pode ser calculada.",
+   "text": "No dia 2 de dezembro de 2026 o saldo saiu de US$ 359,06 bilhões para US$ 357,57 bilhões. As atuações desse dia ainda não foram publicadas pelo Banco Central, portanto a parte explicada da variação não pode ser calculada.",
    "source": "Conciliação desta aplicação",
-   "reference_date": "2026-12-01"
+   "reference_date": "2026-12-02"
   },
   {
    "key": "patterns",
    "title": "Padrões identificados",
    "text": "Padrões identificados: Aumento na frequencia de vendas diretas de dolares; Reducao acelerada das reservas; Desvalorizacao persistente do real; Saida liquida persistente de dolares; Aumento de operacoes temporarias em aberto; Aproximacao do menor saldo dos ultimos 12 meses.",
    "source": "Análise desta aplicação",
-   "reference_date": "2026-12-01"
+   "reference_date": "2026-12-02"
   },
   {
    "key": "alerts",
    "title": "Alertas",
-   "text": "2 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhao em um dia; Novo comunicado sobre intervencao.",
+   "text": "4 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhao em um dia; Reducao das reservas acima de 2% em 30 dias; Reducao das reservas acima de 1% em 7 dias; Novo comunicado sobre intervencao.",
    "source": "Central de alertas desta aplicação",
    "reference_date": null
   },
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 45.3 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 46.7 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
  ],
  "pending_information": [
-  "O saldo das reservas de 2 de dezembro de 2026 ainda não foi publicado; o último disponível é de 1 de dezembro de 2026.",
+  "O saldo das reservas de 3 de dezembro de 2026 ainda não foi publicado; o último disponível é de 2 de dezembro de 2026.",
   "As atuações no mercado de câmbio posteriores a 2 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
- "headline": "Reservas em US$ 359,06 bilhões (-0,20% no dia) e PTAX em R$ 5,5912 (+0,41%)."
+ "headline": "Reservas em US$ 357,57 bilhões (-0,42% no dia) e PTAX em R$ 5,5912 (+0,41%)."
 }

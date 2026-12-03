@@ -1,8 +1,8 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-02T16:27:42+00:00",
+ "generated_at": "2026-12-03T13:07:59+00:00",
  "anchor_interventions": "2026-12-02",
- "anchor_reserves": "2026-12-01",
+ "anchor_reserves": "2026-12-02",
  "anchor_exchange_rate": "2026-12-02",
  "evidence_policy": "Cada padrao lista os dados que levaram a sua identificacao. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de series, nao previsao.",
  "detected_count": 6,
@@ -45,8 +45,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "variacao de 30 dias: -1.6317%",
-    "variacao de 90 dias: -3.4403%"
+    "variacao de 30 dias: -2.0415%",
+    "variacao de 90 dias: -4.2392%"
    ],
    "detail": "Criterio desta aplicacao: queda de 1% ou mais em 30 dias."
   },
@@ -88,7 +88,7 @@
    "detected": true,
    "evidence": [
     "9 operacao(oes) em aberto em 2026-12-02",
-    "equivalente a 2.0888% das reservas"
+    "equivalente a 2.0975% das reservas"
    ],
    "detail": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
@@ -98,8 +98,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "saldo atual US$ 359063000000",
-    "minimo de 12 meses US$ 358153000000"
+    "saldo atual US$ 357567000000",
+    "minimo de 12 meses US$ 357567000000"
    ],
    "detail": "Criterio desta aplicacao: saldo a 0,5% ou menos do minimo de 12 meses."
   },
@@ -109,8 +109,8 @@
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
-    "saldo atual US$ 359063000000",
-    "media dos ultimos cinco anos uteis US$ 351340634126.98"
+    "saldo atual US$ 357567000000",
+    "media dos ultimos cinco anos uteis US$ 351333630158.73"
    ],
    "detail": "Criterio desta aplicacao: afastamento de 5% ou mais da media de cinco anos."
   }
