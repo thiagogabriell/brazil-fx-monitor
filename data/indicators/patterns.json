@@ -1,9 +1,9 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-03T13:07:59+00:00",
- "anchor_interventions": "2026-12-02",
+ "generated_at": "2026-12-03T20:46:34+00:00",
+ "anchor_interventions": "2026-12-03",
  "anchor_reserves": "2026-12-02",
- "anchor_exchange_rate": "2026-12-02",
+ "anchor_exchange_rate": "2026-12-03",
  "evidence_policy": "Cada padrao lista os dados que levaram a sua identificacao. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de series, nao previsao.",
  "detected_count": 6,
  "patterns": [
@@ -13,7 +13,7 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "1 dia(s) com venda direta entre 2026-11-03 e 2026-12-02",
+    "1 dia(s) com venda direta entre 2026-11-04 e 2026-12-03",
     "0 dia(s) nos 30 dias anteriores"
    ],
    "detail": "Compara dias com venda direta liquidada em duas janelas de 30 dias."
@@ -56,8 +56,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "PTAX em 30 dias: 3.1358%",
-    "PTAX em 90 dias: 9.7131%"
+    "PTAX em 30 dias: 2.057%",
+    "PTAX em 90 dias: 9.3887%"
    ],
    "detail": "Alta do dolar nas duas janelas ao mesmo tempo."
   },
@@ -87,7 +87,7 @@
    "kind": "fato_confirmado",
    "detected": true,
    "evidence": [
-    "9 operacao(oes) em aberto em 2026-12-02",
+    "9 operacao(oes) em aberto em 2026-12-03",
     "equivalente a 2.0975% das reservas"
    ],
    "detail": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."

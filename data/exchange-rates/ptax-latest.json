@@ -7,8 +7,8 @@
   "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='11-12-2026'&@dataFinalCotacao='12-03-2026'&$format=json",
   "entity_set": "CotacaoDolarPeriodo"
  },
- "reference_date": "2026-12-02",
- "collected_at": "2026-12-03T13:06:29+00:00",
+ "reference_date": "2026-12-03",
+ "collected_at": "2026-12-03T20:45:41+00:00",
  "bulletins": [
   {
    "date": "2026-11-12",
@@ -93,6 +93,12 @@
    "published_at_sao_paulo": "2026-12-02 13:03:17.77758",
    "buy": 5.5906,
    "sell": 5.5912
+  },
+  {
+   "date": "2026-12-03",
+   "published_at_sao_paulo": "2026-12-03 13:07:19.57246",
+   "buy": 5.6059,
+   "sell": 5.6065
   }
  ]
 }

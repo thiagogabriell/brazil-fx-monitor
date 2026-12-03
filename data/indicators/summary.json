@@ -1,10 +1,10 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-03T13:07:59+00:00",
+ "generated_at": "2026-12-03T20:46:34+00:00",
  "anchors": {
   "reserves": "2026-12-02",
-  "interventions": "2026-12-02",
-  "exchange_rate": "2026-12-02",
+  "interventions": "2026-12-03",
+  "exchange_rate": "2026-12-03",
   "exchange_flow": "2026-10-01"
  },
  "anchor_note": "Cada bloco usa a data de referencia da sua propria fonte. As atuacoes no mercado de cambio tem divulgacao mensal e por isso a ancora delas e anterior a das reservas e do cambio.",
@@ -129,12 +129,12 @@
  },
  "interventions": {
   "unit": "USD cents",
-  "anchor_date": "2026-12-02",
+  "anchor_date": "2026-12-03",
   "consolidated_until": "2026-10-27",
-  "covered_until": "2026-12-02",
+  "covered_until": "2026-12-03",
   "coverage_note": "Os numeros vem do arquivo mensal consolidado do Banco Central ate a data de consolidacao e, dali em diante, dos comunicados que o Banco Central publica no mesmo dia do leilao, marcados como provisorios ate o arquivo mensal alcanca-los.",
   "anchor_day": {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "available": true,
    "sold_usd_cents": 0,
    "bought_usd_cents": 0,
@@ -143,8 +143,8 @@
   "windows": {
    "7": {
     "days": 7,
-    "from_date": "2026-11-26",
-    "to_date": "2026-12-02",
+    "from_date": "2026-11-27",
+    "to_date": "2026-12-03",
     "sold_usd_cents": 0,
     "bought_usd_cents": 0,
     "net_usd_cents": 0,
@@ -159,30 +159,30 @@
    },
    "30": {
     "days": 30,
-    "from_date": "2026-11-03",
-    "to_date": "2026-12-02",
+    "from_date": "2026-11-04",
+    "to_date": "2026-12-03",
     "sold_usd_cents": 100000000000,
     "bought_usd_cents": 0,
     "net_usd_cents": -100000000000,
     "temporary_out_usd_cents": 450000000000,
     "temporary_returned_usd_cents": 100000000000,
-    "swap_traditional_notional_usd_cents": 6650000000000,
+    "swap_traditional_notional_usd_cents": 7025000000000,
     "swap_reverse_notional_usd_cents": 0,
-    "operation_count": 43,
+    "operation_count": 45,
     "sale_operation_count": 1,
     "days_with_direct_sale": 1,
     "announced_without_result_count": 0
    },
    "90": {
     "days": 90,
-    "from_date": "2026-09-04",
-    "to_date": "2026-12-02",
+    "from_date": "2026-09-05",
+    "to_date": "2026-12-03",
     "sold_usd_cents": 300000000000,
     "bought_usd_cents": 0,
     "net_usd_cents": -300000000000,
     "temporary_out_usd_cents": 650000000000,
     "temporary_returned_usd_cents": 100000000000,
-    "swap_traditional_notional_usd_cents": 13700000000000,
+    "swap_traditional_notional_usd_cents": 13825000000000,
     "swap_reverse_notional_usd_cents": 200000000000,
     "operation_count": 99,
     "sale_operation_count": 3,
@@ -191,14 +191,14 @@
    },
    "365": {
     "days": 365,
-    "from_date": "2025-12-03",
-    "to_date": "2026-12-02",
+    "from_date": "2025-12-04",
+    "to_date": "2026-12-03",
     "sold_usd_cents": 800000000000,
     "bought_usd_cents": 0,
     "net_usd_cents": -800000000000,
     "temporary_out_usd_cents": 2180000000000,
     "temporary_returned_usd_cents": 2455000000000,
-    "swap_traditional_notional_usd_cents": 46090000000000,
+    "swap_traditional_notional_usd_cents": 46215000000000,
     "swap_reverse_notional_usd_cents": 750000000000,
     "operation_count": 387,
     "sale_operation_count": 8,
@@ -206,7 +206,7 @@
     "announced_without_result_count": 19
    }
   },
-  "total_operations": 10552,
+  "total_operations": 10554,
   "executed_operations": 9505,
   "by_category": {
    "spot_sale": 493,
@@ -236,14 +236,14 @@
    "provisional": true
   },
   "last_operation": {
-   "id": "comunicado-376-2026",
-   "category": "sale_with_repurchase",
-   "category_label": "Venda com compromisso de recompra",
-   "trade_date": "2026-12-02",
-   "accepted_usd_cents": 75000000000
+   "id": "comunicado-378-2026",
+   "category": "swap_traditional",
+   "category_label": "Swap cambial tradicional",
+   "trade_date": "2026-12-03",
+   "accepted_usd_cents": 150000000000
   },
   "open_temporary": {
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "count": 9,
    "outstanding_usd_cents": 750000000000,
    "operations": [
@@ -314,7 +314,7 @@
    "note": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
   "swap_outstanding": {
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "traditional_notional_usd_cents": 9025000000000,
    "reverse_notional_usd_cents": 0,
    "traditional_contract_count": 59,
@@ -332,37 +332,37 @@
  "market": {
   "ptax": {
    "unit": "BRL per USD",
-   "reference_date": "2026-12-02",
-   "published_at_sao_paulo": "2026-12-02 13:03:17.77758",
-   "sell": 5.5912,
-   "buy": 5.5906,
-   "previous_date": "2026-12-01",
-   "previous_sell": 5.5686,
-   "daily_change_pct": 0.4058,
+   "reference_date": "2026-12-03",
+   "published_at_sao_paulo": "2026-12-03 13:07:19.57246",
+   "sell": 5.6065,
+   "buy": 5.6059,
+   "previous_date": "2026-12-02",
+   "previous_sell": 5.5912,
+   "daily_change_pct": 0.2736,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-11-25",
-     "from_value": 5.8825,
-     "change": -0.2913,
-     "change_pct": -4.952
+     "from_date": "2026-11-26",
+     "from_value": 5.7446,
+     "change": -0.1381,
+     "change_pct": -2.404
     },
     "30": {
      "days": 30,
      "available": true,
-     "from_date": "2026-10-30",
-     "from_value": 5.4212,
-     "change": 0.17,
-     "change_pct": 3.1358
+     "from_date": "2026-11-03",
+     "from_value": 5.4935,
+     "change": 0.113,
+     "change_pct": 2.057
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-02",
-     "from_value": 5.3465,
-     "change": 0.2447,
-     "change_pct": 4.5768
+     "from_date": "2025-12-03",
+     "from_value": 5.3114,
+     "change": 0.2951,
+     "change_pct": 5.556
     }
    },
    "high_12m": 5.9708,

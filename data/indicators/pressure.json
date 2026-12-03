@@ -1,5 +1,5 @@
 {
- "score": 46.7,
+ "score": 45.6,
  "classification": {
   "band": [
    41,
@@ -230,10 +230,10 @@
      100
     ]
    ],
-   "observed_value": 3.1358,
-   "score": 39.47,
+   "observed_value": 2.057,
+   "score": 30.47,
    "available": true,
-   "justification": "A PTAX variou +3.14% em 30 dias, o que vale 39 pontos."
+   "justification": "A PTAX variou +2.06% em 30 dias, o que vale 30 pontos."
   },
   {
    "key": "brl_change_90d_pct",
@@ -267,10 +267,10 @@
      100
     ]
    ],
-   "observed_value": 9.7131,
-   "score": 51.83,
+   "observed_value": 9.3887,
+   "score": 50.67,
    "available": true,
-   "justification": "A PTAX variou +9.71% em 90 dias, o que vale 52 pontos."
+   "justification": "A PTAX variou +9.39% em 90 dias, o que vale 51 pontos."
   },
   {
    "key": "financial_account_3m_usd_million",
@@ -492,11 +492,11 @@
  "disclaimer": "Indicador experimental desta aplicacao. Nao e classificacao oficial do Banco Central, nao e previsao de crise e nao e recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponivel. Cada sub_score vem de uma funcao linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-03T13:07:59+00:00",
+ "generated_at": "2026-12-03T20:46:34+00:00",
  "reference_dates": {
   "reserves": "2026-12-02",
-  "interventions": "2026-12-02",
-  "exchange_rate": "2026-12-02",
+  "interventions": "2026-12-03",
+  "exchange_rate": "2026-12-03",
   "exchange_flow": "2026-10-01"
  },
  "observed_values": {
@@ -505,8 +505,8 @@
   "direct_sale_days_30d": 1.0,
   "sold_vs_reserves_90d_pct": 0.839,
   "intervention_acceleration_ratio": 1.0,
-  "brl_change_30d_pct": 3.1358,
-  "brl_change_90d_pct": 9.7131,
+  "brl_change_30d_pct": 2.057,
+  "brl_change_90d_pct": 9.3887,
   "financial_account_3m_usd_million": -20103.7,
   "persistence_after_intervention_pct": 39.87,
   "open_temporary_vs_reserves_pct": 2.0975,

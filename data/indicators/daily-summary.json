@@ -1,14 +1,14 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-03T13:07:59+00:00",
- "generated_at_sao_paulo": "2026-12-03T10:07:59-03:00",
+ "generated_at": "2026-12-03T20:46:34+00:00",
+ "generated_at_sao_paulo": "2026-12-03T17:46:34-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-03",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
   "reserves": "2026-12-02",
-  "interventions": "2026-12-02",
-  "exchange_rate": "2026-12-02",
+  "interventions": "2026-12-03",
+  "exchange_rate": "2026-12-03",
   "exchange_flow": "2026-10-01"
  },
  "blocks": [
@@ -29,9 +29,9 @@
   {
    "key": "interventions",
    "title": "Intervenções confirmadas",
-   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 2 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 1,00 bilhões em 30 dias, US$ 3,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
+   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 3 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 1,00 bilhões em 30 dias, US$ 3,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-02"
+   "reference_date": "2026-12-03"
   },
   {
    "key": "last_sale",
@@ -45,14 +45,14 @@
    "title": "Operações temporárias e swaps",
    "text": "Há 9 operação(ões) temporária(s) em aberto, somando US$ 7,50 bilhões. Essas operações têm recompra contratada e não são consumo permanente das reservas. O estoque nocional de swaps cambiais tradicionais é de US$ 90,25 bilhões e o de swaps reversos é de US$ 0. Valor nocional de swap não é dólar retirado das reservas.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-02"
+   "reference_date": "2026-12-03"
   },
   {
    "key": "exchange_rate",
    "title": "Comportamento do dólar",
-   "text": "A PTAX de venda de 2 de dezembro de 2026 ficou em R$ 5,5912, variação de +0,41% em relação ao dia útil anterior. Em 30 dias a variação é de +3,14% e em 365 dias, +4,58%. Na janela de 12 meses a máxima foi R$ 5,9708 e a mínima R$ 4,8973.",
+   "text": "A PTAX de venda de 3 de dezembro de 2026 ficou em R$ 5,6065, variação de +0,27% em relação ao dia útil anterior. Em 30 dias a variação é de +2,06% e em 365 dias, +5,56%. Na janela de 12 meses a máxima foi R$ 5,9708 e a mínima R$ 4,8973.",
    "source": "SGS 1 (BCB)",
-   "reference_date": "2026-12-02"
+   "reference_date": "2026-12-03"
   },
   {
    "key": "flow",
@@ -85,15 +85,15 @@
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 46.7 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 45.6 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
  ],
  "pending_information": [
   "O saldo das reservas de 3 de dezembro de 2026 ainda não foi publicado; o último disponível é de 2 de dezembro de 2026.",
-  "As atuações no mercado de câmbio posteriores a 2 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
+  "As atuações no mercado de câmbio posteriores a 3 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
- "headline": "Reservas em US$ 357,57 bilhões (-0,42% no dia) e PTAX em R$ 5,5912 (+0,41%)."
+ "headline": "Reservas em US$ 357,57 bilhões (-0,42% no dia) e PTAX em R$ 5,6065 (+0,27%)."
 }
