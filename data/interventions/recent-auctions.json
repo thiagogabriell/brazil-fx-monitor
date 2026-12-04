@@ -3,10 +3,10 @@
  "unit": "USD cents",
  "concept": "Leiloes de cambio divulgados pelo Banco Central por comunicado, no mesmo dia, que ainda nao entraram no arquivo mensal de atuacoes.",
  "covers_after": "2026-10-27",
- "last_communication_number": 46436,
- "scanned_until_date": "2026-12-03",
- "reference_date": "2026-12-03",
- "collected_at": "2026-12-04T08:18:49+00:00",
+ "last_communication_number": 46445,
+ "scanned_until_date": "2026-12-04",
+ "reference_date": "2026-12-04",
+ "collected_at": "2026-12-04T19:36:26+00:00",
  "source": {
   "name": "Banco Central do Brasil - Comunicados",
   "endpoint": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibeoutrasnormas?p1=COMUNICADO&p2=<numero>",
@@ -19,7 +19,7 @@
  "scheduled_note": "Leiloes ja anunciados e ainda nao realizados. O valor e o teto anunciado, nao o valor aceito. Nunca entra em nenhum total de gasto.",
  "scheduled_count": 0,
  "scheduled": [],
- "auction_count": 47,
+ "auction_count": 49,
  "unparsed_count": 0,
  "unparsed": [],
  "auctions": [
@@ -1147,6 +1147,54 @@
     "communication_number": 46433,
     "published_at_sao_paulo": "3/12/2026 11:48",
     "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46433"
+   },
+   "parsed": true,
+   "no_bids_accepted": false
+  },
+  {
+   "auction": "379/2026",
+   "kind": "swap",
+   "category": "swap_traditional",
+   "nature_published": "Swap Cambial Tradicional",
+   "trade_date": "2026-12-04",
+   "settlement_date": "2027-01-04",
+   "maturity_date": "2027-04-01",
+   "accepted_usd_cents": 275000000000,
+   "cut_rate": 5.764,
+   "purpose": "rolagem",
+   "announcement": {
+    "communication_number": 46443,
+    "published_at_sao_paulo": "4/12/2026 11:30",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46443"
+   },
+   "result": {
+    "communication_number": 46445,
+    "published_at_sao_paulo": "4/12/2026 11:47",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46445"
+   },
+   "parsed": true,
+   "no_bids_accepted": false
+  },
+  {
+   "auction": "380/2026",
+   "kind": "swap",
+   "category": "swap_traditional",
+   "nature_published": "Swap Cambial Tradicional",
+   "trade_date": "2026-12-04",
+   "settlement_date": "2027-01-04",
+   "maturity_date": "2027-05-03",
+   "accepted_usd_cents": 100000000000,
+   "cut_rate": 5.815,
+   "purpose": "rolagem",
+   "announcement": {
+    "communication_number": 46444,
+    "published_at_sao_paulo": "4/12/2026 11:30",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46444"
+   },
+   "result": {
+    "communication_number": 46445,
+    "published_at_sao_paulo": "4/12/2026 11:47",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46445"
    },
    "parsed": true,
    "no_bids_accepted": false
