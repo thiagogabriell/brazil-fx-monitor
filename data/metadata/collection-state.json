@@ -5,70 +5,70 @@
    "reference_date": "2026-12-04",
    "record_count": 7012,
    "detail": null,
-   "collected_at": "2026-12-08T00:18:38+00:00",
+   "collected_at": "2026-12-08T06:54:34+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:18:38+00:00"
+   "last_successful_at": "2026-12-08T06:54:34+00:00"
   },
   "reserves_liquidity": {
    "status": "ok",
    "reference_date": "2026-12-04",
    "record_count": 4754,
    "detail": null,
-   "collected_at": "2026-12-08T00:18:49+00:00",
+   "collected_at": "2026-12-08T06:54:45+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:18:49+00:00"
+   "last_successful_at": "2026-12-08T06:54:45+00:00"
   },
   "exchange_rate_ptax": {
    "status": "ok",
    "reference_date": "2026-12-07",
    "record_count": 7013,
    "detail": null,
-   "collected_at": "2026-12-08T00:18:21+00:00",
+   "collected_at": "2026-12-08T06:55:18+00:00",
    "last_successful_reference_date": "2026-12-07",
-   "last_successful_at": "2026-12-08T00:18:21+00:00"
+   "last_successful_at": "2026-12-08T06:55:18+00:00"
   },
   "exchange_rate_olinda": {
    "status": "ok",
    "reference_date": "2026-12-07",
-   "record_count": 15,
+   "record_count": 14,
    "detail": null,
-   "collected_at": "2026-12-08T00:18:22+00:00",
+   "collected_at": "2026-12-08T06:55:19+00:00",
    "last_successful_reference_date": "2026-12-07",
-   "last_successful_at": "2026-12-08T00:18:22+00:00"
+   "last_successful_at": "2026-12-08T06:55:19+00:00"
   },
   "interventions": {
    "status": "ok",
    "reference_date": "2026-10-27",
    "record_count": 10507,
    "detail": "9505 operacoes com resultado publicado",
-   "collected_at": "2026-12-05T02:59:53+00:00",
+   "collected_at": "2026-12-08T06:55:50+00:00",
    "last_successful_reference_date": "2026-10-27",
-   "last_successful_at": "2026-12-05T02:59:53+00:00"
+   "last_successful_at": "2026-12-08T06:55:50+00:00"
   },
   "announcements": {
    "status": "ok",
    "reference_date": "2026-10-27",
    "record_count": 4327,
    "detail": null,
-   "collected_at": "2026-12-05T02:59:53+00:00",
+   "collected_at": "2026-12-08T06:55:50+00:00",
    "last_successful_reference_date": "2026-10-27",
-   "last_successful_at": "2026-12-05T02:59:53+00:00"
+   "last_successful_at": "2026-12-08T06:55:50+00:00"
   },
   "exchange_flow": {
    "status": "ok",
    "reference_date": "2026-10-01",
    "record_count": 3438,
    "detail": null,
-   "collected_at": "2026-12-05T02:42:11+00:00",
+   "collected_at": "2026-12-08T06:55:47+00:00",
    "last_successful_reference_date": "2026-10-01",
-   "last_successful_at": "2026-12-05T02:42:11+00:00"
+   "last_successful_at": "2026-12-08T06:55:47+00:00"
   },
   "composition": {
    "status": "unavailable_by_design",
    "reference_date": null,
    "record_count": 0,
    "detail": "Nenhum conjunto de dados de composicao das reservas foi encontrado no catalogo aberto do BCB.",
-   "collected_at": "2026-12-05T02:42:16+00:00",
+   "collected_at": "2026-12-08T06:55:51+00:00",
    "last_successful_reference_date": null,
    "last_successful_at": "2026-11-24T19:37:08+00:00"
   },
@@ -77,46 +77,46 @@
    "reference_date": "2026-12-04",
    "record_count": 11766,
    "detail": null,
-   "collected_at": "2026-12-08T00:19:03+00:00",
+   "collected_at": "2026-12-08T06:56:00+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:19:03+00:00"
+   "last_successful_at": "2026-12-08T06:56:00+00:00"
   },
   "indicators": {
    "status": "ok",
    "reference_date": "2026-12-04",
    "record_count": 4612,
    "detail": null,
-   "collected_at": "2026-12-08T00:19:03+00:00",
+   "collected_at": "2026-12-08T06:56:00+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:19:03+00:00"
+   "last_successful_at": "2026-12-08T06:56:00+00:00"
   },
   "alerts": {
    "status": "ok",
    "reference_date": "2026-12-04",
    "record_count": 4,
    "detail": null,
-   "collected_at": "2026-12-08T00:19:03+00:00",
+   "collected_at": "2026-12-08T06:56:00+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:19:03+00:00"
+   "last_successful_at": "2026-12-08T06:56:00+00:00"
   },
   "daily_summary": {
    "status": "ok",
    "reference_date": "2026-12-04",
    "record_count": 11,
    "detail": null,
-   "collected_at": "2026-12-08T00:19:03+00:00",
+   "collected_at": "2026-12-08T06:56:00+00:00",
    "last_successful_reference_date": "2026-12-04",
-   "last_successful_at": "2026-12-08T00:19:03+00:00"
+   "last_successful_at": "2026-12-08T06:56:00+00:00"
   },
   "recent_auctions": {
    "status": "ok",
    "reference_date": "2026-12-07",
    "record_count": 51,
    "detail": "1 venda(s) a vista apos 2026-10-27",
-   "collected_at": "2026-12-08T00:19:02+00:00",
+   "collected_at": "2026-12-08T06:55:59+00:00",
    "last_successful_reference_date": "2026-12-07",
-   "last_successful_at": "2026-12-08T00:19:02+00:00"
+   "last_successful_at": "2026-12-08T06:55:59+00:00"
   }
  },
- "updated_at": "2026-12-08T00:19:03+00:00"
+ "updated_at": "2026-12-08T06:56:00+00:00"
 }
