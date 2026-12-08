@@ -20,7 +20,7 @@ const BFXLive = (() => {
 
   const LOOKAHEAD = 10;   // quantos números vagos antes de desistir
   const MAX_PROBES = 30;  // teto de requisições por clique
-  const PACE_MS = 250;    // intervalo entre pedidos ao site do BC
+  const BATCH = 5;        // pedidos em paralelo por rodada
   const AUTO_LOOKAHEAD = 3; // na checagem automática, bastam 3 números vagos
 
   const MONTHS = {
@@ -91,7 +91,19 @@ const BFXLive = (() => {
     return { category: null, nature: field ? field[1].trim() : null };
   };
 
-  async function fetchJson(url, timeoutMs = 12000) {
+  /** O CDN do Banco Central guarda a resposta por 90 s e não declara
+   * `Vary: Origin`, então devolve ao navegador o cabeçalho CORS de outra
+   * origem e o pedido morre em "Failed to fetch". Medido em 08/12/2026:
+   * 6 de 10 consultas falhavam assim. Um parâmetro único por pedido faz o
+   * CDN tratar cada URL como objeto novo e devolver o CORS certo: 0 de 10
+   * falharam. É a única forma de ler o BC do navegador sem intermediário. */
+  function unique(url) {
+    return url + (url.includes('?') ? '&' : '?')
+      + '_=' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  async function fetchJson(rawUrl, timeoutMs = 12000) {
+    const url = unique(rawUrl);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -141,33 +153,46 @@ const BFXLive = (() => {
    * different thing and is counted apart, so the interface can say "não
    * consegui falar com o BC" instead of "não há nada novo". */
   async function probe(fromNumber, onProgress, lookahead = LOOKAHEAD) {
+    // Em blocos pequenos e em paralelo: a varredura inteira leva segundos em
+    // vez de um minuto. O bloco para assim que acha `lookahead` números vagos
+    // seguidos, então em dia parado são poucos pedidos.
     const found = [];
-    let misses = 0;
     let probes = 0;
     let networkErrors = 0;
     let firstError = null;
+    let highest = fromNumber;
+    let misses = 0;
     let number = fromNumber;
+
     while (misses < lookahead && probes < MAX_PROBES) {
-      number += 1;
-      probes += 1;
-      // Pausa curta entre pedidos: a consulta a cada minuto nunca vira rajada.
-      if (probes > 1) await new Promise((resolve) => setTimeout(resolve, PACE_MS));
+      const size = Math.min(BATCH, lookahead - misses, MAX_PROBES - probes);
+      const batch = [];
+      for (let i = 0; i < size; i += 1) { number += 1; batch.push(number); }
+      probes += size;
       if (onProgress) onProgress(probes);
-      let item = null;
-      try {
-        item = await communication(number);
-      } catch (error) {
-        networkErrors += 1;
-        firstError = firstError || error;
-        misses += 1;
-        continue;
-      }
-      if (!item) { misses += 1; continue; }
-      misses = 0;
-      if (/c[âa]mbio|d[óo]lar|swap|moeda estrangeira/i.test(item.subject + ' ' + item.text)) {
-        found.push(item);
+
+      const results = await Promise.all(batch.map(async (n) => {
+        try { return { n, item: await communication(n) }; }
+        catch (error) { return { n, error }; }
+      }));
+
+      for (const result of results) {
+        if (result.error) {
+          networkErrors += 1;
+          firstError = firstError || result.error;
+          misses += 1;
+          continue;
+        }
+        if (!result.item) { misses += 1; continue; }
+        misses = 0;
+        highest = Math.max(highest, result.n);
+        if (/c[âa]mbio|d[óo]lar|swap|moeda estrangeira/i.test(result.item.subject + ' ' + result.item.text)) {
+          found.push(result.item);
+        }
       }
     }
+    found.sort((a, b) => a.number - b.number);
+
     if (networkErrors === probes && probes > 0) {
       // O CDN do Banco Central guarda a resposta por 90 segundos sem declarar
       // `Vary: Origin`, então ele às vezes devolve ao navegador o cabeçalho
@@ -182,7 +207,7 @@ const BFXLive = (() => {
     }
     return {
       communications: found,
-      lastProbed: number - misses,
+      lastProbed: highest,
       probes,
       networkErrors
     };
@@ -290,6 +315,21 @@ const BFXLive = (() => {
   /** Both reserve concepts, each from its own series: 13982 is liquidity
    * (the headline number), 13621 is cash. Mixing them would paint a cash
    * figure into the liquidity card. */
+  /** A API de séries às vezes devolve 304 para um caminho mesmo sem pedido
+   * condicional: a borda guardou um "não modificado" e insiste nele por 15
+   * minutos (medido em 08/12/2026: `ultimos/3` devolvia 304 sempre e
+   * `ultimos/4` devolvia 200). O parâmetro único não resolve porque a borda
+   * ignora a query; o que muda a chave é o caminho, então pedimos uma linha
+   * a mais até sair dado. Sobra de linhas não atrapalha: só a última é usada. */
+  async function sgs(code, count) {
+    let lastError = null;
+    for (let extra = 0; extra < 3; extra += 1) {
+      try { return await fetchJson(SGS(code, count + extra)); }
+      catch (error) { lastError = error; }
+    }
+    throw lastError;
+  }
+
   async function reserves() {
     const toRows = (rows) => rows.map((row) => {
       const [day, month, year] = row.data.split('/');
@@ -298,12 +338,12 @@ const BFXLive = (() => {
         valueUsd: Math.round(Number(row.valor.replace(',', '.')) * 1e6)
       };
     });
-    const [liquidity, cash] = await Promise.all([fetchJson(SGS(13982, 3)), fetchJson(SGS(13621, 3))]);
+    const [liquidity, cash] = await Promise.all([sgs(13982, 3), sgs(13621, 3)]);
     return { liquidity: toRows(liquidity), cash: toRows(cash) };
   }
 
   async function ptax() {
-    const rows = await fetchJson(SGS(1, 2));
+    const rows = await sgs(1, 2);
     return rows.map((row) => {
       const [day, month, year] = row.data.split('/');
       return { date: `${year}-${month}-${day}`, value: Number(row.valor.replace(',', '.')) };

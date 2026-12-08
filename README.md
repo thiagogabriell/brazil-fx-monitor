@@ -38,24 +38,34 @@ a página diz qual é qual em vez de misturar:
 | Saldo das reservas | um dia útil |
 | Gasto, pelo arquivo mensal consolidado | de três a oito semanas |
 
-### O botão "Atualizar agora"
+### Atualização ao vivo
 
-Os três endpoints do Banco Central usados aqui liberam CORS para a origem do
-site, então o botão faz o **navegador falar direto com o Banco Central**: ele
-procura comunicados publicados depois do último que a automação conhece, lê o
-resultado dos leilões e atualiza a tela na hora. O que vem por esse caminho
-aparece marcado como **ao vivo**.
+Com a aba aberta, a página consulta o Banco Central **sozinha a cada minuto** e
+mostra quanto falta para a próxima consulta. Cada rodada lê os comunicados
+publicados depois do último que a automação conhece, mais o saldo das reservas e
+a PTAX, e atualiza a tela na hora. O que vem por esse caminho aparece marcado
+como **ao vivo**. O botão "Atualizar agora" faz a mesma coisa fora da hora.
 
 Se a consulta não alcançar o Banco Central, a página diz isso em vez de mostrar
-"nada de novo". A automação em Python continua sendo a fonte dos arquivos do
-repositório; o botão apenas antecipa o que ela gravaria na próxima rodada.
+"nada de novo", e espera mais antes de tentar de novo (1, 2, 4 e até 5 minutos),
+voltando a 1 minuto assim que o Banco Central responder. Com a aba escondida não
+consulta nada.
 
-**Limitação fora do nosso controle:** o CDN do Banco Central guarda a resposta
-por 90 segundos e **não declara `Vary: Origin`**. Com isso ele às vezes devolve
-ao navegador o cabeçalho CORS de outra origem, e o pedido é recusado. Não há
-correção possível do nosso lado. Por isso a coleta automática, que não passa por
-CORS, roda **a cada 15 minutos em dias úteis** das 8h às 19h de São Paulo: é ela
-que garante que o dado chega, com o botão servindo de atalho quando funciona.
+**Duas armadilhas do CDN do Banco Central, as duas contornadas:**
+
+1. A resposta dos comunicados fica guardada por 90 segundos **sem `Vary:
+   Origin`**, então o CDN devolvia ao navegador o cabeçalho CORS de outra origem
+   e o pedido morria. Medido em 08/12/2026: 6 de 10 consultas falhavam. Cada
+   pedido agora leva um parâmetro único, o que obriga o CDN a tratá-lo como
+   objeto novo: 0 de 10 falharam.
+2. A API de séries às vezes devolve **304 para um caminho mesmo sem pedido
+   condicional**, e insiste nisso por 15 minutos. Pedimos uma linha a mais até
+   sair dado, porque o que muda a chave do cache é o caminho, não a query.
+
+A coleta em Python continua sendo a fonte dos arquivos do repositório: é o
+registro histórico. O GitHub derruba agendamento frequente (com `*/15` e com
+`*/30` saiu cerca de uma execução por dia, em horário aleatório), então quem
+garante o minuto a minuto é a página, não o GitHub Actions.
 
 ### Operações anunciadas e ainda não realizadas
 
@@ -230,7 +240,7 @@ severa · 81-100 Pressão crítica.
 
 | Workflow | Quando roda | O que faz |
 |---|---|---|
-| `collect-intraday.yml` | Dias úteis, a cada 15 min, 8h-19h de São Paulo | Comunicados de leilão do dia, PTAX e reservas |
+| `collect-intraday.yml` | Dias úteis, 2x por hora, 8h-19h de São Paulo | Comunicados de leilão do dia, PTAX e reservas |
 | `collect-daily.yml` | Dias úteis, 17h40 de São Paulo | Todas as fontes |
 | `collect-interventions.yml` | Dias úteis a partir do dia 20 e às segundas | Atuações e comunicados |
 | `validate-sources.yml` | Dias úteis, manhã | Confere endpoints e layout do CSV |
