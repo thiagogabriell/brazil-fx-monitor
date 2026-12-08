@@ -3,10 +3,10 @@
  "unit": "USD cents",
  "concept": "Leiloes de cambio divulgados pelo Banco Central por comunicado, no mesmo dia, que ainda nao entraram no arquivo mensal de atuacoes.",
  "covers_after": "2026-10-27",
- "last_communication_number": 46456,
- "scanned_until_date": "2026-12-07",
- "reference_date": "2026-12-07",
- "collected_at": "2026-12-08T00:19:02+00:00",
+ "last_communication_number": 46463,
+ "scanned_until_date": "2026-12-08",
+ "reference_date": "2026-12-08",
+ "collected_at": "2026-12-08T21:09:12+00:00",
  "source": {
   "name": "Banco Central do Brasil - Comunicados",
   "endpoint": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibeoutrasnormas?p1=COMUNICADO&p2=<numero>",
@@ -17,24 +17,9 @@
   "O arquivo mensal continua sendo a fonte oficial consolidada; estas operacoes saem daqui assim que ele as incorpora."
  ],
  "scheduled_note": "Leiloes ja anunciados e ainda nao realizados. O valor e o teto anunciado, nao o valor aceito. Nunca entra em nenhum total de gasto.",
- "scheduled_count": 1,
- "scheduled": [
-  {
-   "auction_date": "2026-12-08",
-   "category": "sale_with_repurchase",
-   "nature_published": null,
-   "subject": "Divulga a realização de leilões de venda conjugados com leilões de compra de moeda estrangeira no mercado interbancário de câmbio, na modalidade pós-fixado Selic",
-   "ceiling_usd_cents": 200000000000,
-   "ceiling_is_maximum": true,
-   "settlement_date": "2026-12-10",
-   "communication_number": 46455,
-   "published_at_sao_paulo": "7/12/2026 18:30",
-   "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46455",
-   "status": "anunciada",
-   "counts_as_spending": false
-  }
- ],
- "auction_count": 51,
+ "scheduled_count": 0,
+ "scheduled": [],
+ "auction_count": 53,
  "unparsed_count": 0,
  "unparsed": [],
  "auctions": [
@@ -1258,6 +1243,54 @@
     "communication_number": 46453,
     "published_at_sao_paulo": "7/12/2026 11:46",
     "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46453"
+   },
+   "parsed": true,
+   "no_bids_accepted": false
+  },
+  {
+   "auction": "383/2026",
+   "kind": "cambio",
+   "category": "sale_with_repurchase",
+   "nature_published": "Venda Conjugada com Compra Pós-Fixado Selic",
+   "trade_date": "2026-12-08",
+   "settlement_date": "2026-12-10",
+   "maturity_date": "2027-02-02",
+   "accepted_usd_cents": 50000000000,
+   "cut_rate": 5.447,
+   "purpose": null,
+   "announcement": {
+    "communication_number": 46458,
+    "published_at_sao_paulo": "8/12/2026 10:30",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46458"
+   },
+   "result": {
+    "communication_number": 46460,
+    "published_at_sao_paulo": "8/12/2026 10:44",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46460"
+   },
+   "parsed": true,
+   "no_bids_accepted": false
+  },
+  {
+   "auction": "384/2026",
+   "kind": "cambio",
+   "category": "sale_with_repurchase",
+   "nature_published": "Venda Conjugada com Compra Pós-Fixado Selic",
+   "trade_date": "2026-12-08",
+   "settlement_date": "2026-12-10",
+   "maturity_date": "2027-10-04",
+   "accepted_usd_cents": 150000000000,
+   "cut_rate": 5.958,
+   "purpose": null,
+   "announcement": {
+    "communication_number": 46459,
+    "published_at_sao_paulo": "8/12/2026 10:30",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46459"
+   },
+   "result": {
+    "communication_number": 46461,
+    "published_at_sao_paulo": "8/12/2026 10:44",
+    "url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46461"
    },
    "parsed": true,
    "no_bids_accepted": false

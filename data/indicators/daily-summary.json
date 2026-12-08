@@ -1,37 +1,37 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-08T07:15:05+00:00",
- "generated_at_sao_paulo": "2026-12-08T04:15:05-03:00",
+ "generated_at": "2026-12-08T21:09:14+00:00",
+ "generated_at_sao_paulo": "2026-12-08T18:09:14-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-08",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
-  "reserves": "2026-12-04",
-  "interventions": "2026-12-07",
-  "exchange_rate": "2026-12-07",
+  "reserves": "2026-12-07",
+  "interventions": "2026-12-08",
+  "exchange_rate": "2026-12-08",
   "exchange_flow": "2026-10-01"
  },
  "blocks": [
   {
    "key": "reserves_balance",
    "title": "Saldo das reservas internacionais",
-   "text": "Em 4 de dezembro de 2026 as reservas internacionais do Brasil no conceito caixa somavam US$ 358,46 bilhões. A variação em relação a 3 de dezembro de 2026, o dia útil anterior publicado, foi de US$ 526,0 milhões (+0,15%).",
+   "text": "Em 7 de dezembro de 2026 as reservas internacionais do Brasil no conceito caixa somavam US$ 358,77 bilhões. A variação em relação a 4 de dezembro de 2026, o dia útil anterior publicado, foi de US$ 309,0 milhões (+0,09%).",
    "source": "SGS 13621 (BCB)",
-   "reference_date": "2026-12-04"
+   "reference_date": "2026-12-07"
   },
   {
    "key": "reserves_windows",
    "title": "Variação em janelas mais longas",
-   "text": "Nos últimos 7 dias a variação foi de -1,06%; em 30 dias, -2,42%; em 90 dias, -3,87%; e em 365 dias, -0,63%. O maior saldo da série foi US$ 390,51 bilhões em 25 de junho de 2019, ou seja -8,21% em relação ao saldo atual.",
+   "text": "Nos últimos 7 dias a variação foi de -0,28%; em 30 dias, -2,35%; em 90 dias, -3,77%; e em 365 dias, -0,53%. O maior saldo da série foi US$ 390,51 bilhões em 25 de junho de 2019, ou seja -8,13% em relação ao saldo atual.",
    "source": "SGS 13621 (BCB)",
-   "reference_date": "2026-12-04"
+   "reference_date": "2026-12-07"
   },
   {
    "key": "interventions",
    "title": "Intervenções confirmadas",
-   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 7 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 1,00 bilhões em 30 dias, US$ 3,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
+   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 8 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 1,00 bilhões em 30 dias, US$ 3,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-07"
+   "reference_date": "2026-12-08"
   },
   {
    "key": "last_sale",
@@ -45,14 +45,14 @@
    "title": "Operações temporárias e swaps",
    "text": "Há 9 operação(ões) temporária(s) em aberto, somando US$ 7,50 bilhões. Essas operações têm recompra contratada e não são consumo permanente das reservas. O estoque nocional de swaps cambiais tradicionais é de US$ 90,25 bilhões e o de swaps reversos é de US$ 0. Valor nocional de swap não é dólar retirado das reservas.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-07"
+   "reference_date": "2026-12-08"
   },
   {
    "key": "exchange_rate",
    "title": "Comportamento do dólar",
-   "text": "A PTAX de venda de 7 de dezembro de 2026 ficou em R$ 5,6706, variação de -0,40% em relação ao dia útil anterior. Em 30 dias a variação é de +3,08% e em 365 dias, +6,18%. Na janela de 12 meses a máxima foi R$ 5,9708 e a mínima R$ 4,8973.",
+   "text": "A PTAX de venda de 8 de dezembro de 2026 ficou em R$ 5,7726, variação de +1,80% em relação ao dia útil anterior. Em 30 dias a variação é de +4,93% e em 365 dias, +6,41%. Na janela de 12 meses a máxima foi R$ 5,9708 e a mínima R$ 4,8973.",
    "source": "SGS 1 (BCB)",
-   "reference_date": "2026-12-07"
+   "reference_date": "2026-12-08"
   },
   {
    "key": "flow",
@@ -64,36 +64,36 @@
   {
    "key": "reconciliation",
    "title": "Conciliação do último dia",
-   "text": "No dia 4 de dezembro de 2026 o saldo saiu de US$ 357,94 bilhões para US$ 358,46 bilhões. As atuações desse dia ainda não foram publicadas pelo Banco Central, portanto a parte explicada da variação não pode ser calculada.",
+   "text": "No dia 7 de dezembro de 2026 o saldo saiu de US$ 358,46 bilhões para US$ 358,77 bilhões. As atuações desse dia ainda não foram publicadas pelo Banco Central, portanto a parte explicada da variação não pode ser calculada.",
    "source": "Conciliação desta aplicação",
-   "reference_date": "2026-12-04"
+   "reference_date": "2026-12-07"
   },
   {
    "key": "patterns",
    "title": "Padrões identificados",
    "text": "Padrões identificados: Aumento na frequencia de vendas diretas de dolares; Reducao acelerada das reservas; Desvalorizacao persistente do real; Saida liquida persistente de dolares; Aumento de operacoes temporarias em aberto; Aproximacao do menor saldo dos ultimos 12 meses.",
    "source": "Análise desta aplicação",
-   "reference_date": "2026-12-04"
+   "reference_date": "2026-12-07"
   },
   {
    "key": "alerts",
    "title": "Alertas",
-   "text": "4 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhao em um dia; Reducao das reservas acima de 2% em 30 dias; Reducao das reservas acima de 1% em 7 dias; Novo comunicado sobre intervencao.",
+   "text": "3 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhao em um dia; Reducao das reservas acima de 2% em 30 dias; Novo comunicado sobre intervencao.",
    "source": "Central de alertas desta aplicação",
    "reference_date": null
   },
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 47.5 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 49.3 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
  ],
  "pending_information": [
-  "O saldo das reservas de 8 de dezembro de 2026 ainda não foi publicado; o último disponível é de 4 de dezembro de 2026.",
-  "As atuações no mercado de câmbio posteriores a 7 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
+  "O saldo das reservas de 8 de dezembro de 2026 ainda não foi publicado; o último disponível é de 7 de dezembro de 2026.",
+  "As atuações no mercado de câmbio posteriores a 8 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
- "headline": "Reservas em US$ 358,46 bilhões (+0,15% no dia) e PTAX em R$ 5,6706 (-0,40%)."
+ "headline": "Reservas em US$ 358,77 bilhões (+0,09% no dia) e PTAX em R$ 5,7726 (+1,80%)."
 }

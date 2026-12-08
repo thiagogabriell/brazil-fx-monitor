@@ -1,5 +1,5 @@
 {
- "score": 47.5,
+ "score": 49.3,
  "classification": {
   "band": [
    41,
@@ -45,10 +45,10 @@
      100
     ]
    ],
-   "observed_value": -2.4219,
-   "score": 73.7,
+   "observed_value": -2.3487,
+   "score": 72.48,
    "available": true,
-   "justification": "As reservas variaram -2.42% em 30 dias. A escala atribui 74 pontos a essa variacao."
+   "justification": "As reservas variaram -2.35% em 30 dias. A escala atribui 72 pontos a essa variacao."
   },
   {
    "key": "reserves_change_90d_pct",
@@ -82,10 +82,10 @@
      100
     ]
    ],
-   "observed_value": -3.8664,
-   "score": 68.66,
+   "observed_value": -3.7719,
+   "score": 67.72,
    "available": true,
-   "justification": "As reservas variaram -3.87% em 90 dias, equivalente a 69 pontos."
+   "justification": "As reservas variaram -3.77% em 90 dias, equivalente a 68 pontos."
   },
   {
    "key": "direct_sale_days_30d",
@@ -156,8 +156,8 @@
      100
     ]
    ],
-   "observed_value": 0.8369,
-   "score": 39.56,
+   "observed_value": 0.8362,
+   "score": 39.54,
    "available": true,
    "justification": "As vendas diretas de 90 dias somam 0.84% das reservas atuais, o que vale 40 pontos."
   },
@@ -230,10 +230,10 @@
      100
     ]
    ],
-   "observed_value": 3.0775,
-   "score": 38.98,
+   "observed_value": 4.9316,
+   "score": 54.43,
    "available": true,
-   "justification": "A PTAX variou +3.08% em 30 dias, o que vale 39 pontos."
+   "justification": "A PTAX variou +4.93% em 30 dias, o que vale 54 pontos."
   },
   {
    "key": "brl_change_90d_pct",
@@ -267,10 +267,10 @@
      100
     ]
    ],
-   "observed_value": 11.5031,
-   "score": 58.23,
+   "observed_value": 13.2349,
+   "score": 62.37,
    "available": true,
-   "justification": "A PTAX variou +11.50% em 90 dias, o que vale 58 pontos."
+   "justification": "A PTAX variou +13.23% em 90 dias, o que vale 62 pontos."
   },
   {
    "key": "financial_account_3m_usd_million",
@@ -374,8 +374,8 @@
      100
     ]
    ],
-   "observed_value": 2.0923,
-   "score": 45.77,
+   "observed_value": 2.0905,
+   "score": 45.75,
    "available": true,
    "justification": "As operacoes temporarias em aberto somam 2.09% das reservas, o que vale 46 pontos."
   },
@@ -444,8 +444,8 @@
      100
     ]
    ],
-   "observed_value": 14.056,
-   "score": 38.15,
+   "observed_value": 14.068,
+   "score": 38.11,
    "available": true,
    "justification": "As reservas cobrem 14.1 meses de importacoes, o que vale 38 pontos."
   }
@@ -492,26 +492,26 @@
  "disclaimer": "Indicador experimental desta aplicacao. Nao e classificacao oficial do Banco Central, nao e previsao de crise e nao e recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponivel. Cada sub_score vem de uma funcao linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-08T00:19:03+00:00",
+ "generated_at": "2026-12-08T21:09:13+00:00",
  "reference_dates": {
-  "reserves": "2026-12-04",
-  "interventions": "2026-12-07",
-  "exchange_rate": "2026-12-07",
+  "reserves": "2026-12-07",
+  "interventions": "2026-12-08",
+  "exchange_rate": "2026-12-08",
   "exchange_flow": "2026-10-01"
  },
  "observed_values": {
-  "reserves_change_30d_pct": -2.4219,
-  "reserves_change_90d_pct": -3.8664,
+  "reserves_change_30d_pct": -2.3487,
+  "reserves_change_90d_pct": -3.7719,
   "direct_sale_days_30d": 1.0,
-  "sold_vs_reserves_90d_pct": 0.8369,
+  "sold_vs_reserves_90d_pct": 0.8362,
   "intervention_acceleration_ratio": 1.0,
-  "brl_change_30d_pct": 3.0775,
-  "brl_change_90d_pct": 11.5031,
+  "brl_change_30d_pct": 4.9316,
+  "brl_change_90d_pct": 13.2349,
   "financial_account_3m_usd_million": -20103.7,
   "persistence_after_intervention_pct": 39.87,
-  "open_temporary_vs_reserves_pct": 2.0923,
+  "open_temporary_vs_reserves_pct": 2.0905,
   "reserves_to_short_term_debt": null,
-  "import_coverage_months": 14.056
+  "import_coverage_months": 14.068
  },
  "history": [
   {
