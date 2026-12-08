@@ -203,7 +203,25 @@ window.PAGE = (() => {
     swap_reverse: 'swap cambial reverso'
   };
 
+  /** Qual campo do dia prova que o resultado daquele anúncio já saiu. Enquanto
+   * o resultado não chega, o anúncio é só um teto e fica na faixa azul; depois
+   * que chega, o valor aceito está na tabela e repetir "ainda sem resultado"
+   * contradiz a própria página. */
+  const RESULT_FIELD = {
+    spot_sale: 'sold_usd_cents',
+    spot_purchase: 'bought_usd_cents',
+    sale_with_repurchase: 'lent_usd_cents',
+    swap_traditional: 'swap_notional_usd_cents',
+    swap_reverse: 'swap_notional_usd_cents'
+  };
+
   function renderScheduled() {
+    const resolved = new Map(opsByDay().map((day) => [day.date, day]));
+    const hasResult = (item) => {
+      const day = resolved.get(item.date);
+      const field = RESULT_FIELD[item.category];
+      return Boolean(day && field && (day[field] || 0) > 0);
+    };
     const fromFile = ((recent && recent.scheduled) || []).map((item) => ({
       date: item.auction_date, category: item.category, ceiling: item.ceiling_usd_cents,
       settlement: item.settlement_date, number: item.communication_number, url: item.url, live: false
@@ -213,7 +231,7 @@ window.PAGE = (() => {
       .filter((item) => !known.has(String(item.number)))
       .map((item) => ({ date: item.auctionDate, category: item.category, ceiling: item.ceilingCents,
         settlement: item.settlementDate, number: item.number, url: item.url, live: true })))
-      .filter((item) => item.date >= BFX.todaySaoPaulo())
+      .filter((item) => item.date >= BFX.todaySaoPaulo() && !hasResult(item))
       .sort((a, b) => a.date.localeCompare(b.date));
 
     const container = document.getElementById('scheduled');
