@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import random
+import re
 import time
 import urllib.error
 import urllib.request
@@ -130,10 +131,18 @@ def fetch_bytes(url: str, *, timeout: int = TIMEOUT_SECONDS) -> bytes:
             if exc.code != 429 and 400 <= exc.code < 500:
                 raise SourceUnavailable(f"{url} -> HTTP {exc.code}") from exc
             if exc.code == 304:
-                # The BCB gateway occasionally answers 304 to a request that
-                # carried no conditional header, which urllib surfaces as an
-                # error with an empty body. Ask again bypassing the cache.
-                url = url + ("&" if "?" in url else "?") + f"_nocache={int(time.time())}"
+                # The BCB gateway answers 304 to a request that carried no
+                # conditional header at all, and keeps doing it for the whole
+                # cache lifetime. Measured on 2026-12-08: the SGS edge pinned
+                # `ultimos/3` on 304 while `ultimos/4` answered 200, and a
+                # query parameter made no difference because the edge keys on
+                # the path. So bump the row count when the URL has one, and
+                # only fall back to a query parameter when it does not.
+                rows = re.search(r"/ultimos/(\d+)", url)
+                if rows:
+                    url = url[: rows.start(1)] + str(int(rows.group(1)) + 1) + url[rows.end(1) :]
+                else:
+                    url = url + ("&" if "?" in url else "?") + f"_nocache={int(time.time())}"
             log.warning("GET %s -> HTTP %s (attempt %s)", url, exc.code, attempt)
         except Exception as exc:  # noqa: BLE001 - network layer is broad
             last = exc
