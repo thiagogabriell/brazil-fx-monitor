@@ -21,6 +21,7 @@ const BFXLive = (() => {
   const LOOKAHEAD = 10;   // quantos números vagos antes de desistir
   const MAX_PROBES = 30;  // teto de requisições por clique
   const BATCH = 5;        // pedidos em paralelo por rodada
+  const RETRIES = 3;      // tentativas por número antes de desistir dele
   const AUTO_LOOKAHEAD = 3; // na checagem automática, bastam 3 números vagos
 
   const MONTHS = {
@@ -156,6 +157,11 @@ const BFXLive = (() => {
     // Em blocos pequenos e em paralelo: a varredura inteira leva segundos em
     // vez de um minuto. O bloco para assim que acha `lookahead` números vagos
     // seguidos, então em dia parado são poucos pedidos.
+    //
+    // Um pedido que não chega ao Banco Central NÃO é um número vago. Confundir
+    // os dois encerrava a varredura antes da hora e podia esconder um leilão
+    // recém-publicado, então aqui um erro de rede só conta como erro: tenta de
+    // novo e, se insistir em falhar, fica de fora da conta de parada.
     const found = [];
     let probes = 0;
     let networkErrors = 0;
@@ -164,23 +170,36 @@ const BFXLive = (() => {
     let misses = 0;
     let number = fromNumber;
 
+    const ask = async (n) => {
+      for (let attempt = 1; attempt <= RETRIES; attempt += 1) {
+        try { return { n, item: await communication(n) }; }
+        catch (error) {
+          if (attempt === RETRIES) return { n, error };
+          await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
+        }
+      }
+      return { n, error: new Error('sem resposta') };
+    };
+
     while (misses < lookahead && probes < MAX_PROBES) {
-      const size = Math.min(BATCH, lookahead - misses, MAX_PROBES - probes);
+      const size = Math.min(BATCH, MAX_PROBES - probes);
       const batch = [];
       for (let i = 0; i < size; i += 1) { number += 1; batch.push(number); }
       probes += size;
       if (onProgress) onProgress(probes);
 
-      const results = await Promise.all(batch.map(async (n) => {
-        try { return { n, item: await communication(n) }; }
-        catch (error) { return { n, error }; }
-      }));
+      const results = await Promise.all(batch.map(ask));
+      if (results.every((result) => result.error)) {
+        // Bloco inteiro mudo: aí sim é o Banco Central fora de alcance.
+        firstError = firstError || results[0].error;
+        networkErrors += size;
+        break;
+      }
 
       for (const result of results) {
         if (result.error) {
           networkErrors += 1;
           firstError = firstError || result.error;
-          misses += 1;
           continue;
         }
         if (!result.item) { misses += 1; continue; }
@@ -353,7 +372,7 @@ const BFXLive = (() => {
   /** One round trip to the Banco Central. Returns what is newer than `since`. */
   async function refresh({ lastCommunication, onProgress, auto = false }) {
     const result = {
-      ok: true, errors: [], auctions: [], scheduled: [],
+      ok: true, errors: [], warnings: [], auctions: [], scheduled: [],
       reserves: { liquidity: [], cash: [] }, ptax: [], probes: 0, lastProbed: lastCommunication
     };
 
@@ -368,10 +387,12 @@ const BFXLive = (() => {
       result.scheduled = parseScheduled(walk.value.communications);
       result.probes = walk.value.probes;
       result.lastProbed = walk.value.lastProbed;
+      // Alguns números sem resposta não invalidam a rodada: o que foi lido
+      // vale, e insistir em "falhou" faria a página recuar o relógio sem
+      // motivo. Vira só um aviso ao lado do resultado.
       if (walk.value.networkErrors) {
-        result.errors.push(
-          `${walk.value.networkErrors} de ${walk.value.probes} consultas de `
-          + 'comunicado não chegaram ao Banco Central'
+        result.warnings.push(
+          `${walk.value.networkErrors} de ${walk.value.probes} números não responderam`
         );
       }
     } else if (walk.status === 'rejected') {

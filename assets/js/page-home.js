@@ -396,9 +396,12 @@ window.PAGE = (() => {
       renderHeadline(); renderScheduled(); renderTable();
 
       const fresh = result.auctions.filter((a) => a.category === 'spot_sale' || a.category === 'sale_with_repurchase');
+      const warn = (result.warnings || []).length
+        ? ` · <span class="na">${BFX.escapeHtml(result.warnings.join('; '))}</span>` : '';
       status.innerHTML = result.ok
         ? `Banco Central consultado às ${live.at.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
           + (fresh.length ? ` · <strong>${fresh.length} operação(ões) nova(s) encontrada(s)</strong>` : ' · nada de novo além do que já estava na tela')
+          + warn
         : `<span class="na">consulta parcial: ${BFX.escapeHtml(result.errors.join('; '))}</span>`;
     } catch (error) {
       status.innerHTML = `<span class="na">não foi possível consultar o Banco Central agora: ${BFX.escapeHtml(error.message)}</span>`;
