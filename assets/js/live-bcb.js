@@ -182,7 +182,9 @@ const BFXLive = (() => {
     };
 
     while (misses < lookahead && probes < MAX_PROBES) {
-      const size = Math.min(BATCH, MAX_PROBES - probes);
+      // Nunca pedir mais números do que faltam para a regra de parada: com
+      // lookahead 3 a rodada automática gasta 3 pedidos, não 5.
+      const size = Math.min(BATCH, lookahead - misses, MAX_PROBES - probes);
       const batch = [];
       for (let i = 0; i < size; i += 1) { number += 1; batch.push(number); }
       probes += size;

@@ -343,11 +343,18 @@ window.PAGE = (() => {
     document.getElementById('rows').innerHTML = rows.join('')
       || '<tr><td colspan="6" class="pending">Nenhum dia no período.</td></tr>';
 
+    // Com o filtro ligado a tabela pula dias, e um dia pulado parece dado que
+    // faltou. Dizer quantos ficaram de fora, e por quê, evita essa leitura.
     const count = onlyOps
       ? days.filter((day) => day.sold_usd_cents > 0 || day.lent_usd_cents > 0).length
       : rows.length;
+    const hiddenSwap = onlyOps
+      ? days.filter((day) => !(day.sold_usd_cents > 0 || day.lent_usd_cents > 0)
+          && (day.swap_notional_usd_cents || 0) > 0).length
+      : 0;
     document.getElementById('row-count').textContent = onlyOps
       ? `${plural(count, 'dia', 'dias')} com venda ou empréstimo desde ${BFX.date(days[0] ? days[0].date : null)}, toda a série.`
+        + (hiddenSwap ? ` ${plural(hiddenSwap, 'dia', 'dias')} só com swap ${hiddenSwap === 1 ? 'está escondido' : 'estão escondidos'}: desmarque para ver.` : '')
       : `${plural(count, 'dia útil', 'dias úteis')}, do mais recente para o mais antigo.`;
     document.getElementById('day-buttons').hidden = onlyOps;
     document.querySelectorAll('[data-days]').forEach((button) => {
