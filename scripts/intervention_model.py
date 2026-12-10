@@ -1,7 +1,7 @@
 """Classification of BCB foreign-exchange operations.
 
 The mapping below is derived strictly from the two columns the Banco Central
-publishes in the "Historico de atuacoes no mercado de cambio" dataset
+publishes in the "Histórico de atuações no mercado de câmbio" dataset
 (``Instrumento`` and ``Modalidade``). Nothing is inferred beyond them.
 
 ``reserve_effect`` answers one question only: does this operation, by itself,
@@ -25,13 +25,13 @@ CATEGORIES: dict[str, dict] = {
         "temporary": True,
         "color_role": "temporary",
         "explanation": (
-            "Venda a vista que o proprio Banco Central publica com data de "
+            "Venda a vista que o próprio Banco Central publica com data de "
             "vencimento, ou seja, com retorno contratado. Sai agora e volta na "
-            "data informada, portanto nao e consumo permanente das reservas."
+            "data informada, portanto não é consumo permanente das reservas."
         ),
     },
     "spot_sale": {
-        "label": "Venda direta de dolares a vista",
+        "label": "Venda direta de dólares a vista",
         "short_label": "Venda a vista",
         "reserve_effect": "decrease",
         "notional": False,
@@ -39,11 +39,11 @@ CATEGORIES: dict[str, dict] = {
         "color_role": "outflow",
         "explanation": (
             "Venda definitiva de moeda estrangeira ao mercado. Reduz as "
-            "reservas internacionais na data de liquidacao."
+            "reservas internacionais na data de liquidação."
         ),
     },
     "spot_purchase": {
-        "label": "Compra direta de dolares a vista",
+        "label": "Compra direta de dólares a vista",
         "short_label": "Compra a vista",
         "reserve_effect": "increase",
         "notional": False,
@@ -51,7 +51,7 @@ CATEGORIES: dict[str, dict] = {
         "color_role": "inflow",
         "explanation": (
             "Compra definitiva de moeda estrangeira no mercado. Aumenta as "
-            "reservas internacionais na data de liquidacao."
+            "reservas internacionais na data de liquidação."
         ),
     },
     "forward_purchase": {
@@ -62,8 +62,8 @@ CATEGORIES: dict[str, dict] = {
         "temporary": False,
         "color_role": "inflow",
         "explanation": (
-            "Compra de moeda estrangeira com liquidacao futura. O efeito sobre "
-            "as reservas ocorre na data de liquidacao informada."
+            "Compra de moeda estrangeira com liquidação futura. O efeito sobre "
+            "as reservas ocorre na data de liquidação informada."
         ),
     },
     "sale_with_repurchase": {
@@ -74,8 +74,8 @@ CATEGORIES: dict[str, dict] = {
         "temporary": True,
         "color_role": "temporary",
         "explanation": (
-            "Fornecimento temporario de dolares ao mercado. O BCB vende agora e "
-            "recompra na data de vencimento, portanto nao e consumo permanente "
+            "Fornecimento temporário de dólares ao mercado. O BCB vende agora e "
+            "recompra na data de vencimento, portanto não é consumo permanente "
             "das reservas. No conceito liquidez o efeito e diferente do "
             "conceito caixa."
         ),
@@ -88,7 +88,7 @@ CATEGORIES: dict[str, dict] = {
         "temporary": True,
         "color_role": "temporary",
         "explanation": (
-            "Operacao compromissada com titulos soberanos. Troca temporaria de "
+            "Operação compromissada com títulos soberanos. Troca temporária de "
             "ativos por liquidez em moeda estrangeira, com retorno contratado."
         ),
     },
@@ -101,7 +101,7 @@ CATEGORIES: dict[str, dict] = {
         "color_role": "temporary",
         "explanation": (
             "Linha de emprestimo em moeda estrangeira concedida pelo BCB, com "
-            "devolucao contratada na data de vencimento."
+            "devolução contratada na data de vencimento."
         ),
     },
     "swap_traditional": {
@@ -113,7 +113,7 @@ CATEGORIES: dict[str, dict] = {
         "color_role": "notional",
         "explanation": (
             "Contrato de derivativo liquidado em reais. O valor e nocional: um "
-            "swap cambial tradicional NAO representa venda de dolares das "
+            "swap cambial tradicional NAO representa venda de dólares das "
             "reservas internacionais."
         ),
     },
@@ -126,7 +126,7 @@ CATEGORIES: dict[str, dict] = {
         "color_role": "notional",
         "explanation": (
             "Swap cambial na ponta inversa, tambem liquidado em reais. Valor "
-            "nocional, sem saida de dolares das reservas."
+            "nocional, sem saída de dólares das reservas."
         ),
     },
 }
@@ -149,10 +149,10 @@ _SWAP_MODALITY_MAP: dict[str, str] = {
 # Only these modality values disclose the asset class used. Everything else is
 # genuinely not published and must be reported as such.
 ASSET_CLASS_BY_MODALITY: dict[str, str] = {
-    "Títulos Soberanos (Global Bonds)": "Titulos soberanos (Global Bonds)",
+    "Títulos Soberanos (Global Bonds)": "Títulos soberanos (Global Bonds)",
 }
 
-ASSET_CLASS_UNDISCLOSED = "Ativo de origem nao divulgado pelo Banco Central."
+ASSET_CLASS_UNDISCLOSED = "Ativo de origem não divulgado pelo Banco Central."
 
 
 def classify(
@@ -176,12 +176,12 @@ def classify(
         if key:
             return key, None
         # An unseen swap modality is reported, not guessed into a bucket.
-        return None, f"modalidade de swap nao mapeada: {modality!r}"
+        return None, f"modalidade de swap não mapeada: {modality!r}"
 
     key = _INSTRUMENT_MAP.get(instrument)
     if key:
         return key, None
-    return None, f"instrumento nao mapeado: {instrument!r}"
+    return None, f"instrumento não mapeado: {instrument!r}"
 
 
 def asset_class_for(modality: str) -> str:

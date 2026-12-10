@@ -85,16 +85,16 @@ def main() -> int:
             "unit": "USD cents",
             "timezone": "America/Sao_Paulo",
             "concept": (
-                "Comunicados do Banco Central associados as atuacoes no mercado "
-                "de cambio, reconstruidos a partir do numero do comunicado "
-                "publicado no conjunto de dados de atuacoes."
+                "Comunicados do Banco Central associados as atuações no mercado "
+                "de câmbio, reconstruidos a partir do número do comunicado "
+                "publicado no conjunto de dados de atuações."
             ),
             "limitations": [
-                "O texto do comunicado nao esta disponivel em formato aberto; o "
+                "O texto do comunicado não esta disponível em formato aberto; o "
                 "campo 'official_reason' permanece nulo e o link oficial leva "
                 "ao comunicado completo.",
-                f"{without_communication} operacoes historicas nao trazem numero "
-                "de comunicado na fonte, em geral operacoes diretas anteriores "
+                f"{without_communication} operações históricas não trazem número "
+                "de comunicado na fonte, em geral operações diretas anteriores "
                 "a 2003.",
             ],
             "source": {

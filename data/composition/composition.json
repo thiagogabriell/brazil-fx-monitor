@@ -2,9 +2,9 @@
  "schema": "composition/v1",
  "available_via_api": false,
  "status": "unavailable_via_official_api",
- "unavailable_label": "Ativo de origem nao divulgado pelo Banco Central.",
- "explanation": "O Banco Central nao publica a composicao das reservas internacionais em API, serie temporal ou dado aberto. A abertura por moeda e por classe de ativo existe apenas em publicacoes em PDF, com periodicidade anual para o relatorio de gestao. Por isso esta aplicacao nao exibe percentuais de composicao: qualquer numero diario aqui seria estimativa, nao dado oficial.",
- "perspective_warning": "A distribuicao por moeda e a distribuicao por classe de ativo sao duas oticas das mesmas reservas. Nao devem ser somadas.",
+ "unavailable_label": "Ativo de origem não divulgado pelo Banco Central.",
+ "explanation": "O Banco Central não publica a composição das reservas internacionais em API, série temporal ou dado aberto. A abertura por moeda e por classe de ativo existe apenas em publicações em PDF, com periodicidade anual para o relatório de gestão. Por isso esta aplicação não exibe percentuais de composição: qualquer número diário aqui seria estimativa, não dado oficial.",
+ "perspective_warning": "A distribuição por moeda e a distribuição por classe de ativo são duas óticas das mesmas reservas. Não devem ser somadas.",
  "currency_buckets": [
   {
    "code": "USD",
@@ -83,7 +83,7 @@
   },
   {
    "key": "foreign_government_bonds",
-   "label": "Titulos publicos estrangeiros",
+   "label": "Títulos públicos estrangeiros",
    "value_usd": null,
    "share_pct": null,
    "original_quantity": null,
@@ -92,7 +92,7 @@
   },
   {
    "key": "other_debt",
-   "label": "Outros titulos de divida",
+   "label": "Outros títulos de divida",
    "value_usd": null,
    "share_pct": null,
    "original_quantity": null,
@@ -119,7 +119,7 @@
   },
   {
    "key": "imf_reserve_position",
-   "label": "Posicao de reserva no FMI",
+   "label": "Posição de reserva no FMI",
    "value_usd": null,
    "share_pct": null,
    "original_quantity": null,
@@ -141,25 +141,25 @@
    "name": "Reservas internacionais (pagina institucional do BCB)",
    "url": "https://www.bcb.gov.br/estabilidadefinanceira/reservasinternacionais",
    "machine_readable": false,
-   "content": "Conceitos, metodologia e links para os relatorios."
+   "content": "Conceitos, metodologia e links para os relatórios."
   },
   {
-   "name": "Relatorio de Gestao das Reservas Internacionais",
+   "name": "Relatório de Gestão das Reservas Internacionais",
    "url": "https://www.bcb.gov.br/publicacoes/relatoriogestaoreservas",
    "machine_readable": false,
-   "content": "Publicacao anual em PDF com a composicao por moeda e por classe de ativo, retornos e politica de investimento."
+   "content": "Publicação anual em PDF com a composição por moeda e por classe de ativo, retornos e política de investimento."
   },
   {
    "name": "Demonstrativo de reservas internacionais e liquidez em moeda estrangeira",
    "url": "https://www.bcb.gov.br/estatisticas/reservasinternacionaisliquidezmoedaestrangeira",
    "machine_readable": false,
-   "content": "Template de divulgacao do FMI (SDDS) com ativos de reserva, compromissos e posicoes em derivativos."
+   "content": "Template de divulgação do FMI (SDDS) com ativos de reserva, compromissos e posições em derivativos."
   },
   {
    "name": "International Monetary Fund - Brazil data",
    "url": "https://www.imf.org/en/Countries/BRA",
    "machine_readable": false,
-   "content": "Dados agregados de reservas e DES do Brasil nas publicacoes do FMI."
+   "content": "Dados agregados de reservas e DES do Brasil nas publicações do FMI."
   }
  ],
  "catalogue_survey": {
@@ -172,7 +172,7 @@
    "estatisticas-do-str-sistema-de-transferencia-de-reservas"
   ],
   "composition_candidates_found": [],
-  "conclusion": "Nenhum conjunto de dados de composicao das reservas foi encontrado no catalogo aberto do BCB."
+  "conclusion": "Nenhum conjunto de dados de composição das reservas foi encontrado no catalogo aberto do BCB."
  },
- "collected_at": "2026-11-24T19:37:08+00:00"
+ "collected_at": "2026-12-10T11:18:55+00:00"
 }

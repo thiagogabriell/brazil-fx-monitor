@@ -1,13 +1,13 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-10T01:26:23+00:00",
+ "generated_at": "2026-12-10T11:19:25+00:00",
  "anchors": {
   "reserves": "2026-12-08",
   "interventions": "2026-12-08",
   "exchange_rate": "2026-12-09",
   "exchange_flow": "2026-10-01"
  },
- "anchor_note": "Cada bloco usa a data de referencia da sua propria fonte. As atuacoes no mercado de cambio tem divulgacao mensal e por isso a ancora delas e anterior a das reservas e do cambio.",
+ "anchor_note": "Cada bloco usa a data de referência da sua propria fonte. As atuações no mercado de câmbio tem divulgação mensal e por isso a ancora delas e anterior a das reservas e do câmbio.",
  "reserves": {
   "cash": {
    "concept": "cash",
@@ -125,20 +125,20 @@
   "open_line_operations_usd": 7500000000.0,
   "difference_usd": 0.0,
   "matches": true,
-  "explanation": "Uma operacao de linha, venda com recompra contratada, reduz o conceito caixa e nao altera o conceito liquidez. Por isso a diferenca entre os dois conceitos e o saldo das linhas em aberto. Uma venda definitiva de dolares reduz os dois igualmente."
+  "explanation": "Uma operação de linha, venda com recompra contratada, reduz o conceito caixa e não altera o conceito liquidez. Por isso a diferença entre os dois conceitos e o saldo das linhas em aberto. Uma venda definitiva de dólares reduz os dois igualmente."
  },
  "interventions": {
   "unit": "USD cents",
   "anchor_date": "2026-12-08",
   "consolidated_until": "2026-10-27",
   "covered_until": "2026-12-08",
-  "coverage_note": "Os numeros vem do arquivo mensal consolidado do Banco Central ate a data de consolidacao e, dali em diante, dos comunicados que o Banco Central publica no mesmo dia do leilao, marcados como provisorios ate o arquivo mensal alcanca-los.",
+  "coverage_note": "Os números vem do arquivo mensal consolidado do Banco Central até a data de consolidação e, dali em diante, dos comunicados que o Banco Central publica no mesmo dia do leilão, marcados como provisorios até o arquivo mensal alcanca-los.",
   "anchor_day": {
    "date": "2026-12-08",
    "available": false,
    "sold_usd_cents": null,
    "bought_usd_cents": null,
-   "note": "Ultimo dia coberto pela fonte oficial de atuacoes, nao o dia de hoje."
+   "note": "Ultimo dia coberto pela fonte oficial de atuações, não o dia de hoje."
   },
   "windows": {
    "7": {
@@ -311,7 +311,7 @@
      "accepted_usd_cents": 100000000000
     }
    ],
-   "note": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."
+   "note": "Saldo em aberto calculado pelas datas de liquidação e de vencimento publicadas. A fonte não reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
   "swap_outstanding": {
    "as_of": "2026-12-08",
@@ -319,14 +319,14 @@
    "reverse_notional_usd_cents": 0,
    "traditional_contract_count": 59,
    "reverse_contract_count": 0,
-   "note": "Estoque nocional estimado pelas datas de liquidacao e vencimento das atuacoes publicadas. Valor nocional nao representa dolares retirados das reservas."
+   "note": "Estoque nocional estimado pelas datas de liquidação e vencimento das atuações publicadas. Valor nocional não representa dólares retirados das reservas."
   },
-  "official_update": "A serie e atualizada ate o ultimo dia util do mes e traz as atuacoes do mes anterior, quando houver. A ultima atuacao disponivel costuma ter de 3 a 8 semanas de defasagem.",
+  "official_update": "A série e atualizada até o último dia útil do mês e traz as atuações do mês anterior, quando houver. A última atuação disponível costuma ter de 3 a 8 semanas de defasagem.",
   "known_limitations": [
-   "A fonte descreve as atuacoes no momento da publicacao do resultado e nao reflete cancelamentos nem pre-pagamentos posteriores, portanto o status 'cancelada' nao pode ser derivado dela.",
-   "A justificativa oficial de cada atuacao nao consta do conjunto de dados; ela aparece no comunicado correspondente.",
-   "Nao ha horario de execucao por operacao, apenas o horario de divulgacao do comunicado e do anuncio.",
-   "Quando o BCB publica linhas identicas em todos os campos nao e possivel distinguir duas operacoes iguais de uma repeticao do registro; essas linhas ficam marcadas com 'ambiguous_duplicate'."
+   "A fonte descreve as atuações no momento da publicação do resultado e não reflete cancelamentos nem pre-pagamentos posteriores, portanto o status 'cancelada' não pode ser derivado dela.",
+   "A justificativa oficial de cada atuação não consta do conjunto de dados; ela aparece no comunicado correspondente.",
+   "Não ha horário de execução por operação, apenas o horário de divulgação do comunicado e do anuncio.",
+   "Quando o BCB publica linhas identicas em todos os campos não é possível distinguir duas operações iguais de uma repetição do registro; essas linhas ficam marcadas com 'ambiguous_duplicate'."
   ]
  },
  "market": {
@@ -369,12 +369,12 @@
    "high_12m_date": "2026-11-23",
    "low_12m": 4.8973,
    "low_12m_date": "2026-05-11",
-   "concept": "Taxa PTAX: media das cotacoes do dolar nas quatro janelas de consulta do dia, calculada e divulgada pelo Banco Central. Nao e uma cotacao de mercado em tempo real.",
+   "concept": "Taxa PTAX: média das cotações do dólar nas quatro janelas de consulta do dia, calculada e divulgada pelo Banco Central. Não é uma cotação de mercado em tempo real.",
    "official_update": "PTAX de fechamento divulgada pelo BCB por volta das 13h10 (America/Sao_Paulo) de cada dia util."
   },
   "spot_quote": {
    "available_server_side": false,
-   "note": "O BCB nao publica cotacao de mercado em tempo real. A cotacao ao vivo do painel e buscada no navegador em fonte secundaria e identificada como tal.",
+   "note": "O BCB não publica cotação de mercado em tempo real. A cotação ao vivo do painel e buscada no navegador em fonte secundária e identificada como tal.",
    "browser_source": {
     "name": "AwesomeAPI - cotacao USD/BRL",
     "endpoint": "https://economia.awesomeapi.com.br/json/last/USD-BRL",
@@ -388,7 +388,7 @@
   "financial_account_3m_usd_million": -20103.7,
   "indicators": {
    "current_account": {
-    "label": "Transacoes correntes - saldo",
+    "label": "Transações correntes - saldo",
     "group": "corrente",
     "unit": "USD million",
     "sgs_code": 22701,
@@ -409,7 +409,7 @@
     "group": "comercial",
     "unit": "USD million",
     "sgs_code": 22707,
-    "direction_note": "Exportacao de bens menos importacao de bens.",
+    "direction_note": "Exportação de bens menos importação de bens.",
     "reference_date": "2026-10-01",
     "latest": 8487.8,
     "previous": 6398.4,
@@ -417,12 +417,12 @@
     "accumulated_12m": 76254.9,
     "year_to_date": 62711.3,
     "moving_average_3m": 6970.77,
-    "moving_average_12m": 6354.57,
+    "moving_average_12m": 6354.58,
     "negative_month_streak": 0,
     "trend": "entrada_liquida"
    },
    "goods_exports": {
-    "label": "Exportacao de bens",
+    "label": "Exportação de bens",
     "group": "comercial",
     "unit": "USD million",
     "sgs_code": 22708,
@@ -439,11 +439,11 @@
     "trend": "entrada_liquida"
    },
    "goods_imports": {
-    "label": "Importacao de bens",
+    "label": "Importação de bens",
     "group": "comercial",
     "unit": "USD million",
     "sgs_code": 22709,
-    "direction_note": "Saida de recursos pela compra de bens do exterior.",
+    "direction_note": "Saída de recursos pela compra de bens do exterior.",
     "reference_date": "2026-10-01",
     "latest": 29399.2,
     "previous": 27730.2,
@@ -460,7 +460,7 @@
     "group": "financeiro",
     "unit": "USD million",
     "sgs_code": 22864,
-    "direction_note": "Conta financeira. Sinal segue a convencao do BPM6.",
+    "direction_note": "Conta financeira. Sinal segue a convenção do BPM6.",
     "reference_date": "2026-10-01",
     "latest": -5081.6,
     "previous": -7420.9,
@@ -494,7 +494,7 @@
     "group": "financeiro",
     "unit": "USD million",
     "sgs_code": 22905,
-    "direction_note": "Conta financeira. Sinal segue a convencao do BPM6.",
+    "direction_note": "Conta financeira. Sinal segue a convenção do BPM6.",
     "reference_date": "2026-10-01",
     "latest": -8853.9,
     "previous": 4967.8,
@@ -511,7 +511,7 @@
     "group": "financeiro",
     "unit": "USD million",
     "sgs_code": 22924,
-    "direction_note": "Fluxo de investidores nao residentes em ativos brasileiros.",
+    "direction_note": "Fluxo de investidores não residentes em ativos brasileiros.",
     "reference_date": "2026-10-01",
     "latest": 8832.0,
     "previous": -1698.5,
@@ -528,7 +528,7 @@
     "group": "financeiro",
     "unit": "USD million",
     "sgs_code": 22969,
-    "direction_note": "Emprestimos, moeda e depositos e creditos comerciais.",
+    "direction_note": "Emprestimos, moeda e depositos e créditos comerciais.",
     "reference_date": "2026-10-01",
     "latest": 7641.6,
     "previous": -2050.8,
@@ -541,7 +541,7 @@
     "trend": "saida_liquida"
    }
   },
-  "not_the_same_as": "Nao e o 'fluxo cambial contratado' semanal (comercial e financeiro) divulgado na nota do setor externo. Esse fluxo nao possui API publica nem serie no SGS; a verificacao do catalogo completo do Portal de Dados Abertos em 2026-11-24 nao retornou nenhum conjunto de dados de cambio contratado."
+  "not_the_same_as": "Não é o 'fluxo cambial contratado' semanal (comercial e financeiro) divulgado na nota do setor externo. Esse fluxo não possui API publica nem série no SGS; a verificação do catalogo completo do Portal de Dados Abertos em 2026-11-24 não retornou nenhum conjunto de dados de câmbio contratado."
  },
  "latest_statement_day": {
   "date": "2026-12-08",

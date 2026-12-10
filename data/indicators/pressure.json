@@ -15,10 +15,10 @@
  "components": [
   {
    "key": "reserves_change_30d_pct",
-   "label": "Velocidade de reducao das reservas (30 dias)",
+   "label": "Velocidade de redução das reservas (30 dias)",
    "unit": "% das reservas",
    "weight": 12,
-   "direction": "queda aumenta a pontuacao",
+   "direction": "queda aumenta a pontuação",
    "breakpoints": [
     [
      1.0,
@@ -48,14 +48,14 @@
    "observed_value": -2.2686,
    "score": 71.14,
    "available": true,
-   "justification": "As reservas variaram -2.27% em 30 dias. A escala atribui 71 pontos a essa variacao."
+   "justification": "As reservas variaram -2.27% em 30 dias. A escala atribui 71 pontos a essa variação."
   },
   {
    "key": "reserves_change_90d_pct",
-   "label": "Velocidade de reducao das reservas (90 dias)",
+   "label": "Velocidade de redução das reservas (90 dias)",
    "unit": "% das reservas",
    "weight": 7,
-   "direction": "queda aumenta a pontuacao",
+   "direction": "queda aumenta a pontuação",
    "breakpoints": [
     [
      2.0,
@@ -89,10 +89,10 @@
   },
   {
    "key": "direct_sale_days_30d",
-   "label": "Frequencia de vendas diretas de dolares (30 dias)",
+   "label": "Frequência de vendas diretas de dólares (30 dias)",
    "unit": "dias com venda direta liquidada",
    "weight": 12,
-   "direction": "mais dias aumentam a pontuacao",
+   "direction": "mais dias aumentam a pontuação",
    "breakpoints": [
     [
      0,
@@ -122,14 +122,14 @@
    "observed_value": 1.0,
    "score": 20.0,
    "available": true,
-   "justification": "Houve venda direta de dolares em 1 dia(s) nos ultimos 30 dias cobertos pela fonte, o que vale 20 pontos."
+   "justification": "Houve venda direta de dólares em 1 dia(s) nos últimos 30 dias cobertos pela fonte, o que vale 20 pontos."
   },
   {
    "key": "sold_vs_reserves_90d_pct",
-   "label": "Volume vendido em relacao as reservas (90 dias)",
+   "label": "Volume vendido em relação as reservas (90 dias)",
    "unit": "% das reservas",
    "weight": 12,
-   "direction": "mais volume aumenta a pontuacao",
+   "direction": "mais volume aumenta a pontuação",
    "breakpoints": [
     [
      0,
@@ -163,10 +163,10 @@
   },
   {
    "key": "intervention_acceleration_ratio",
-   "label": "Aceleracao das intervencoes",
-   "unit": "razao entre venda de 30 dias e media mensal dos 90 dias anteriores",
+   "label": "Aceleração das intervenções",
+   "unit": "razão entre venda de 30 dias e média mensal dos 90 dias anteriores",
    "weight": 9,
-   "direction": "razao maior que 1 indica aceleracao",
+   "direction": "razão maior que 1 indica aceleração",
    "breakpoints": [
     [
      0.0,
@@ -196,14 +196,14 @@
    "observed_value": 1.0,
    "score": 35.0,
    "available": true,
-   "justification": "A venda direta dos ultimos 30 dias equivale a 1.00 vez(es) a media mensal dos 90 dias anteriores, o que vale 35 pontos."
+   "justification": "A venda direta dos últimos 30 dias equivale a 1.00 vez(es) a média mensal dos 90 dias anteriores, o que vale 35 pontos."
   },
   {
    "key": "brl_change_30d_pct",
-   "label": "Velocidade de desvalorizacao do real (30 dias)",
-   "unit": "% de variacao da PTAX",
+   "label": "Velocidade de desvalorização do real (30 dias)",
+   "unit": "% de variação da PTAX",
    "weight": 12,
-   "direction": "alta do dolar aumenta a pontuacao",
+   "direction": "alta do dólar aumenta a pontuação",
    "breakpoints": [
     [
      -5.0,
@@ -237,10 +237,10 @@
   },
   {
    "key": "brl_change_90d_pct",
-   "label": "Velocidade de desvalorizacao do real (90 dias)",
-   "unit": "% de variacao da PTAX",
+   "label": "Velocidade de desvalorização do real (90 dias)",
+   "unit": "% de variação da PTAX",
    "weight": 5,
-   "direction": "alta do dolar aumenta a pontuacao",
+   "direction": "alta do dólar aumenta a pontuação",
    "breakpoints": [
     [
      -10.0,
@@ -274,10 +274,10 @@
   },
   {
    "key": "financial_account_3m_usd_million",
-   "label": "Saida liquida de dolares (conta financeira, 3 meses)",
-   "unit": "US$ milhoes acumulados em 3 meses",
+   "label": "Saída liquida de dólares (conta financeira, 3 meses)",
+   "unit": "US$ milhões acumulados em 3 meses",
    "weight": 9,
-   "direction": "saida liquida aumenta a pontuacao",
+   "direction": "saída liquida aumenta a pontuação",
    "breakpoints": [
     [
      30000,
@@ -307,14 +307,14 @@
    "observed_value": -20103.7,
    "score": 76.84,
    "available": true,
-   "justification": "A conta financeira somou US$ -20,104 milhoes em 3 meses, o que vale 77 pontos."
+   "justification": "A conta financeira somou US$ -20,104 milhões em 3 meses, o que vale 77 pontos."
   },
   {
    "key": "persistence_after_intervention_pct",
-   "label": "Persistencia da alta do dolar apos intervencoes",
-   "unit": "% das intervencoes seguidas de nova alta em 5 dias uteis",
+   "label": "Persistência da alta do dólar após intervenções",
+   "unit": "% das intervenções seguidas de nova alta em 5 dias úteis",
    "weight": 9,
-   "direction": "mais persistencia aumenta a pontuacao",
+   "direction": "mais persistência aumenta a pontuação",
    "breakpoints": [
     [
      0,
@@ -340,14 +340,14 @@
    "observed_value": 39.87,
    "score": 39.87,
    "available": true,
-   "justification": "Em 40% das ultimas vendas diretas o dolar seguiu subindo cinco dias uteis depois, o que vale 40 pontos."
+   "justification": "Em 40% das últimas vendas diretas o dólar seguiu subindo cinco dias úteis depois, o que vale 40 pontos."
   },
   {
    "key": "open_temporary_vs_reserves_pct",
-   "label": "Operacoes temporarias em aberto",
+   "label": "Operações temporárias em aberto",
    "unit": "% das reservas",
    "weight": 6,
-   "direction": "mais operacoes em aberto aumentam a pontuacao",
+   "direction": "mais operações em aberto aumentam a pontuação",
    "breakpoints": [
     [
      0,
@@ -377,14 +377,14 @@
    "observed_value": 2.0887,
    "score": 45.74,
    "available": true,
-   "justification": "As operacoes temporarias em aberto somam 2.09% das reservas, o que vale 46 pontos."
+   "justification": "As operações temporárias em aberto somam 2.09% das reservas, o que vale 46 pontos."
   },
   {
    "key": "reserves_to_short_term_debt",
    "label": "Reservas sobre divida externa de curto prazo",
    "unit": "razao",
    "weight": 0,
-   "direction": "razao menor aumenta a pontuacao",
+   "direction": "razão menor aumenta a pontuação",
    "breakpoints": [
     [
      5.0,
@@ -410,14 +410,14 @@
    "observed_value": null,
    "score": null,
    "available": false,
-   "justification": "O BCB nao publica a divida externa de curto prazo em dolares no portal de dados abertos; a serie 28192 disponivel esta em milhoes de reais e mede a divida total, nao o curto prazo."
+   "justification": "O BCB não publica a divida externa de curto prazo em dólares no portal de dados abertos; a série 28192 disponível esta em milhões de reais e mede a divida total, não o curto prazo."
   },
   {
    "key": "import_coverage_months",
-   "label": "Cobertura das importacoes pelas reservas",
-   "unit": "meses de importacao",
+   "label": "Cobertura das importações pelas reservas",
+   "unit": "meses de importação",
    "weight": 7,
-   "direction": "menos meses aumenta a pontuacao",
+   "direction": "menos meses aumenta a pontuação",
    "breakpoints": [
     [
      30,
@@ -447,14 +447,14 @@
    "observed_value": 14.079,
    "score": 38.07,
    "available": true,
-   "justification": "As reservas cobrem 14.1 meses de importacoes, o que vale 38 pontos."
+   "justification": "As reservas cobrem 14.1 meses de importações, o que vale 38 pontos."
   }
  ],
  "missing_components": [
   {
    "key": "reserves_to_short_term_debt",
    "label": "Reservas sobre divida externa de curto prazo",
-   "reason": "O BCB nao publica a divida externa de curto prazo em dolares no portal de dados abertos; a serie 28192 disponivel esta em milhoes de reais e mede a divida total, nao o curto prazo."
+   "reason": "O BCB não publica a divida externa de curto prazo em dólares no portal de dados abertos; a série 28192 disponível esta em milhões de reais e mede a divida total, não o curto prazo."
   }
  ],
  "bands": [
@@ -489,10 +489,10 @@
    "key": "critical"
   }
  ],
- "disclaimer": "Indicador experimental desta aplicacao. Nao e classificacao oficial do Banco Central, nao e previsao de crise e nao e recomendacao financeira.",
- "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponivel. Cada sub_score vem de uma funcao linear por partes com pontos de quebra declarados.",
+ "disclaimer": "Indicador experimental desta aplicação. Não é classificação oficial do Banco Central, não é previsão de crise e não é recomendacao financeira.",
+ "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponível. Cada sub_score vem de uma função linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-10T01:26:23+00:00",
+ "generated_at": "2026-12-10T11:19:25+00:00",
  "reference_dates": {
   "reserves": "2026-12-08",
   "interventions": "2026-12-08",

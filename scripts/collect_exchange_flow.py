@@ -37,7 +37,7 @@ SERIES = [
     {
         "key": "current_account",
         "sgs_code": 22701,
-        "label": "Transacoes correntes - saldo",
+        "label": "Transações correntes - saldo",
         "group": "corrente",
         "direction_note": "Positivo = entrada liquida de recursos no conceito BP.",
     },
@@ -46,28 +46,28 @@ SERIES = [
         "sgs_code": 22707,
         "label": "Balanca comercial - saldo",
         "group": "comercial",
-        "direction_note": "Exportacao de bens menos importacao de bens.",
+        "direction_note": "Exportação de bens menos importação de bens.",
     },
     {
         "key": "goods_exports",
         "sgs_code": 22708,
-        "label": "Exportacao de bens",
+        "label": "Exportação de bens",
         "group": "comercial",
         "direction_note": "Entrada de recursos pela venda de bens ao exterior.",
     },
     {
         "key": "goods_imports",
         "sgs_code": 22709,
-        "label": "Importacao de bens",
+        "label": "Importação de bens",
         "group": "comercial",
-        "direction_note": "Saida de recursos pela compra de bens do exterior.",
+        "direction_note": "Saída de recursos pela compra de bens do exterior.",
     },
     {
         "key": "direct_investment_net",
         "sgs_code": 22864,
         "label": "Investimento direto - liquido",
         "group": "financeiro",
-        "direction_note": "Conta financeira. Sinal segue a convencao do BPM6.",
+        "direction_note": "Conta financeira. Sinal segue a convenção do BPM6.",
     },
     {
         "key": "inward_direct_investment",
@@ -81,7 +81,7 @@ SERIES = [
         "sgs_code": 22905,
         "label": "Investimentos em carteira - liquido",
         "group": "financeiro",
-        "direction_note": "Conta financeira. Sinal segue a convencao do BPM6.",
+        "direction_note": "Conta financeira. Sinal segue a convenção do BPM6.",
     },
     {
         "key": "portfolio_liabilities_net",
@@ -89,7 +89,7 @@ SERIES = [
         "label": "Investimentos em carteira - passivos - liquido",
         "group": "financeiro",
         "direction_note": (
-            "Fluxo de investidores nao residentes em ativos brasileiros."
+            "Fluxo de investidores não residentes em ativos brasileiros."
         ),
     },
     {
@@ -97,7 +97,7 @@ SERIES = [
         "sgs_code": 22969,
         "label": "Outros investimentos - liquido",
         "group": "financeiro",
-        "direction_note": "Emprestimos, moeda e depositos e creditos comerciais.",
+        "direction_note": "Emprestimos, moeda e depositos e créditos comerciais.",
     },
 ]
 
@@ -161,22 +161,22 @@ def main() -> int:
             "schema": "exchange-flow-bp/v1",
             "concept": (
                 "Balanco de pagamentos mensal do Brasil (BPM6), divulgado pelo "
-                "Banco Central. Mede fluxos economicos entre residentes e nao "
+                "Banco Central. Mede fluxos econômicos entre residentes e não "
                 "residentes."
             ),
             "not_the_same_as": (
-                "Nao e o 'fluxo cambial contratado' semanal (comercial e "
-                "financeiro) divulgado na nota do setor externo. Esse fluxo nao "
-                "possui API publica nem serie no SGS; a verificacao do "
+                "Não é o 'fluxo cambial contratado' semanal (comercial e "
+                "financeiro) divulgado na nota do setor externo. Esse fluxo não "
+                "possui API publica nem série no SGS; a verificação do "
                 "catalogo completo do Portal de Dados Abertos em 2026-11-24 "
-                "nao retornou nenhum conjunto de dados de cambio contratado."
+                "não retornou nenhum conjunto de dados de câmbio contratado."
             ),
             "unit": "USD million",
             "frequency": "monthly",
             "official_update": (
-                "Divulgacao mensal, cerca de 25 dias apos o fim do mes de "
-                "referencia. A data de referencia e o primeiro dia do mes "
-                "medido, nao a data de publicacao."
+                "Divulgação mensal, cerca de 25 dias após o fim do mês de "
+                "referência. A data de referência e o primeiro dia do mês "
+                "medido, não a data de publicação."
             ),
             "source": {
                 "name": "Banco Central do Brasil - SGS / Estatisticas do setor externo",
@@ -195,7 +195,7 @@ def main() -> int:
         status="ok" if not failures else "partial",
         reference_date=reference,
         record_count=sum(s["observation_count"] for s in series_payload),
-        detail=f"{len(failures)} series indisponiveis" if failures else None,
+        detail=f"{len(failures)} séries indisponíveis" if failures else None,
     )
     log.info("exchange flow collected up to %s (%s series)", reference, len(series_payload))
     return 0

@@ -8,7 +8,7 @@ Findings of the source survey (2026-11-24), re-checked on every run:
     dataset, SGS series or OData service exposing the breakdown of the
     international reserves by currency or by asset class.
   * The breakdown is published only inside human-readable documents: the annual
-    "Relatorio de Gestao das Reservas Internacionais" (PDF) and the
+    "Relatório de Gestão das Reservas Internacionais" (PDF) and the
     "Demonstrativo de reservas internacionais e liquidez em moeda estrangeira"
     (IMF SDDS template).
 
@@ -48,11 +48,11 @@ CURRENCY_BUCKETS = [
 
 ASSET_BUCKETS = [
     ("gold", "Ouro"),
-    ("foreign_government_bonds", "Titulos publicos estrangeiros"),
-    ("other_debt", "Outros titulos de divida"),
+    ("foreign_government_bonds", "Títulos públicos estrangeiros"),
+    ("other_debt", "Outros títulos de divida"),
     ("bank_deposits", "Depositos bancarios"),
     ("sdr", "Direitos Especiais de Saque (DES)"),
-    ("imf_reserve_position", "Posicao de reserva no FMI"),
+    ("imf_reserve_position", "Posição de reserva no FMI"),
     ("other_assets", "Outros ativos"),
 ]
 
@@ -61,15 +61,15 @@ OFFICIAL_SOURCES = [
         "name": "Reservas internacionais (pagina institucional do BCB)",
         "url": "https://www.bcb.gov.br/estabilidadefinanceira/reservasinternacionais",
         "machine_readable": False,
-        "content": "Conceitos, metodologia e links para os relatorios.",
+        "content": "Conceitos, metodologia e links para os relatórios.",
     },
     {
-        "name": "Relatorio de Gestao das Reservas Internacionais",
+        "name": "Relatório de Gestão das Reservas Internacionais",
         "url": "https://www.bcb.gov.br/publicacoes/relatoriogestaoreservas",
         "machine_readable": False,
         "content": (
-            "Publicacao anual em PDF com a composicao por moeda e por classe "
-            "de ativo, retornos e politica de investimento."
+            "Publicação anual em PDF com a composição por moeda e por classe "
+            "de ativo, retornos e política de investimento."
         ),
     },
     {
@@ -83,8 +83,8 @@ OFFICIAL_SOURCES = [
         ),
         "machine_readable": False,
         "content": (
-            "Template de divulgacao do FMI (SDDS) com ativos de reserva, "
-            "compromissos e posicoes em derivativos."
+            "Template de divulgação do FMI (SDDS) com ativos de reserva, "
+            "compromissos e posições em derivativos."
         ),
     },
     {
@@ -92,7 +92,7 @@ OFFICIAL_SOURCES = [
         "url": "https://www.imf.org/en/Countries/BRA",
         "machine_readable": False,
         "content": (
-            "Dados agregados de reservas e DES do Brasil nas publicacoes do FMI."
+            "Dados agregados de reservas e DES do Brasil nas publicações do FMI."
         ),
     },
 ]
@@ -121,10 +121,10 @@ def _verify_absence() -> dict:
         "reserve_datasets_found": reserve_datasets,
         "composition_candidates_found": candidates,
         "conclusion": (
-            "Nenhum conjunto de dados de composicao das reservas foi "
+            "Nenhum conjunto de dados de composição das reservas foi "
             "encontrado no catalogo aberto do BCB."
             if not candidates
-            else "Possivel novo conjunto de dados encontrado; revisar."
+            else "Possível novo conjunto de dados encontrado; revisar."
         ),
     }
 
@@ -137,18 +137,18 @@ def main() -> int:
         "schema": "composition/v1",
         "available_via_api": available,
         "status": "unavailable_via_official_api",
-        "unavailable_label": "Ativo de origem nao divulgado pelo Banco Central.",
+        "unavailable_label": "Ativo de origem não divulgado pelo Banco Central.",
         "explanation": (
-            "O Banco Central nao publica a composicao das reservas "
-            "internacionais em API, serie temporal ou dado aberto. A abertura "
-            "por moeda e por classe de ativo existe apenas em publicacoes em "
-            "PDF, com periodicidade anual para o relatorio de gestao. Por isso "
-            "esta aplicacao nao exibe percentuais de composicao: qualquer "
-            "numero diario aqui seria estimativa, nao dado oficial."
+            "O Banco Central não publica a composição das reservas "
+            "internacionais em API, série temporal ou dado aberto. A abertura "
+            "por moeda e por classe de ativo existe apenas em publicações em "
+            "PDF, com periodicidade anual para o relatório de gestão. Por isso "
+            "esta aplicação não exibe percentuais de composição: qualquer "
+            "número diário aqui seria estimativa, não dado oficial."
         ),
         "perspective_warning": (
-            "A distribuicao por moeda e a distribuicao por classe de ativo sao "
-            "duas oticas das mesmas reservas. Nao devem ser somadas."
+            "A distribuição por moeda e a distribuição por classe de ativo são "
+            "duas óticas das mesmas reservas. Não devem ser somadas."
         ),
         "currency_buckets": [
             {

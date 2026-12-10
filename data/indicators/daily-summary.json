@@ -1,7 +1,7 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-10T09:54:08+00:00",
- "generated_at_sao_paulo": "2026-12-10T06:54:08-03:00",
+ "generated_at": "2026-12-10T11:19:25+00:00",
+ "generated_at_sao_paulo": "2026-12-10T08:19:25-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-10",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
@@ -71,14 +71,14 @@
   {
    "key": "patterns",
    "title": "Padrões identificados",
-   "text": "Padrões identificados: Aumento na frequencia de vendas diretas de dolares; Reducao acelerada das reservas; Desvalorizacao persistente do real; Saida liquida persistente de dolares; Aumento de operacoes temporarias em aberto; Aproximacao do menor saldo dos ultimos 12 meses.",
+   "text": "Padrões identificados: Aumento na frequência de vendas diretas de dólares; Redução acelerada das reservas; Desvalorização persistente do real; Saída liquida persistente de dólares; Aumento de operações temporárias em aberto; Aproximação do menor saldo dos últimos 12 meses.",
    "source": "Análise desta aplicação",
    "reference_date": "2026-12-08"
   },
   {
    "key": "alerts",
    "title": "Alertas",
-   "text": "3 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhao em um dia; Reducao das reservas acima de 2% em 30 dias; Novo comunicado sobre intervencao.",
+   "text": "3 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhão em um dia; Redução das reservas acima de 2% em 30 dias; Novo comunicado sobre intervenção.",
    "source": "Central de alertas desta aplicação",
    "reference_date": null
   },

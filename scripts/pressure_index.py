@@ -64,21 +64,21 @@ def piecewise(value: float, points: list[tuple[float, float]]) -> float:
 # to justify the sub-score in the interface.
 COMPONENTS: dict[str, dict] = {
     "reserves_change_30d_pct": {
-        "label": "Velocidade de reducao das reservas (30 dias)",
+        "label": "Velocidade de redução das reservas (30 dias)",
         "unit": "% das reservas",
         "weight": 12,
-        "direction": "queda aumenta a pontuacao",
+        "direction": "queda aumenta a pontuação",
         "points": [(1.0, 0), (0.0, 10), (-0.5, 30), (-1.0, 50), (-2.5, 75), (-5.0, 100)],
         "template": (
             "As reservas variaram {value:+.2f}% em 30 dias. A escala atribui "
-            "{score:.0f} pontos a essa variacao."
+            "{score:.0f} pontos a essa variação."
         ),
     },
     "reserves_change_90d_pct": {
-        "label": "Velocidade de reducao das reservas (90 dias)",
+        "label": "Velocidade de redução das reservas (90 dias)",
         "unit": "% das reservas",
         "weight": 7,
-        "direction": "queda aumenta a pontuacao",
+        "direction": "queda aumenta a pontuação",
         "points": [(2.0, 0), (0.0, 10), (-1.0, 30), (-2.5, 55), (-5.0, 80), (-10.0, 100)],
         "template": (
             "As reservas variaram {value:+.2f}% em 90 dias, equivalente a "
@@ -86,21 +86,21 @@ COMPONENTS: dict[str, dict] = {
         ),
     },
     "direct_sale_days_30d": {
-        "label": "Frequencia de vendas diretas de dolares (30 dias)",
+        "label": "Frequência de vendas diretas de dólares (30 dias)",
         "unit": "dias com venda direta liquidada",
         "weight": 12,
-        "direction": "mais dias aumentam a pontuacao",
+        "direction": "mais dias aumentam a pontuação",
         "points": [(0, 0), (1, 20), (3, 45), (6, 70), (10, 90), (15, 100)],
         "template": (
-            "Houve venda direta de dolares em {value:.0f} dia(s) nos ultimos 30 "
+            "Houve venda direta de dólares em {value:.0f} dia(s) nos últimos 30 "
             "dias cobertos pela fonte, o que vale {score:.0f} pontos."
         ),
     },
     "sold_vs_reserves_90d_pct": {
-        "label": "Volume vendido em relacao as reservas (90 dias)",
+        "label": "Volume vendido em relação as reservas (90 dias)",
         "unit": "% das reservas",
         "weight": 12,
-        "direction": "mais volume aumenta a pontuacao",
+        "direction": "mais volume aumenta a pontuação",
         "points": [(0, 0), (0.25, 20), (1.0, 45), (2.5, 70), (5.0, 90), (10.0, 100)],
         "template": (
             "As vendas diretas de 90 dias somam {value:.2f}% das reservas "
@@ -108,41 +108,41 @@ COMPONENTS: dict[str, dict] = {
         ),
     },
     "intervention_acceleration_ratio": {
-        "label": "Aceleracao das intervencoes",
-        "unit": "razao entre venda de 30 dias e media mensal dos 90 dias anteriores",
+        "label": "Aceleração das intervenções",
+        "unit": "razão entre venda de 30 dias e média mensal dos 90 dias anteriores",
         "weight": 9,
-        "direction": "razao maior que 1 indica aceleracao",
+        "direction": "razão maior que 1 indica aceleração",
         "points": [(0.0, 0), (0.5, 15), (1.0, 35), (2.0, 60), (4.0, 85), (8.0, 100)],
         "template": (
-            "A venda direta dos ultimos 30 dias equivale a {value:.2f} vez(es) a "
-            "media mensal dos 90 dias anteriores, o que vale {score:.0f} pontos."
+            "A venda direta dos últimos 30 dias equivale a {value:.2f} vez(es) a "
+            "média mensal dos 90 dias anteriores, o que vale {score:.0f} pontos."
         ),
     },
     "brl_change_30d_pct": {
-        "label": "Velocidade de desvalorizacao do real (30 dias)",
-        "unit": "% de variacao da PTAX",
+        "label": "Velocidade de desvalorização do real (30 dias)",
+        "unit": "% de variação da PTAX",
         "weight": 12,
-        "direction": "alta do dolar aumenta a pontuacao",
+        "direction": "alta do dólar aumenta a pontuação",
         "points": [(-5.0, 0), (0.0, 10), (2.0, 30), (5.0, 55), (10.0, 80), (20.0, 100)],
         "template": (
             "A PTAX variou {value:+.2f}% em 30 dias, o que vale {score:.0f} pontos."
         ),
     },
     "brl_change_90d_pct": {
-        "label": "Velocidade de desvalorizacao do real (90 dias)",
-        "unit": "% de variacao da PTAX",
+        "label": "Velocidade de desvalorização do real (90 dias)",
+        "unit": "% de variação da PTAX",
         "weight": 5,
-        "direction": "alta do dolar aumenta a pontuacao",
+        "direction": "alta do dólar aumenta a pontuação",
         "points": [(-10.0, 0), (0.0, 10), (5.0, 35), (12.0, 60), (25.0, 85), (40.0, 100)],
         "template": (
             "A PTAX variou {value:+.2f}% em 90 dias, o que vale {score:.0f} pontos."
         ),
     },
     "financial_account_3m_usd_million": {
-        "label": "Saida liquida de dolares (conta financeira, 3 meses)",
-        "unit": "US$ milhoes acumulados em 3 meses",
+        "label": "Saída liquida de dólares (conta financeira, 3 meses)",
+        "unit": "US$ milhões acumulados em 3 meses",
         "weight": 9,
-        "direction": "saida liquida aumenta a pontuacao",
+        "direction": "saída liquida aumenta a pontuação",
         "points": [
             (30000, 0),
             (10000, 15),
@@ -152,29 +152,29 @@ COMPONENTS: dict[str, dict] = {
             (-50000, 100),
         ],
         "template": (
-            "A conta financeira somou US$ {value:,.0f} milhoes em 3 meses, o que "
+            "A conta financeira somou US$ {value:,.0f} milhões em 3 meses, o que "
             "vale {score:.0f} pontos."
         ),
     },
     "persistence_after_intervention_pct": {
-        "label": "Persistencia da alta do dolar apos intervencoes",
-        "unit": "% das intervencoes seguidas de nova alta em 5 dias uteis",
+        "label": "Persistência da alta do dólar após intervenções",
+        "unit": "% das intervenções seguidas de nova alta em 5 dias úteis",
         "weight": 9,
-        "direction": "mais persistencia aumenta a pontuacao",
+        "direction": "mais persistência aumenta a pontuação",
         "points": [(0, 0), (25, 25), (50, 50), (75, 78), (100, 100)],
         "template": (
-            "Em {value:.0f}% das ultimas vendas diretas o dolar seguiu subindo "
-            "cinco dias uteis depois, o que vale {score:.0f} pontos."
+            "Em {value:.0f}% das últimas vendas diretas o dólar seguiu subindo "
+            "cinco dias úteis depois, o que vale {score:.0f} pontos."
         ),
     },
     "open_temporary_vs_reserves_pct": {
-        "label": "Operacoes temporarias em aberto",
+        "label": "Operações temporárias em aberto",
         "unit": "% das reservas",
         "weight": 6,
-        "direction": "mais operacoes em aberto aumentam a pontuacao",
+        "direction": "mais operações em aberto aumentam a pontuação",
         "points": [(0, 0), (0.5, 20), (2.0, 45), (5.0, 70), (10.0, 90), (20.0, 100)],
         "template": (
-            "As operacoes temporarias em aberto somam {value:.2f}% das reservas, "
+            "As operações temporárias em aberto somam {value:.2f}% das reservas, "
             "o que vale {score:.0f} pontos."
         ),
     },
@@ -182,23 +182,23 @@ COMPONENTS: dict[str, dict] = {
         "label": "Reservas sobre divida externa de curto prazo",
         "unit": "razao",
         "weight": 0,
-        "direction": "razao menor aumenta a pontuacao",
+        "direction": "razão menor aumenta a pontuação",
         "points": [(5.0, 0), (3.0, 20), (2.0, 40), (1.0, 70), (0.5, 100)],
         "template": "Razao de {value:.2f}, o que vale {score:.0f} pontos.",
         "unavailable_reason": (
-            "O BCB nao publica a divida externa de curto prazo em dolares no "
-            "portal de dados abertos; a serie 28192 disponivel esta em milhoes "
-            "de reais e mede a divida total, nao o curto prazo."
+            "O BCB não publica a divida externa de curto prazo em dólares no "
+            "portal de dados abertos; a série 28192 disponível esta em milhões "
+            "de reais e mede a divida total, não o curto prazo."
         ),
     },
     "import_coverage_months": {
-        "label": "Cobertura das importacoes pelas reservas",
-        "unit": "meses de importacao",
+        "label": "Cobertura das importações pelas reservas",
+        "unit": "meses de importação",
         "weight": 7,
-        "direction": "menos meses aumenta a pontuacao",
+        "direction": "menos meses aumenta a pontuação",
         "points": [(30, 0), (24, 10), (18, 25), (12, 45), (6, 80), (3, 100)],
         "template": (
-            "As reservas cobrem {value:.1f} meses de importacoes, o que vale "
+            "As reservas cobrem {value:.1f} meses de importações, o que vale "
             "{score:.0f} pontos."
         ),
     },
@@ -222,7 +222,7 @@ def score_component(key: str, value: float | None) -> dict:
                 "score": None,
                 "available": False,
                 "justification": spec.get(
-                    "unavailable_reason", "Dado nao disponivel na fonte oficial."
+                    "unavailable_reason", "Dado não disponível na fonte oficial."
                 ),
             }
         )
@@ -284,13 +284,13 @@ def compute(values: dict[str, float | None]) -> dict:
             for low, high, label, key in BANDS
         ],
         "disclaimer": (
-            "Indicador experimental desta aplicacao. Nao e classificacao "
-            "oficial do Banco Central, nao e previsao de crise e nao e "
+            "Indicador experimental desta aplicação. Não é classificação "
+            "oficial do Banco Central, não é previsão de crise e não é "
             "recomendacao financeira."
         ),
         "formula": (
             "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os "
-            "componentes com dado disponivel. Cada sub_score vem de uma funcao "
+            "componentes com dado disponível. Cada sub_score vem de uma função "
             "linear por partes com pontos de quebra declarados."
         ),
     }

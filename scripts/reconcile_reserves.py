@@ -20,7 +20,7 @@ auction with no accepted volume is never counted as a sale. Exchange rate
 swaps are reported as notional and never enter the reconciliation.
 
 Whatever the published operations do not explain is reported as
-"variacao nao identificada". No cause is invented for it: a drop in reserves is
+"variação não identificada". No cause is invented for it: a drop in reserves is
 not evidence that the Banco Central sold dollars, and a rise is not evidence
 that it bought them. Interest income, cross-currency moves, gold and bond
 revaluation all land in that residual because the BCB does not publish them per
@@ -57,29 +57,29 @@ NOTIONAL = {"swap_traditional", "swap_reverse"}
 LATEST_WINDOW_DAYS = 540
 
 METHODOLOGY = {
-    "variation": "saldo final menos saldo do dia util anterior publicado",
+    "variation": "saldo final menos saldo do dia útil anterior publicado",
     "operation_date_used": (
-        "data de liquidacao para vendas e compras; data de vencimento para o "
-        "retorno de operacoes temporarias"
+        "data de liquidação para vendas e compras; data de vencimento para o "
+        "retorno de operações temporárias"
     ),
     "excluded_from_reconciliation": (
-        "operacoes sem volume aceito publicado e swaps cambiais (valor nocional)"
+        "operações sem volume aceito publicado e swaps cambiais (valor nocional)"
     ),
-    "residual_label": "Variacao nao identificada",
+    "residual_label": "Variação não identificada",
     "residual_meaning": (
-        "Diferenca entre a variacao observada do saldo e o efeito das operacoes "
-        "confirmadas. Inclui rendimentos, variacao cambial entre moedas, "
-        "marcacao de ouro e de titulos e qualquer outro movimento que o BCB nao "
-        "divulga por dia. Nao e venda de dolares."
+        "Diferença entre a variação observada do saldo e o efeito das operações "
+        "confirmadas. Inclui rendimentos, variação cambial entre moedas, "
+        "marcação de ouro e de títulos e qualquer outro movimento que o BCB não "
+        "divulga por dia. Não é venda de dólares."
     ),
     "cash_concept": (
-        "No conceito caixa, operacoes temporarias entram como saida na "
-        "liquidacao e como entrada no vencimento."
+        "No conceito caixa, operações temporárias entram como saída na "
+        "liquidação e como entrada no vencimento."
     ),
     "liquidity_concept": (
-        "No conceito liquidez o BCB nao divulga o efeito de cada operacao "
-        "temporaria, portanto elas aparecem ao lado do extrato e nao sao "
-        "subtraidas da variacao explicada."
+        "No conceito liquidez o BCB não divulga o efeito de cada operação "
+        "temporária, portanto elas aparecem ao lado do extrato e não são "
+        "subtraídas da variação explicada."
     ),
 }
 
@@ -243,7 +243,7 @@ def build_statement(
                 "swap_traditional_notional_usd_cents": swap_traditional,
                 "swap_reverse_notional_usd_cents": swap_reverse,
                 "notional_note": (
-                    "Valor nocional de swap cambial. Nao e saida de dolares das "
+                    "Valor nocional de swap cambial. Não é saída de dólares das "
                     "reservas."
                 )
                 if (swap_traditional or swap_reverse)
@@ -374,9 +374,9 @@ def main() -> int:
                 "to": interventions_to,
                 "note": (
                     "Depois de "
-                    f"{interventions_to} as atuacoes ainda nao foram publicadas. "
-                    "Dias posteriores aparecem como 'sem dados disponiveis', nao "
-                    "como 'sem intervencao'."
+                    f"{interventions_to} as atuações ainda não foram publicadas. "
+                    "Dias posteriores aparecem como 'sem dados disponíveis', não "
+                    "como 'sem intervenção'."
                 ),
             },
             "concepts": concepts_meta,

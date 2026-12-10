@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect and normalise every BCB foreign-exchange operation since 1999.
 
-Source: "Historico de atuacoes no mercado de cambio" (Portal de Dados Abertos
+Source: "Histórico de atuações no mercado de câmbio" (Portal de Dados Abertos
 do Banco Central, Departamento das Reservas Internacionais), published as a
 single CSV covering 18/01/1999 onwards.
 
@@ -290,7 +290,7 @@ def main() -> int:
     latest_trade, first_trade = max(dates), min(dates)
 
     source = {
-        "name": package.get("title") or "Historico de Atuacoes no Mercado de Cambio",
+        "name": package.get("title") or "Histórico de Atuações no Mercado de Câmbio",
         "publisher": package.get("author")
         or "Banco Central do Brasil / Departamento das Reservas Internacionais",
         "endpoint": CSV_URL,
@@ -305,30 +305,30 @@ def main() -> int:
         "publisher_notes": package.get("notes"),
     }
     official_update = (
-        "A serie e atualizada ate o ultimo dia util do mes e traz as atuacoes "
-        "do mes anterior, quando houver. A ultima atuacao disponivel costuma "
+        "A série e atualizada até o último dia útil do mês e traz as atuações "
+        "do mês anterior, quando houver. A última atuação disponível costuma "
         "ter de 3 a 8 semanas de defasagem."
     )
     limitations = [
-        "A fonte descreve as atuacoes no momento da publicacao do resultado e "
-        "nao reflete cancelamentos nem pre-pagamentos posteriores, portanto o "
-        "status 'cancelada' nao pode ser derivado dela.",
-        "A justificativa oficial de cada atuacao nao consta do conjunto de "
+        "A fonte descreve as atuações no momento da publicação do resultado e "
+        "não reflete cancelamentos nem pre-pagamentos posteriores, portanto o "
+        "status 'cancelada' não pode ser derivado dela.",
+        "A justificativa oficial de cada atuação não consta do conjunto de "
         "dados; ela aparece no comunicado correspondente.",
-        "Nao ha horario de execucao por operacao, apenas o horario de "
-        "divulgacao do comunicado e do anuncio.",
-        "Quando o BCB publica linhas identicas em todos os campos nao e "
-        "possivel distinguir duas operacoes iguais de uma repeticao do "
+        "Não ha horário de execução por operação, apenas o horário de "
+        "divulgação do comunicado e do anuncio.",
+        "Quando o BCB publica linhas identicas em todos os campos não é "
+        "possível distinguir duas operações iguais de uma repetição do "
         "registro; essas linhas ficam marcadas com 'ambiguous_duplicate'.",
     ]
     common = {
         "unit": "USD cents",
         "unit_note": (
-            "Volumes em centavos de dolar (inteiros) para evitar erro de "
-            "precisao. Divida por 100 para obter USD."
+            "Volumes em centavos de dólar (inteiros) para evitar erro de "
+            "precisão. Divida por 100 para obter USD."
         ),
         "currency_note": (
-            "Todos os volumes sao publicados pelo BCB em dolares dos Estados "
+            "Todos os volumes são publicados pelo BCB em dólares dos Estados "
             "Unidos (colunas 'Volume USD Ofertado' e 'Volume USD Aceito')."
         ),
         "source": source,
@@ -419,7 +419,7 @@ def main() -> int:
         status="ok",
         reference_date=latest_trade,
         record_count=len(operations),
-        detail=f"{len(executed)} operacoes com resultado publicado",
+        detail=f"{len(executed)} operações com resultado publicado",
     )
     log.info(
         "interventions: %s operations (%s executed), latest trade date %s, "

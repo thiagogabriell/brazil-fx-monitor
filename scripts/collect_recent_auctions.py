@@ -3,7 +3,7 @@
 
 Why this exists
 ---------------
-The open-data CSV of "atuacoes no mercado de cambio" is refreshed once a month,
+The open-data CSV of "atuações no mercado de câmbio" is refreshed once a month,
 so it lags by three to eight weeks. The Banco Central, however, publishes every
 single auction the same day as a numbered Comunicado, and the site exposes them
 through a public JSON endpoint:
@@ -101,7 +101,7 @@ MONTHS = {
     "outubro": 10, "novembro": 11, "dezembro": 12,
 }
 
-# "Divulga as condicoes de oferta publica" / "Divulga a realizacao de leiloes":
+# "Divulga as condicoes de oferta publica" / "Divulga a realizacao de leilões":
 # the Banco Central announces, usually at 18:30, the auctions of the next day.
 # These are intentions with a ceiling, not results, and are published here as
 # scheduled operations so the interface can show them without ever counting
@@ -188,7 +188,7 @@ def parse_auctions(communications: list[dict]) -> dict[str, dict]:
 
         opening = "Aviso de Abertura" in text
         for number, year in matches:
-            key = f"{'swap' if is_swap else 'cambio'}-{year}-{int(number)}"
+            key = f"{'swap' if is_swap else 'câmbio'}-{year}-{int(number)}"
             entry = auctions.setdefault(
                 key,
                 {
@@ -422,9 +422,9 @@ def main() -> int:
             "schema": "recent-auctions/v1",
             "unit": "USD cents",
             "concept": (
-                "Leiloes de cambio divulgados pelo Banco Central por comunicado, "
-                "no mesmo dia, que ainda nao entraram no arquivo mensal de "
-                "atuacoes."
+                "Leilões de câmbio divulgados pelo Banco Central por comunicado, "
+                "no mesmo dia, que ainda não entraram no arquivo mensal de "
+                "atuações."
             ),
             "covers_after": covered_until,
             # O navegador usa este numero como ponto de partida para checar o
@@ -448,15 +448,15 @@ def main() -> int:
             },
             "limitations": [
                 "Os valores vem do texto do comunicado de resultado. Quando o "
-                "comunicado nao permite ler a natureza ou o valor, a operacao "
-                "fica registrada como nao interpretada e nao entra em nenhum "
+                "comunicado não permite ler a natureza ou o valor, a operação "
+                "fica registrada como não interpretada e não entra em nenhum "
                 "total.",
                 "O arquivo mensal continua sendo a fonte oficial consolidada; "
-                "estas operacoes saem daqui assim que ele as incorpora.",
+                "estas operações saem daqui assim que ele as incorpora.",
             ],
             "scheduled_note": (
-                "Leiloes ja anunciados e ainda nao realizados. O valor e o teto "
-                "anunciado, nao o valor aceito. Nunca entra em nenhum total de "
+                "Leilões já anunciados e ainda não realizados. O valor e o teto "
+                "anunciado, não o valor aceito. Nunca entra em nenhum total de "
                 "gasto."
             ),
             "scheduled_count": len(scheduled),
@@ -477,7 +477,7 @@ def main() -> int:
         status="ok",
         reference_date=reference,
         record_count=len(pending),
-        detail=f"{len(spending)} venda(s) a vista apos {covered_until}",
+        detail=f"{len(spending)} venda(s) a vista após {covered_until}",
     )
     log.info(
         "recent auctions: %s comunicados lidos, %s leiloes apos %s (%s vendas), "

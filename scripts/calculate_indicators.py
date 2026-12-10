@@ -326,8 +326,8 @@ def _open_temporary(operations: list[dict], anchor: str) -> dict:
             for o in sorted(open_items, key=lambda o: o["maturity_date"] or "")
         ],
         "note": (
-            "Saldo em aberto calculado pelas datas de liquidacao e de "
-            "vencimento publicadas. A fonte nao reflete pre-pagamentos, "
+            "Saldo em aberto calculado pelas datas de liquidação e de "
+            "vencimento publicadas. A fonte não reflete pre-pagamentos, "
             "portanto este saldo e um limite superior."
         ),
     }
@@ -356,8 +356,8 @@ def _swap_outstanding(operations: list[dict], anchor: str) -> dict:
         "traditional_contract_count": len(traditional),
         "reverse_contract_count": len(reverse),
         "note": (
-            "Estoque nocional estimado pelas datas de liquidacao e vencimento "
-            "das atuacoes publicadas. Valor nocional nao representa dolares "
+            "Estoque nocional estimado pelas datas de liquidação e vencimento "
+            "das atuações publicadas. Valor nocional não representa dólares "
             "retirados das reservas."
         ),
     }
@@ -457,22 +457,22 @@ def build_effectiveness(operations: list[dict], ptax: Series) -> dict:
         "schema": "effectiveness/v1",
         "generated_at": utc_now_iso(),
         "method": (
-            "Para cada venda direta de dolares com resultado publicado, compara "
-            "a PTAX do dia util anterior, do dia da operacao, do dia util "
-            "seguinte e de cinco dias uteis depois."
+            "Para cada venda direta de dólares com resultado publicado, compara "
+            "a PTAX do dia útil anterior, do dia da operação, do dia útil "
+            "seguinte e de cinco dias úteis depois."
         ),
         "limitations": [
-            "Nao existe serie intradiaria confiavel e gratuita para o horario "
-            "de cada leilao, portanto sao usados fechamentos diarios da PTAX.",
-            "Correlacao nao e causalidade: outros fatores movem o cambio no "
-            "mesmo periodo e a comparacao nao isola o efeito da intervencao.",
-            "A classificacao usa uma banda de estabilidade de "
+            "Não existe série intradiária confiável e gratuita para o horário "
+            "de cada leilão, portanto são usados fechamentos diarios da PTAX.",
+            "Correlação não é causalidade: outros fatores movem o câmbio no "
+            "mesmo período e a comparação não isola o efeito da intervenção.",
+            "A classificação usa uma banda de estabilidade de "
             f"+/-{STABLE_BAND_PCT}% definida por esta aplicacao.",
         ],
         "stable_band_pct": STABLE_BAND_PCT,
         "classification_labels": {
             "real_valorizou": "Real se valorizou",
-            "real_estavel": "Real permaneceu relativamente estavel",
+            "real_estavel": "Real permaneceu relativamente estável",
             "real_desvalorizou": "Real continuou se desvalorizando",
             "dados_insuficientes": "Dados insuficientes",
         },
@@ -588,8 +588,8 @@ def build_flow_summary(flow: dict) -> dict:
         "financial_account_3m_usd_million": financial_total_3m,
         "financial_account_note": (
             "Soma de investimento direto, investimentos em carteira e outros "
-            "investimentos nos tres meses mais recentes publicados. Sinal "
-            "segue a convencao do BPM6 usada pelo BCB."
+            "investimentos nos três meses mais recentes publicados. Sinal "
+            "segue a convenção do BPM6 usada pelo BCB."
         ),
         "indicators": indicators,
     }
@@ -637,7 +637,7 @@ def detect_patterns(
 
     add(
         "sale_frequency_up",
-        "Aumento na frequencia de vendas diretas de dolares",
+        "Aumento na frequência de vendas diretas de dólares",
         "tendencia_observada",
         w30["days_with_direct_sale"] > previous_30["days_with_direct_sale"],
         [
@@ -660,14 +660,14 @@ def detect_patterns(
     )
     add(
         "average_size_up",
-        "Aumento no valor medio das intervencoes",
+        "Aumento no valor médio das intervenções",
         "tendencia_observada",
         bool(average_now and average_before and average_now > average_before),
         [
-            f"media atual {int(average_now)} centavos de USD" if average_now else "sem venda na janela atual",
-            f"media anterior {int(average_before)} centavos de USD" if average_before else "sem venda na janela anterior",
+            f"média atual {int(average_now)} centavos de USD" if average_now else "sem venda na janela atual",
+            f"média anterior {int(average_before)} centavos de USD" if average_before else "sem venda na janela anterior",
         ],
-        "Valor medio por operacao de venda direta em duas janelas de 30 dias.",
+        "Valor médio por operação de venda direta em duas janelas de 30 dias.",
     )
 
     sale_dates = sorted(d for d, v in daily.items() if v["sold_cents"] > 0)
@@ -689,32 +689,32 @@ def detect_patterns(
     recent_streak_dates = [d for d in sale_dates if d >= (_d(anchor_interventions) - _dt.timedelta(days=30)).isoformat()]
     add(
         "consecutive_interventions",
-        "Intervencoes em dias uteis consecutivos",
+        "Intervenções em dias úteis consecutivos",
         "fato_confirmado",
         len(recent_streak_dates) >= 3,
-        [f"datas com venda direta nos ultimos 30 dias: {', '.join(recent_streak_dates) or 'nenhuma'}"],
-        f"Maior sequencia historica de dias uteis consecutivos com venda direta: {consecutive}.",
+        [f"datas com venda direta nos últimos 30 dias: {', '.join(recent_streak_dates) or 'nenhuma'}"],
+        f"Maior sequência histórica de dias úteis consecutivos com venda direta: {consecutive}.",
     )
 
     change_30 = _change_block(reserves, 30, reserves.last_date) if reserves else None
     change_90 = _change_block(reserves, 90, reserves.last_date) if reserves else None
     add(
         "reserves_falling_fast",
-        "Reducao acelerada das reservas",
+        "Redução acelerada das reservas",
         "tendencia_observada",
         bool(change_30 and change_30["change_pct"] is not None and change_30["change_pct"] <= -1.0),
         [
-            f"variacao de 30 dias: {change_30['change_pct']}%" if change_30 else "sem dado",
-            f"variacao de 90 dias: {change_90['change_pct']}%" if change_90 else "sem dado",
+            f"variação de 30 dias: {change_30['change_pct']}%" if change_30 else "sem dado",
+            f"variação de 90 dias: {change_90['change_pct']}%" if change_90 else "sem dado",
         ],
-        "Criterio desta aplicacao: queda de 1% ou mais em 30 dias.",
+        "Critério desta aplicação: queda de 1% ou mais em 30 dias.",
     )
 
     ptax_30 = _change_block(ptax, 30, ptax.last_date) if ptax else None
     ptax_90 = _change_block(ptax, 90, ptax.last_date) if ptax else None
     add(
         "brl_depreciating",
-        "Desvalorizacao persistente do real",
+        "Desvalorização persistente do real",
         "tendencia_observada",
         bool(
             ptax_30
@@ -728,23 +728,23 @@ def detect_patterns(
             f"PTAX em 30 dias: {ptax_30['change_pct']}%" if ptax_30 else "sem dado",
             f"PTAX em 90 dias: {ptax_90['change_pct']}%" if ptax_90 else "sem dado",
         ],
-        "Alta do dolar nas duas janelas ao mesmo tempo.",
+        "Alta do dólar nas duas janelas ao mesmo tempo.",
     )
 
     financial_3m = flow_summary.get("financial_account_3m_usd_million")
     add(
         "net_outflow",
-        "Saida liquida persistente de dolares",
+        "Saída liquida persistente de dólares",
         "tendencia_observada",
         bool(financial_3m is not None and financial_3m < 0),
         [
-            f"conta financeira de 3 meses: US$ {financial_3m} milhoes"
+            f"conta financeira de 3 meses: US$ {financial_3m} milhões"
             if financial_3m is not None
             else "sem dado"
         ],
         (
-            "Baseado no balanco de pagamentos mensal, nao no fluxo cambial "
-            "contratado, que nao tem API publica. Saida liquida nao e, por si, "
+            "Baseado no balanco de pagamentos mensal, não no fluxo cambial "
+            "contratado, que não tem API publica. Saída liquida não é, por si, "
             "fuga de capital."
         ),
     )
@@ -753,16 +753,16 @@ def detect_patterns(
     persisted = five_day["share_pct"].get("real_desvalorizou")
     add(
         "dollar_rises_after_intervention",
-        "Alta do dolar mesmo apos intervencoes",
+        "Alta do dólar mesmo após intervenções",
         "tendencia_observada",
         bool(persisted is not None and persisted >= 50),
         [
             f"{persisted}% das vendas diretas desde 2015 foram seguidas de alta "
-            f"do dolar em cinco dias uteis"
+            f"do dólar em cinco dias úteis"
             if persisted is not None
             else "sem dado"
         ],
-        "Comparacao de fechamentos da PTAX, sem inferencia de causalidade.",
+        "Comparação de fechamentos da PTAX, sem inferência de causalidade.",
     )
 
     reserves_now = reserves.last if reserves else None
@@ -773,11 +773,11 @@ def detect_patterns(
     )
     add(
         "temporary_operations_up",
-        "Aumento de operacoes temporarias em aberto",
+        "Aumento de operações temporárias em aberto",
         "fato_confirmado",
         open_temporary["count"] > 0,
         [
-            f"{open_temporary['count']} operacao(oes) em aberto em "
+            f"{open_temporary['count']} operação(oes) em aberto em "
             f"{open_temporary['as_of']}",
             f"equivalente a {outstanding_pct}% das reservas",
         ],
@@ -789,7 +789,7 @@ def detect_patterns(
     min_12m = min((v for _, v in window_12m), default=None)
     add(
         "near_12m_low",
-        "Aproximacao do menor saldo dos ultimos 12 meses",
+        "Aproximação do menor saldo dos últimos 12 meses",
         "tendencia_observada",
         bool(
             reserves_now
@@ -798,9 +798,9 @@ def detect_patterns(
         ),
         [
             f"saldo atual US$ {reserves_now}" if reserves_now else "sem dado",
-            f"minimo de 12 meses US$ {min_12m}" if min_12m else "sem dado",
+            f"mínimo de 12 meses US$ {min_12m}" if min_12m else "sem dado",
         ],
-        "Criterio desta aplicacao: saldo a 0,5% ou menos do minimo de 12 meses.",
+        "Critério desta aplicação: saldo a 0,5% ou menos do mínimo de 12 meses.",
     )
 
     all_values = reserves.values if reserves else []
@@ -811,7 +811,7 @@ def detect_patterns(
     )
     add(
         "below_five_year_average",
-        "Mudanca significativa em relacao a media historica",
+        "Mudanca significativa em relação a média histórica",
         "tendencia_observada",
         bool(
             reserves_now
@@ -820,11 +820,11 @@ def detect_patterns(
         ),
         [
             f"saldo atual US$ {reserves_now}" if reserves_now else "sem dado",
-            f"media dos ultimos cinco anos uteis US$ {historical_average}"
+            f"média dos últimos cinco anos úteis US$ {historical_average}"
             if historical_average
             else "sem dado",
         ],
-        "Criterio desta aplicacao: afastamento de 5% ou mais da media de cinco anos.",
+        "Critério desta aplicação: afastamento de 5% ou mais da média de cinco anos.",
     )
 
     return {
@@ -834,9 +834,9 @@ def detect_patterns(
         "anchor_reserves": reserves.last_date if reserves else None,
         "anchor_exchange_rate": ptax.last_date if ptax else None,
         "evidence_policy": (
-            "Cada padrao lista os dados que levaram a sua identificacao. "
+            "Cada padrão lista os dados que levaram a sua identificação. "
             "'fato_confirmado' vem direto da fonte oficial; "
-            "'tendencia_observada' e uma leitura de series, nao previsao."
+            "'tendencia_observada' e uma leitura de séries, não previsão."
         ),
         "detected_count": sum(1 for p in found if p["detected"]),
         "patterns": found,
@@ -1181,17 +1181,17 @@ def build_spending_days(
         "generated_at": utc_now_iso(),
         "unit": "USD cents",
         "concept": (
-            "Dias em que o Banco Central vendeu dolares de forma definitiva, "
-            "pela data de liquidacao. Nao inclui swaps, que sao nocionais, nem "
-            "vendas com retorno contratado, nem operacoes temporarias."
+            "Dias em que o Banco Central vendeu dólares de forma definitiva, "
+            "pela data de liquidação. Não inclui swaps, que são nocionais, nem "
+            "vendas com retorno contratado, nem operações temporárias."
         ),
         "reference_date": rows[-1]["date"] if rows else consolidated_until,
         "consolidated_until": consolidated_until,
         "provisional_count": sum(1 for row in rows if row["provisional"]),
         "coverage_note": (
-            f"Lista completa desde o inicio da serie. Ate {consolidated_until} vem "
+            f"Lista completa desde o inicio da série. Até {consolidated_until} vem "
             "do arquivo mensal consolidado; depois dessa data vem dos "
-            "comunicados que o Banco Central publica no mesmo dia do leilao, "
+            "comunicados que o Banco Central publica no mesmo dia do leilão, "
             "marcados como provisorios."
         ),
         "first_date": rows[0]["date"] if rows else None,
@@ -1294,9 +1294,9 @@ def build_operations_by_day(
         "unit": "USD cents",
         "keyed_by": "trade_date",
         "concept": (
-            "Operacoes do Banco Central no mercado de cambio pela data do "
-            "leilao. Venda definitiva, venda com recompra (linha) e swap ficam "
-            "em campos separados. A data de liquidacao e de retorno acompanha "
+            "Operações do Banco Central no mercado de câmbio pela data do "
+            "leilão. Venda definitiva, venda com recompra (linha) e swap ficam "
+            "em campos separados. A data de liquidação e de retorno acompanha "
             "cada valor."
         ),
         "consolidated_until": consolidated_until,
@@ -1394,10 +1394,10 @@ def build_summary(
             None if gap_value is None else abs(gap_value - outstanding) < 5_000_000
         ),
         "explanation": (
-            "Uma operacao de linha, venda com recompra contratada, reduz o "
-            "conceito caixa e nao altera o conceito liquidez. Por isso a "
-            "diferenca entre os dois conceitos e o saldo das linhas em aberto. "
-            "Uma venda definitiva de dolares reduz os dois igualmente."
+            "Uma operação de linha, venda com recompra contratada, reduz o "
+            "conceito caixa e não altera o conceito liquidez. Por isso a "
+            "diferença entre os dois conceitos e o saldo das linhas em aberto. "
+            "Uma venda definitiva de dólares reduz os dois igualmente."
         ),
     }
 
@@ -1461,8 +1461,8 @@ def build_summary(
         "spot_quote": {
             "available_server_side": False,
             "note": (
-                "O BCB nao publica cotacao de mercado em tempo real. A cotacao "
-                "ao vivo do painel e buscada no navegador em fonte secundaria e "
+                "O BCB não publica cotação de mercado em tempo real. A cotação "
+                "ao vivo do painel e buscada no navegador em fonte secundária e "
                 "identificada como tal."
             ),
             "browser_source": {
@@ -1484,9 +1484,9 @@ def build_summary(
             "exchange_flow": flow_summary["reference_date"],
         },
         "anchor_note": (
-            "Cada bloco usa a data de referencia da sua propria fonte. As "
-            "atuacoes no mercado de cambio tem divulgacao mensal e por isso a "
-            "ancora delas e anterior a das reservas e do cambio."
+            "Cada bloco usa a data de referência da sua propria fonte. As "
+            "atuações no mercado de câmbio tem divulgação mensal e por isso a "
+            "ancora delas e anterior a das reservas e do câmbio."
         ),
         "reserves": reserve_blocks,
         "reserves_default_concept": "liquidity",
@@ -1499,10 +1499,10 @@ def build_summary(
             # Sem datas no texto: cada pagina compoe a frase com as datas
             # ja formatadas, para nao mostrar ISO ao leitor.
             "coverage_note": (
-                "Os numeros vem do arquivo mensal consolidado do Banco Central "
-                "ate a data de consolidacao e, dali em diante, dos comunicados "
-                "que o Banco Central publica no mesmo dia do leilao, marcados "
-                "como provisorios ate o arquivo mensal alcanca-los."
+                "Os números vem do arquivo mensal consolidado do Banco Central "
+                "até a data de consolidação e, dali em diante, dos comunicados "
+                "que o Banco Central publica no mesmo dia do leilão, marcados "
+                "como provisorios até o arquivo mensal alcanca-los."
             ),
             "anchor_day": {
                 "date": anchor_interventions,
@@ -1510,7 +1510,7 @@ def build_summary(
                 "sold_usd_cents": (anchor_row or {}).get("sold_cents"),
                 "bought_usd_cents": (anchor_row or {}).get("bought_cents"),
                 "note": (
-                    "Ultimo dia coberto pela fonte oficial de atuacoes, nao o dia "
+                    "Ultimo dia coberto pela fonte oficial de atuações, não o dia "
                     "de hoje."
                 ),
             },

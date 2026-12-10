@@ -1,15 +1,15 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-10T01:26:23+00:00",
+ "generated_at": "2026-12-10T11:19:25+00:00",
  "anchor_interventions": "2026-12-08",
  "anchor_reserves": "2026-12-08",
  "anchor_exchange_rate": "2026-12-09",
- "evidence_policy": "Cada padrao lista os dados que levaram a sua identificacao. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de series, nao previsao.",
+ "evidence_policy": "Cada padrão lista os dados que levaram a sua identificação. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de séries, não previsão.",
  "detected_count": 6,
  "patterns": [
   {
    "key": "sale_frequency_up",
-   "title": "Aumento na frequencia de vendas diretas de dolares",
+   "title": "Aumento na frequência de vendas diretas de dólares",
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
@@ -20,99 +20,99 @@
   },
   {
    "key": "average_size_up",
-   "title": "Aumento no valor medio das intervencoes",
+   "title": "Aumento no valor médio das intervenções",
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
-    "media atual 100000000000 centavos de USD",
+    "média atual 100000000000 centavos de USD",
     "sem venda na janela anterior"
    ],
-   "detail": "Valor medio por operacao de venda direta em duas janelas de 30 dias."
+   "detail": "Valor médio por operação de venda direta em duas janelas de 30 dias."
   },
   {
    "key": "consecutive_interventions",
-   "title": "Intervencoes em dias uteis consecutivos",
+   "title": "Intervenções em dias úteis consecutivos",
    "kind": "fato_confirmado",
    "detected": false,
    "evidence": [
-    "datas com venda direta nos ultimos 30 dias: 2026-11-24"
+    "datas com venda direta nos últimos 30 dias: 2026-11-24"
    ],
-   "detail": "Maior sequencia historica de dias uteis consecutivos com venda direta: 42."
+   "detail": "Maior sequência histórica de dias úteis consecutivos com venda direta: 42."
   },
   {
    "key": "reserves_falling_fast",
-   "title": "Reducao acelerada das reservas",
+   "title": "Redução acelerada das reservas",
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "variacao de 30 dias: -2.2686%",
-    "variacao de 90 dias: -3.6002%"
+    "variação de 30 dias: -2.2686%",
+    "variação de 90 dias: -3.6002%"
    ],
-   "detail": "Criterio desta aplicacao: queda de 1% ou mais em 30 dias."
+   "detail": "Critério desta aplicação: queda de 1% ou mais em 30 dias."
   },
   {
    "key": "brl_depreciating",
-   "title": "Desvalorizacao persistente do real",
+   "title": "Desvalorização persistente do real",
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
     "PTAX em 30 dias: 3.0954%",
     "PTAX em 90 dias: 11.1517%"
    ],
-   "detail": "Alta do dolar nas duas janelas ao mesmo tempo."
+   "detail": "Alta do dólar nas duas janelas ao mesmo tempo."
   },
   {
    "key": "net_outflow",
-   "title": "Saida liquida persistente de dolares",
+   "title": "Saída liquida persistente de dólares",
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "conta financeira de 3 meses: US$ -20103.7 milhoes"
+    "conta financeira de 3 meses: US$ -20103.7 milhões"
    ],
-   "detail": "Baseado no balanco de pagamentos mensal, nao no fluxo cambial contratado, que nao tem API publica. Saida liquida nao e, por si, fuga de capital."
+   "detail": "Baseado no balanco de pagamentos mensal, não no fluxo cambial contratado, que não tem API publica. Saída liquida não é, por si, fuga de capital."
   },
   {
    "key": "dollar_rises_after_intervention",
-   "title": "Alta do dolar mesmo apos intervencoes",
+   "title": "Alta do dólar mesmo após intervenções",
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
-    "39.87% das vendas diretas desde 2015 foram seguidas de alta do dolar em cinco dias uteis"
+    "39.87% das vendas diretas desde 2015 foram seguidas de alta do dólar em cinco dias úteis"
    ],
-   "detail": "Comparacao de fechamentos da PTAX, sem inferencia de causalidade."
+   "detail": "Comparação de fechamentos da PTAX, sem inferência de causalidade."
   },
   {
    "key": "temporary_operations_up",
-   "title": "Aumento de operacoes temporarias em aberto",
+   "title": "Aumento de operações temporárias em aberto",
    "kind": "fato_confirmado",
    "detected": true,
    "evidence": [
-    "9 operacao(oes) em aberto em 2026-12-08",
+    "9 operação(oes) em aberto em 2026-12-08",
     "equivalente a 2.0887% das reservas"
    ],
-   "detail": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."
+   "detail": "Saldo em aberto calculado pelas datas de liquidação e de vencimento publicadas. A fonte não reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
   {
    "key": "near_12m_low",
-   "title": "Aproximacao do menor saldo dos ultimos 12 meses",
+   "title": "Aproximação do menor saldo dos últimos 12 meses",
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
     "saldo atual US$ 359067000000",
-    "minimo de 12 meses US$ 357567000000"
+    "mínimo de 12 meses US$ 357567000000"
    ],
-   "detail": "Criterio desta aplicacao: saldo a 0,5% ou menos do minimo de 12 meses."
+   "detail": "Critério desta aplicação: saldo a 0,5% ou menos do mínimo de 12 meses."
   },
   {
    "key": "below_five_year_average",
-   "title": "Mudanca significativa em relacao a media historica",
+   "title": "Mudanca significativa em relação a média histórica",
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
     "saldo atual US$ 359067000000",
-    "media dos ultimos cinco anos uteis US$ 351304430158.73"
+    "média dos últimos cinco anos úteis US$ 351304430158.73"
    ],
-   "detail": "Criterio desta aplicacao: afastamento de 5% ou mais da media de cinco anos."
+   "detail": "Critério desta aplicação: afastamento de 5% ou mais da média de cinco anos."
   }
  ]
 }

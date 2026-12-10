@@ -89,21 +89,21 @@ def collect_ptax() -> dict | None:
             "(America/Sao_Paulo) de cada dia util."
         ),
         "concept": (
-            "Taxa PTAX: media das cotacoes do dolar nas quatro janelas de "
-            "consulta do dia, calculada e divulgada pelo Banco Central. Nao e "
-            "uma cotacao de mercado em tempo real."
+            "Taxa PTAX: média das cotações do dólar nas quatro janelas de "
+            "consulta do dia, calculada e divulgada pelo Banco Central. Não é "
+            "uma cotação de mercado em tempo real."
         ),
         "sources": [
             {
                 "name": "BCB SGS",
                 "series_code": SGS_SELL,
-                "series_name": "Taxa de cambio - Livre - Dolar americano (venda) - diario",
+                "series_name": "Taxa de câmbio - Livre - Dólar americano (venda) - diário",
                 "endpoint": f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{SGS_SELL}/dados?formato=json",
             },
             {
                 "name": "BCB SGS",
                 "series_code": SGS_BUY,
-                "series_name": "Taxa de cambio - Livre - Dolar americano (compra) - diario",
+                "series_name": "Taxa de câmbio - Livre - Dólar americano (compra) - diário",
                 "endpoint": f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{SGS_BUY}/dados?formato=json",
             },
         ],

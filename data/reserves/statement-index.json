@@ -1,19 +1,19 @@
 {
  "schema": "reserves-statement-index/v1",
- "generated_at": "2026-12-10T01:26:23+00:00",
+ "generated_at": "2026-12-10T11:19:24+00:00",
  "methodology": {
-  "variation": "saldo final menos saldo do dia util anterior publicado",
-  "operation_date_used": "data de liquidacao para vendas e compras; data de vencimento para o retorno de operacoes temporarias",
-  "excluded_from_reconciliation": "operacoes sem volume aceito publicado e swaps cambiais (valor nocional)",
-  "residual_label": "Variacao nao identificada",
-  "residual_meaning": "Diferenca entre a variacao observada do saldo e o efeito das operacoes confirmadas. Inclui rendimentos, variacao cambial entre moedas, marcacao de ouro e de titulos e qualquer outro movimento que o BCB nao divulga por dia. Nao e venda de dolares.",
-  "cash_concept": "No conceito caixa, operacoes temporarias entram como saida na liquidacao e como entrada no vencimento.",
-  "liquidity_concept": "No conceito liquidez o BCB nao divulga o efeito de cada operacao temporaria, portanto elas aparecem ao lado do extrato e nao sao subtraidas da variacao explicada."
+  "variation": "saldo final menos saldo do dia útil anterior publicado",
+  "operation_date_used": "data de liquidação para vendas e compras; data de vencimento para o retorno de operações temporárias",
+  "excluded_from_reconciliation": "operações sem volume aceito publicado e swaps cambiais (valor nocional)",
+  "residual_label": "Variação não identificada",
+  "residual_meaning": "Diferença entre a variação observada do saldo e o efeito das operações confirmadas. Inclui rendimentos, variação cambial entre moedas, marcação de ouro e de títulos e qualquer outro movimento que o BCB não divulga por dia. Não é venda de dólares.",
+  "cash_concept": "No conceito caixa, operações temporárias entram como saída na liquidação e como entrada no vencimento.",
+  "liquidity_concept": "No conceito liquidez o BCB não divulga o efeito de cada operação temporária, portanto elas aparecem ao lado do extrato e não são subtraídas da variação explicada."
  },
  "interventions_coverage": {
   "from": "1999-01-22",
   "to": "2026-10-27",
-  "note": "Depois de 2026-10-27 as atuacoes ainda nao foram publicadas. Dias posteriores aparecem como 'sem dados disponiveis', nao como 'sem intervencao'."
+  "note": "Depois de 2026-10-27 as atuações ainda não foram publicadas. Dias posteriores aparecem como 'sem dados disponíveis', não como 'sem intervenção'."
  },
  "concepts": [
   {

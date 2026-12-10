@@ -197,7 +197,7 @@ def evaluate(summary: dict, series: dict, state: dict, announcements: dict) -> l
                 observed_value=len(longest_recent),
                 threshold=3,
                 description=(
-                    "Vendas diretas liquidadas em dias uteis consecutivos: "
+                    "Vendas diretas liquidadas em dias úteis consecutivos: "
                     + ", ".join(longest_recent)
                 ),
             )
@@ -242,8 +242,8 @@ def evaluate(summary: dict, series: dict, state: dict, announcements: dict) -> l
                     observed_value=change,
                     threshold=0.0,
                     description=(
-                        f"Apos a venda direta de {last_case['trade_date']} a PTAX "
-                        f"subiu {change:.2f}% em cinco dias uteis, com "
+                        f"Após a venda direta de {last_case['trade_date']} a PTAX "
+                        f"subiu {change:.2f}% em cinco dias úteis, com "
                         f"{len(window_cases)} vendas diretas na janela de 30 dias."
                     ),
                 )
@@ -262,7 +262,7 @@ def evaluate(summary: dict, series: dict, state: dict, announcements: dict) -> l
                 description=(
                     f"Comunicado {newest['communication_number']} publicado em "
                     f"{newest['published_at_sao_paulo']}, com "
-                    f"{newest['operation_count']} operacao(oes)."
+                    f"{newest['operation_count']} operação(oes)."
                 ),
                 extra={"official_url": newest["official_url"]},
             )
@@ -303,8 +303,8 @@ def evaluate(summary: dict, series: dict, state: dict, announcements: dict) -> l
                         observed_value=age,
                         threshold=tolerance,
                         description=(
-                            f"A fonte '{key}' tem data de referencia {reference}, "
-                            f"ou seja {age} dias atras, acima da tolerancia de "
+                            f"A fonte '{key}' tem data de referência {reference}, "
+                            f"ou seja {age} dias atras, acima da tolerância de "
                             f"{tolerance} dias para a sua periodicidade."
                         ),
                         extra={"source_key": key},
@@ -336,8 +336,8 @@ def main() -> int:
             "timezone": "America/Sao_Paulo",
             "thresholds": "padrao",
             "disclaimer": (
-                "Os limites sao criterios configuraveis de monitoramento desta "
-                "aplicacao e nao indicadores oficiais de crise."
+                "Os limites são criterios configuráveis de monitoramento desta "
+                "aplicação e não indicadores oficiais de crise."
             ),
             "count": len(active),
             "by_severity": {
@@ -363,7 +363,7 @@ def main() -> int:
             "schema": "alert-rules/v1",
             "generated_at": utc_now_iso(),
             "note": (
-                "Definicoes usadas tanto pelas rotinas automaticas quanto pelo "
+                "Definições usadas tanto pelas rotinas automáticas quanto pelo "
                 "navegador. No navegador os limites podem ser alterados e ficam "
                 "no LocalStorage."
             ),

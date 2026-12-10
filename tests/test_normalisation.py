@@ -57,7 +57,7 @@ def test_every_published_instrument_is_classified(operations):
 def test_unknown_instrument_is_reported_not_guessed():
     category, problem = classify("Instrumento Novo", "Mercado")
     assert category is None
-    assert "nao mapeado" in problem
+    assert "não mapeado" in problem
 
 
 def test_unknown_swap_modality_is_reported_not_guessed():

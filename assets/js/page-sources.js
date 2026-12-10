@@ -51,7 +51,7 @@ window.PAGE = (() => {
 
   function sourceCard(spec) {
     return `<div class="card" style="margin-bottom:12px">
-      <p class="card__label">${BFX.escapeHtml(spec.name)}</p>
+      <h3 class="card__title">${BFX.escapeHtml(spec.name)}</h3>
       <dl class="kv">
         <dt>URL</dt><dd><a href="${BFX.escapeHtml(spec.url)}" target="_blank" rel="noopener noreferrer">${BFX.escapeHtml(spec.url)}</a></dd>
         <dt>Endpoint</dt><dd>${spec.endpoint ? `<a href="${BFX.escapeHtml(spec.endpoint)}" target="_blank" rel="noopener noreferrer">${BFX.escapeHtml(spec.endpoint)}</a>` : '<span class="na">não aplicável</span>'}</dd>

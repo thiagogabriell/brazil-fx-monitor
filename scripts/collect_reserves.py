@@ -34,7 +34,7 @@ CONCEPTS = {
         "label": "Conceito caixa",
         "description": (
             "Reservas internacionais no conceito caixa: ativos de reserva "
-            "disponiveis, sem considerar compromissos de curto prazo em moeda "
+            "disponíveis, sem considerar compromissos de curto prazo em moeda "
             "estrangeira."
         ),
     },
@@ -42,9 +42,9 @@ CONCEPTS = {
         "sgs_code": 13982,
         "label": "Conceito liquidez",
         "description": (
-            "Reservas internacionais no conceito liquidez: inclui a posicao de "
-            "liquidez em moeda estrangeira, portanto nao e comparavel nem "
-            "somavel ao conceito caixa."
+            "Reservas internacionais no conceito liquidez: inclui a posição de "
+            "liquidez em moeda estrangeira, portanto não é comparável nem "
+            "somável ao conceito caixa."
         ),
     },
 }
@@ -93,12 +93,12 @@ def collect_concept(key: str, spec: dict) -> dict | None:
         "source_unit": "USD million",
         "frequency": "daily (business days)",
         "official_update": (
-            "Divulgacao diaria pelo BCB, normalmente com um dia util de defasagem."
+            "Divulgação diária pelo BCB, normalmente com um dia útil de defasagem."
         ),
         "source": {
-            "name": "Banco Central do Brasil - Sistema Gerenciador de Series Temporais (SGS)",
+            "name": "Banco Central do Brasil - Sistema Gerenciador de Séries Temporais (SGS)",
             "series_code": code,
-            "series_name": f"Reservas internacionais - {spec['label']} - Total - diaria",
+            "series_name": f"Reservas internacionais - {spec['label']} - Total - diária",
             "endpoint": (
                 f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json"
             ),
@@ -178,8 +178,8 @@ def main() -> int:
         ],
         "default_concept": "cash",
         "warning": (
-            "Os conceitos caixa e liquidez medem a mesma reserva por oticas "
-            "diferentes. Nao somar e nao comparar diretamente."
+            "Os conceitos caixa e liquidez medem a mesma reserva por óticas "
+            "diferentes. Não somar e não comparar diretamente."
         ),
     }
     write_json(DATA / "reserves" / "index.json", index)

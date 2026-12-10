@@ -1,8 +1,8 @@
 {
  "schema": "interventions-index/v1",
  "unit": "USD cents",
- "unit_note": "Volumes em centavos de dolar (inteiros) para evitar erro de precisao. Divida por 100 para obter USD.",
- "currency_note": "Todos os volumes sao publicados pelo BCB em dolares dos Estados Unidos (colunas 'Volume USD Ofertado' e 'Volume USD Aceito').",
+ "unit_note": "Volumes em centavos de dólar (inteiros) para evitar erro de precisão. Divida por 100 para obter USD.",
+ "currency_note": "Todos os volumes são publicados pelo BCB em dólares dos Estados Unidos (colunas 'Volume USD Ofertado' e 'Volume USD Aceito').",
  "source": {
   "name": "Histórico de Atuações no Mercado de Câmbio",
   "publisher": "Banco Central do Brasil / Departamento das Reservas Internacionais",
@@ -16,16 +16,16 @@
   "metadata_modified": "2026-09-11T14:01:58.037243",
   "publisher_notes": "Apresenta dados de todas as atuações do BCB no mercado de câmbio a partir da mudança para o regime de câmbio flutuante, definida pelo Comunicado 6.565, de 18 janeiro de 1999.\r\n\r\nOs dados descrevem as atuações até o momento de publicação do resultado de cada uma e, portanto, não abrangem fatos ocorridos depois da data da atuação, tais como cancelamentos e pré-pagamentos de operações negociadas nas atuações. \r\n\r\nA série é atualizada até o último dia útil do mês e apresenta dados relativos às atuações ocorridas no mês anterior, quando houver.\r\n\r\nBase de dados de origem: <strong data-lexical-text=\"true\">Leilão - Sistema de Leilão de Câmbio</strong>"
  },
- "official_update": "A serie e atualizada ate o ultimo dia util do mes e traz as atuacoes do mes anterior, quando houver. A ultima atuacao disponivel costuma ter de 3 a 8 semanas de defasagem.",
+ "official_update": "A série e atualizada até o último dia útil do mês e traz as atuações do mês anterior, quando houver. A última atuação disponível costuma ter de 3 a 8 semanas de defasagem.",
  "known_limitations": [
-  "A fonte descreve as atuacoes no momento da publicacao do resultado e nao reflete cancelamentos nem pre-pagamentos posteriores, portanto o status 'cancelada' nao pode ser derivado dela.",
-  "A justificativa oficial de cada atuacao nao consta do conjunto de dados; ela aparece no comunicado correspondente.",
-  "Nao ha horario de execucao por operacao, apenas o horario de divulgacao do comunicado e do anuncio.",
-  "Quando o BCB publica linhas identicas em todos os campos nao e possivel distinguir duas operacoes iguais de uma repeticao do registro; essas linhas ficam marcadas com 'ambiguous_duplicate'."
+  "A fonte descreve as atuações no momento da publicação do resultado e não reflete cancelamentos nem pre-pagamentos posteriores, portanto o status 'cancelada' não pode ser derivado dela.",
+  "A justificativa oficial de cada atuação não consta do conjunto de dados; ela aparece no comunicado correspondente.",
+  "Não ha horário de execução por operação, apenas o horário de divulgação do comunicado e do anuncio.",
+  "Quando o BCB publica linhas identicas em todos os campos não é possível distinguir duas operações iguais de uma repetição do registro; essas linhas ficam marcadas com 'ambiguous_duplicate'."
  ],
  "reference_date": "2026-10-27",
  "first_date": "1999-01-22",
- "collected_at": "2026-11-24T21:09:06+00:00",
+ "collected_at": "2026-12-10T11:18:41+00:00",
  "statistics": {
   "row_count": 10507,
   "operation_count": 10507,
@@ -56,25 +56,25 @@
    "notional": false,
    "temporary": true,
    "color_role": "temporary",
-   "explanation": "Venda a vista que o proprio Banco Central publica com data de vencimento, ou seja, com retorno contratado. Sai agora e volta na data informada, portanto nao e consumo permanente das reservas."
+   "explanation": "Venda a vista que o próprio Banco Central publica com data de vencimento, ou seja, com retorno contratado. Sai agora e volta na data informada, portanto não é consumo permanente das reservas."
   },
   "spot_sale": {
-   "label": "Venda direta de dolares a vista",
+   "label": "Venda direta de dólares a vista",
    "short_label": "Venda a vista",
    "reserve_effect": "decrease",
    "notional": false,
    "temporary": false,
    "color_role": "outflow",
-   "explanation": "Venda definitiva de moeda estrangeira ao mercado. Reduz as reservas internacionais na data de liquidacao."
+   "explanation": "Venda definitiva de moeda estrangeira ao mercado. Reduz as reservas internacionais na data de liquidação."
   },
   "spot_purchase": {
-   "label": "Compra direta de dolares a vista",
+   "label": "Compra direta de dólares a vista",
    "short_label": "Compra a vista",
    "reserve_effect": "increase",
    "notional": false,
    "temporary": false,
    "color_role": "inflow",
-   "explanation": "Compra definitiva de moeda estrangeira no mercado. Aumenta as reservas internacionais na data de liquidacao."
+   "explanation": "Compra definitiva de moeda estrangeira no mercado. Aumenta as reservas internacionais na data de liquidação."
   },
   "forward_purchase": {
    "label": "Compra a termo",
@@ -83,7 +83,7 @@
    "notional": false,
    "temporary": false,
    "color_role": "inflow",
-   "explanation": "Compra de moeda estrangeira com liquidacao futura. O efeito sobre as reservas ocorre na data de liquidacao informada."
+   "explanation": "Compra de moeda estrangeira com liquidação futura. O efeito sobre as reservas ocorre na data de liquidação informada."
   },
   "sale_with_repurchase": {
    "label": "Venda com compromisso de recompra",
@@ -92,7 +92,7 @@
    "notional": false,
    "temporary": true,
    "color_role": "temporary",
-   "explanation": "Fornecimento temporario de dolares ao mercado. O BCB vende agora e recompra na data de vencimento, portanto nao e consumo permanente das reservas. No conceito liquidez o efeito e diferente do conceito caixa."
+   "explanation": "Fornecimento temporário de dólares ao mercado. O BCB vende agora e recompra na data de vencimento, portanto não é consumo permanente das reservas. No conceito liquidez o efeito e diferente do conceito caixa."
   },
   "repurchase_agreement": {
    "label": "Operacao compromissada",
@@ -101,7 +101,7 @@
    "notional": false,
    "temporary": true,
    "color_role": "temporary",
-   "explanation": "Operacao compromissada com titulos soberanos. Troca temporaria de ativos por liquidez em moeda estrangeira, com retorno contratado."
+   "explanation": "Operação compromissada com títulos soberanos. Troca temporária de ativos por liquidez em moeda estrangeira, com retorno contratado."
   },
   "loan": {
    "label": "Emprestimo em moeda estrangeira",
@@ -110,7 +110,7 @@
    "notional": false,
    "temporary": true,
    "color_role": "temporary",
-   "explanation": "Linha de emprestimo em moeda estrangeira concedida pelo BCB, com devolucao contratada na data de vencimento."
+   "explanation": "Linha de emprestimo em moeda estrangeira concedida pelo BCB, com devolução contratada na data de vencimento."
   },
   "swap_traditional": {
    "label": "Swap cambial tradicional",
@@ -119,7 +119,7 @@
    "notional": true,
    "temporary": false,
    "color_role": "notional",
-   "explanation": "Contrato de derivativo liquidado em reais. O valor e nocional: um swap cambial tradicional NAO representa venda de dolares das reservas internacionais."
+   "explanation": "Contrato de derivativo liquidado em reais. O valor e nocional: um swap cambial tradicional NAO representa venda de dólares das reservas internacionais."
   },
   "swap_reverse": {
    "label": "Swap cambial reverso",
@@ -128,12 +128,12 @@
    "notional": true,
    "temporary": false,
    "color_role": "notional",
-   "explanation": "Swap cambial na ponta inversa, tambem liquidado em reais. Valor nocional, sem saida de dolares das reservas."
+   "explanation": "Swap cambial na ponta inversa, tambem liquidado em reais. Valor nocional, sem saída de dólares das reservas."
   }
  },
- "asset_class_undisclosed_label": "Ativo de origem nao divulgado pelo Banco Central.",
+ "asset_class_undisclosed_label": "Ativo de origem não divulgado pelo Banco Central.",
  "asset_class_by_modality": {
-  "Títulos Soberanos (Global Bonds)": "Titulos soberanos (Global Bonds)"
+  "Títulos Soberanos (Global Bonds)": "Títulos soberanos (Global Bonds)"
  },
  "executed_count": 9505,
  "operation_count": 10507,
