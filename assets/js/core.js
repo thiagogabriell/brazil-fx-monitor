@@ -65,22 +65,44 @@ const BFX = (() => {
   }
 
   /* --------------------------------------------------------------- theme */
+
+  /** Ícones desenhados, não glifos de texto: o traço acompanha o tema. */
+  const THEME_ICON = {
+    dark: '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" '
+      + 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round">'
+      + '<circle cx="10" cy="10" r="3.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2'
+      + 'M4.5 4.5l1.4 1.4M14.1 14.1l1.4 1.4M15.5 4.5l-1.4 1.4M5.9 14.1l-1.4 1.4"/></svg>',
+    light: '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" fill="none" '
+      + 'stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'
+      + '<path d="M16 12.3A6.8 6.8 0 1 1 7.7 4a5.6 5.6 0 0 0 8.3 8.3z"/></svg>'
+  };
+
+  /** Sem argumento, segue a preferência do sistema e não grava nada: a
+   * primeira visita de quem usa o computador no claro não chega no escuro. */
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
-    store('theme', theme);
+    if (theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      store('theme', theme);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    const resolved = currentTheme();
     const button = document.getElementById('theme-toggle');
     if (button) {
-      button.textContent = theme === 'dark' ? '☀' : '☾';
+      button.innerHTML = THEME_ICON[resolved] || THEME_ICON.dark;
       button.setAttribute(
         'aria-label',
-        theme === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+        resolved === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'
       );
     }
-    window.dispatchEvent(new CustomEvent('bfx:theme', { detail: { theme } }));
+    window.dispatchEvent(new CustomEvent('bfx:theme', { detail: { theme: resolved } }));
   }
 
   function currentTheme() {
-    return document.documentElement.getAttribute('data-theme') || 'dark';
+    const pinned = document.documentElement.getAttribute('data-theme');
+    if (pinned) return pinned;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light' : 'dark';
   }
 
   /* ---------------------------------------------------------------- data */
@@ -303,7 +325,7 @@ const BFX = (() => {
             <h1>${escapeHtml(title)}</h1>
             <div class="topbar__spacer"></div>
             <span id="live-quote" class="num" style="font-size:12px;color:var(--text-muted)"></span>
-            <button class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema">☀</button>
+            <button class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema"></button>
           </header>
           <main id="main">${document.getElementById('page-body') ? '' : ''}</main>
         </div>
@@ -551,16 +573,16 @@ const BFX = (() => {
   /* ----------------------------------------------------------------- boot */
 
   async function init(pageKey, title) {
-    applyTheme(recall('theme', 'dark'));
+    applyTheme(recall('theme', null));
     renderShell(pageKey, title);
-    applyTheme(recall('theme', 'dark'));
+    applyTheme(recall('theme', null));
     renderFooterState();
     startLiveQuote();
   }
 
   /** Boot for a page that draws its own layout instead of the sidebar shell. */
   async function initStandalone() {
-    applyTheme(recall('theme', 'dark'));
+    applyTheme(recall('theme', null));
     const body = document.getElementById('page-template');
     const target = document.getElementById('main');
     if (body && target) {
@@ -572,7 +594,7 @@ const BFX = (() => {
       toggle.addEventListener('click', () => {
         applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
       });
-      applyTheme(recall('theme', 'dark'));
+      applyTheme(recall('theme', null));
     }
     startLiveQuote();
   }

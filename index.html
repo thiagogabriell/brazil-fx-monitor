@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,21 +7,29 @@
 <meta name="description" content="Quanto o Brasil tem de reservas internacionais, quanto mudou em cada dia e quanto o Banco Central vendeu, com dados oficiais.">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./assets/css/app.css?v=8a52797433">
-<link rel="stylesheet" href="./assets/css/simple.css?v=8a52797433">
+<link rel="stylesheet" href="./assets/css/app.css?v=949883f93f">
+<link rel="stylesheet" href="./assets/css/simple.css?v=949883f93f">
 </head>
 <body class="simple">
+<a class="skip-link" href="#dados">Pular para os números</a>
 <main id="main"></main>
 <template id="page-template">
-<div class="simple-top">
-  <h1>Quanto o governo está tirando das reservas de dólar</h1>
-  <span class="usd" id="usd">buscando o dólar…</span>
-  <span class="spacer"></span>
-  <button class="btn" type="button" id="refresh">Atualizar agora</button>
-  <span style="font-size:11px;color:var(--text-dim)" id="checked"></span>
-  <span style="font-size:11px;color:var(--text-dim)" id="next-check" aria-live="off"></span>
-  <button class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema">☀</button>
-</div>
+<header class="simple-top">
+  <div class="simple-top__title">
+    <h1>Quanto o governo está tirando das reservas de dólar</h1>
+    <p class="page-intro">O que o Banco Central fez com os dólares do país, dia a dia, e
+      quanto ainda resta. Dados oficiais, atualizados sozinhos enquanto esta aba estiver aberta.</p>
+  </div>
+  <div class="simple-top__actions">
+    <button class="btn" type="button" id="refresh">Atualizar agora</button>
+    <button class="btn btn--icon" id="theme-toggle" aria-label="Alternar tema"></button>
+  </div>
+  <p class="simple-top__status">
+    <span class="usd" id="usd">buscando o dólar…</span>
+    <span id="checked" role="status"></span>
+    <span id="next-check" aria-live="off"></span>
+  </p>
+</header>
 
 <div class="headline" id="headline">
   <p class="loading">Carregando os dados do Banco Central…</p>
@@ -29,67 +37,89 @@
 
 <div id="scheduled"></div>
 
-<p class="lag" id="lag"></p>
+<section id="dados">
+  <h2 class="section-title">Dia a dia</h2>
 
-<div class="day-controls">
-  <label class="toggle-row">
-    <input type="checkbox" id="only-spending" checked>
-    Mostrar só os dias em que o BC vendeu ou emprestou dólar
-  </label>
-  <span class="spacer"></span>
-  <span style="font-size:11.5px;color:var(--text-dim)" id="row-count"></span>
-  <button class="btn" type="button" id="export">Baixar CSV</button>
-</div>
+  <p class="source-note" id="lag"></p>
 
-<div class="day-controls" id="day-buttons" hidden>
-  <span style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)">Mostrar</span>
-  <button class="btn" type="button" data-days="7">7 dias</button>
-  <button class="btn" type="button" data-days="30">30 dias</button>
-  <button class="btn" type="button" data-days="90">90 dias</button>
-  <button class="btn" type="button" data-days="540">tudo</button>
-</div>
+  <dl class="legend-grid">
+    <div>
+      <dt>Vendeu de vez</dt>
+      <dd>Venda à vista: sai das reservas e não volta. É o gasto. O dinheiro sai
+        alguns dias depois, na data que aparece embaixo do valor.</dd>
+    </div>
+    <div>
+      <dt>Emprestou</dt>
+      <dd>Leilão de linha: venda com recompra já contratada. O dólar sai do caixa e
+        volta na data indicada. A imprensa chama isso de venda, e é por isso que o
+        saldo oficial segue igual.</dd>
+    </div>
+    <div>
+      <dt>Swap</dt>
+      <dd>Contrato acertado em dólar mas pago em reais: nenhum dólar sai da reserva.
+        Quase sempre é renovação de um swap que está vencendo, então o estoque não cresce.</dd>
+    </div>
+    <div>
+      <dt>Quanto tinha</dt>
+      <dd>Saldo no conceito liquidez: inclui o que está emprestado e ainda vai
+        voltar. É o número usado pelo Banco Central e pela imprensa.</dd>
+    </div>
+  </dl>
 
-<div class="table-scroll">
-  <table class="simple">
-    <thead>
-      <tr>
-        <th scope="col">Dia do leilão</th>
-        <th scope="col">Vendeu de vez<small>sai e não volta</small></th>
-        <th scope="col">Emprestou<small>volta na data</small></th>
-        <th scope="col">Swap<small>pago em reais</small></th>
-        <th scope="col">Quanto tinha<small>liquidez, fim do dia</small></th>
-        <th scope="col">Mudança<small>em relação à véspera</small></th>
-      </tr>
-    </thead>
-    <tbody id="rows"><tr><td colspan="6" class="loading">Carregando…</td></tr></tbody>
-  </table>
-</div>
+  <div class="day-controls">
+    <label class="toggle-row">
+      <input type="checkbox" id="only-spending" checked>
+      Só os dias em que o BC vendeu ou emprestou
+    </label>
+    <span class="day-controls__group" id="day-buttons">
+      <span class="day-controls__label" id="period-label">Período</span>
+      <span role="group" aria-labelledby="period-label">
+        <button class="btn" type="button" data-days="30">30 dias</button>
+        <button class="btn" type="button" data-days="90">90 dias</button>
+        <button class="btn" type="button" data-days="365">1 ano</button>
+        <button class="btn" type="button" data-days="0">tudo</button>
+      </span>
+    </span>
+    <span class="spacer"></span>
+    <button class="btn" type="button" id="export">Baixar CSV</button>
+  </div>
 
-<div class="foot">
-  <span><strong style="color:var(--text-muted)">Vendeu de vez</strong>: venda à vista.
-    Sai das reservas e não volta. O dinheiro sai de fato uns dias depois, na data
-    de liquidação que aparece embaixo do valor.</span>
-  <span><strong style="color:var(--text-muted)">Emprestou</strong>: leilão de linha,
-    venda com recompra contratada. O dólar sai do caixa e volta na data indicada.
-    Não muda o conceito liquidez, que é o número que o BC e a imprensa usam.</span>
-  <span><strong style="color:var(--text-muted)">Swap</strong>: contrato liquidado em
-    reais, não sai dólar da reserva. Quase sempre é <em>renovação</em>: troca um swap
-    que está vencendo por um novo, e o estoque não cresce. Pode custar dinheiro ao BC
-    em reais quando o dólar sobe, mas isso não é reserva. Mostrado só para você achar
-    o número que leu.</span>
-  <span><strong style="color:var(--text-muted)">Mudança do saldo</strong>: sobe e desce
-    sozinho por rendimento e por variação entre as moedas guardadas.</span>
-</div>
+  <p class="day-controls__count" id="row-count"></p>
 
-<div class="foot">
-  <span>Fontes: Banco Central do Brasil, séries SGS 13982 e 13621, conjunto de dados de
-    atuações no mercado de câmbio e comunicados de leilão. Dólar ao vivo de fonte de mercado.</span>
-  <span><a href="pages/reserves.html">Ver tudo em detalhe</a></span>
-</div>
+  <div class="table-scroll">
+    <table class="simple">
+      <caption class="visually-hidden" id="table-caption">Operações do Banco Central por dia de leilão</caption>
+      <thead>
+        <tr>
+          <th scope="col">Dia do leilão</th>
+          <th scope="col">Vendeu de vez<small>sai e não volta</small></th>
+          <th scope="col">Emprestou<small>volta na data</small></th>
+          <th scope="col">Swap<small>pago em reais</small></th>
+          <th scope="col">Quanto tinha<small>fim do dia</small></th>
+          <th scope="col">Mudança<small>ante a véspera</small></th>
+        </tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="6" class="loading">Carregando…</td></tr></tbody>
+    </table>
+  </div>
+  <p class="table-note" id="table-note"></p>
+</section>
+
+<footer class="foot">
+  <p><strong>Por que o saldo sobe e desce sozinho.</strong> Parte das reservas está em
+    euro, iene e ouro. Quando o dólar muda de valor contra eles, o total em dólares muda
+    junto, sem ninguém ter gasto nem guardado nada. O rendimento dos títulos também entra,
+    mas é pequeno perto disso.</p>
+  <p>Fontes: Banco Central do Brasil, séries SGS 13982 e 13621, conjunto de dados de
+    atuações no mercado de câmbio e comunicados de leilão.
+    Cotação do dólar de fonte de mercado, via AwesomeAPI.
+    <a href="pages/reserves.html">Ver tudo em detalhe</a> ·
+    <a href="pages/sources.html">Fontes e metodologia</a></p>
+</footer>
 </template>
-<script defer src="./assets/js/core.js?v=8a52797433"></script>
-<script defer src="./assets/js/live-bcb.js?v=8a52797433"></script>
-<script defer src="./assets/js/page-home.js?v=8a52797433"></script>
+<script defer src="./assets/js/core.js?v=949883f93f"></script>
+<script defer src="./assets/js/live-bcb.js?v=949883f93f"></script>
+<script defer src="./assets/js/page-home.js?v=949883f93f"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var start = function () {

@@ -264,16 +264,22 @@ def test_exports_produce_a_csv_download(site_url, tmp_path):
     reason="set BFX_BROWSER_TESTS=1 and install playwright to run browser tests",
 )
 def test_theme_preference_persists(site_url):
+    """Sem escolha gravada o tema segue o sistema; a escolha do usuário fixa."""
     playwright_api = pytest.importorskip("playwright.sync_api")
     with playwright_api.sync_playwright() as p:
         browser = p.chromium.launch()
         try:
-            context = browser.new_context()
+            context = browser.new_context(color_scheme="dark")
             page = context.new_page()
             _stub_live_quote(page, fulfil=True)
             page.goto(f"{site_url}/index.html", wait_until="networkidle")
             page.wait_for_timeout(1200)
-            assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+            # Nada gravado ainda: o atributo não é fixado e quem decide é o SO.
+            assert page.evaluate("document.documentElement.dataset.theme") is None
+            assert page.evaluate(
+                "getComputedStyle(document.documentElement)"
+                ".getPropertyValue('--bg').trim()"
+            ) == "#0b0e14"
             page.click("#theme-toggle")
             page.wait_for_timeout(200)
             assert page.evaluate("document.documentElement.dataset.theme") == "light"

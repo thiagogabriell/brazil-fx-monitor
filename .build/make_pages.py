@@ -34,7 +34,7 @@ PAGES = [
 ]
 
 STANDALONE = """<!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -46,6 +46,7 @@ STANDALONE = """<!doctype html>
 <link rel="stylesheet" href="{base}assets/css/simple.css?v={version}">
 </head>
 <body class="simple">
+<a class="skip-link" href="#dados">Pular para os números</a>
 <main id="main"></main>
 <template id="page-template">
 {body}
@@ -75,7 +76,7 @@ document.addEventListener('DOMContentLoaded', function () {{
 """
 
 TEMPLATE = """<!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

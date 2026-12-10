@@ -1,86 +1,178 @@
-/* Painel simples: uma página só. Reaproveita os tokens de app.css. */
+/* Painel simples: uma página só. Reaproveita os tokens e os componentes de
+   app.css em vez de reimplementá-los. */
+
+/* O navegador equilibra as últimas linhas: sem isso sobra uma palavra sozinha
+   no fim de um parágrafo, e a palavra muda conforme a largura da tela, então
+   não dá para resolver reescrevendo o texto. */
+body.simple p,
+body.simple dd,
+body.simple li { text-wrap: pretty; }
+body.simple h1, body.simple h2 { text-wrap: balance; }
 
 body.simple {
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 18px 16px 48px;
+  padding: 24px 20px 56px;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ topo */
+/* Três blocos independentes: título, ações e estado. Cada um quebra dentro
+   de si mesmo, então nunca sobra um botão órfão no meio do texto. */
 .simple-top {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 12px;
-  margin-bottom: 20px;
-}
-.simple-top h1 { font-size: 17px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
-.simple-top .spacer { flex: 1; }
-.simple-top .usd { font-family: var(--mono); font-size: 14px; }
-
-.headline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  gap: 14px;
-  margin-bottom: 18px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  align-items: start;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 22px;
 }
-.headline .box {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-}
-.headline .box--wide { grid-column: 1 / -1; }
-.headline .label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--text-muted);
-  margin: 0 0 8px;
-}
-.headline .big {
-  font-family: var(--mono);
-  font-size: 34px;
-  font-weight: 600;
-  line-height: 1.05;
+.simple-top h1 {
+  font-size: 25px;
+  line-height: 1.2;
+  margin: 0;
+  font-weight: 700;
   letter-spacing: -0.02em;
+  max-width: 24ch;
 }
-.headline .mid { font-family: var(--mono); font-size: 24px; font-weight: 600; }
-.headline .sub { font-size: 12px; color: var(--text-muted); margin-top: 7px; }
-
-.lag {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  background: var(--bg-raised);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--warn);
-  border-radius: var(--radius);
-  padding: 10px 12px;
-  margin-bottom: 18px;
-}
-.lag strong { color: var(--text); }
-
-.day-controls {
+.simple-top .page-intro { margin: 8px 0 0; max-width: 62ch; }
+.simple-top__actions {
   display: flex;
   gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
+  justify-self: end;
 }
-.day-controls .btn { padding: 4px 10px; font-size: 12px; }
-.day-controls .spacer { flex: 1; }
-/* display:flex na classe venceria o [hidden] padrao do navegador. */
-.day-controls[hidden] { display: none; }
+.simple-top__status {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.simple-top__status .usd { font-family: var(--mono); font-size: 13px; color: var(--text-muted); }
 
-/* Tabela: cabecalho pode quebrar linha, primeira coluna fixa, notas curtas
-   embaixo do valor. Nada corta: em tela estreita rola na horizontal com a
-   data sempre visivel. */
+/* -------------------------------------------------------------- destaque */
+.headline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.headline .card--hero {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 10px 32px;
+  align-items: start;
+  padding: 20px 22px;
+}
+.headline .big {
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+.headline .mid { font-family: var(--mono); font-size: 25px; font-weight: 600; letter-spacing: -0.02em; }
+.headline .sub { font-size: 12.5px; color: var(--text-muted); margin: 8px 0 0; line-height: 1.5; }
+.headline .card--hero .sub { max-width: 52ch; }
+.headline .answer {
+  grid-column: 1 / -1;
+  margin: 4px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.5;
+  max-width: 58ch;
+}
+
+/* -------------------------------------------------------------- conteúdo */
+/* Procedência é texto corrido, não um aviso: não precisa de caixa nem de cor. */
+.source-note {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 62ch;
+}
+.source-note strong { color: var(--text); }
+
+.section-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+/* O glossário fica acima da tabela, onde os termos aparecem, e não depois
+   de 668 linhas. */
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 10px 22px;
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.legend-grid > div {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+.legend-grid dt { font-weight: 600; color: var(--text); margin-bottom: 2px; }
+.legend-grid dd { margin: 0; color: var(--text-muted); }
+
+/* -------------------------------------------------------------- controles */
+.day-controls {
+  display: flex;
+  gap: 10px 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.day-controls .btn { padding: 5px 11px; font-size: 12px; }
+.day-controls .spacer { flex: 1; }
+.day-controls__group { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.day-controls__group [role="group"] { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.day-controls__label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.day-controls__count {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* ---------------------------------------------------------------- tabela */
+/* Altura limitada: sem isso o container vira o scrollport e o cabeçalho
+   grudado nunca encosta em nada. */
 .table-scroll {
-  overflow-x: auto;
+  overflow: auto;
+  max-height: min(70vh, 720px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 table.simple {
   width: 100%;
@@ -89,14 +181,15 @@ table.simple {
   font-size: 13px;
 }
 table.simple th, table.simple td {
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--border);
   text-align: right;
   vertical-align: middle;
+  height: 54px;
 }
 table.simple tbody tr:last-child td { border-bottom: 0; }
 table.simple th {
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -115,7 +208,7 @@ table.simple th small {
   letter-spacing: 0;
   font-weight: 500;
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 12px;
 }
 table.simple th:first-child, table.simple td:first-child {
   text-align: left;
@@ -130,42 +223,118 @@ table.simple td { font-family: var(--mono); font-variant-numeric: tabular-nums; 
 table.simple tbody tr:hover td { background: var(--bg-hover); }
 table.simple td.pending { color: var(--unavailable); font-style: italic; font-family: var(--sans); }
 table.simple td.lead { font-size: 15px; }
+table.simple td.quiet { color: var(--text-dim); }
 table.simple .day { display: block; }
+
+/* "provisório" é estado, não link: o link é o número do comunicado, com
+   alvo próprio e tamanho de alvo próprio. */
 table.simple .state {
   display: inline-block;
-  margin-top: 2px;
+  margin-top: 3px;
   font-family: var(--sans);
-  font-size: 10.5px;
-  color: var(--warn);
-  text-decoration: none;
-  border-bottom: 1px dotted var(--warn-dim);
+  font-size: 12px;
+  color: var(--text-dim);
 }
-table.simple .state:hover { border-bottom-style: solid; }
+table.simple .source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 24px;
+  padding: 2px 4px;
+  margin-left: 2px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--info);
+  text-decoration: none;
+  border-radius: 4px;
+}
+table.simple .source-link:hover { background: var(--bg-hover); text-decoration: underline; }
+table.simple .source-link { white-space: nowrap; }
 table.simple .note {
   display: block;
   margin-top: 2px;
   font-family: var(--sans);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1.25;
   color: var(--text-dim);
   white-space: normal;
-  max-width: 11em;
+  max-width: 13em;
   margin-left: auto;
 }
+.table-note { margin: 8px 0 0; font-size: 12px; color: var(--text-dim); }
 
+/* ------------------------------------------------------------------- pé */
 .foot {
-  margin-top: 22px;
-  padding-top: 14px;
+  margin-top: 28px;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
-  font-size: 12px;
-  color: var(--text-dim);
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.foot p { margin: 0 0 10px; max-width: 62ch; }
+.foot strong { color: var(--text); }
+
+/* ----------------------------------------------------------------- telas */
+@media (max-width: 900px) {
+  .headline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .headline .card--hero { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 600px) {
-  .headline .big { font-size: 27px; }
-  table.simple th, table.simple td { padding: 7px 8px; font-size: 12px; }
-  table.simple td.lead { font-size: 13px; }
+  body.simple { padding: 18px 16px 44px; }
+  .simple-top { grid-template-columns: minmax(0, 1fr); }
+  .simple-top h1 { font-size: 21px; max-width: none; }
+  .simple-top__actions { justify-self: start; }
+  .headline { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .headline .big { font-size: 33px; }
+
+  /* No celular a tabela vira um cartão por dia: as três categorias ficam
+     visíveis juntas, que é a comparação inteira da página. Em tabela elas
+     só caberiam com rolagem lateral linha a linha. */
+  .table-scroll { max-height: none; overflow: visible; border: 0; border-radius: 0; }
+  table.simple, table.simple tbody, table.simple tr, table.simple td { display: block; }
+  table.simple thead { display: none; }
+  table.simple tr {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    background: var(--bg-card);
+    padding: 4px 2px;
+  }
+  table.simple td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    height: auto;
+    min-height: 0;
+    padding: 7px 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    white-space: normal;
+  }
+  table.simple td:last-child { border-bottom: 0; }
+  table.simple td::before {
+    content: attr(data-label);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    text-align: left;
+    flex: 0 0 auto;
+  }
+  table.simple td:first-child {
+    position: static;
+    box-shadow: none;
+    background: var(--bg-raised);
+    border-radius: var(--radius) var(--radius) 0 0;
+    font-size: 14px;
+  }
+  table.simple td:first-child::before { content: none; }
+  table.simple td.lead { font-size: 15px; }
+  table.simple .note { max-width: none; text-align: right; }
+  table.simple tbody tr:hover td { background: transparent; }
+  table.simple tbody tr:hover td:first-child { background: var(--bg-raised); }
 }

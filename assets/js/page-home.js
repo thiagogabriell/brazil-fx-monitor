@@ -15,13 +15,16 @@
 
 window.PAGE = (() => {
   let summary, statement, opsDoc, recent, visible = 30;
+  // Períodos oferecidos; 0 é a série inteira. O padrão é 30 dias: abrir em
+  // 27 anos é a mesma coisa que não ter resposta.
+  const PERIODS = [30, 90, 365, 0];
   let live = { auctions: [], scheduled: [], at: null, lastProbed: null };
   // Checagem automática: 60 s quando tudo responde; se o site do BC falhar,
   // o intervalo dobra até 5 min e volta a 60 s na primeira resposta boa.
   // Com a aba escondida não consulta nada.
   const AUTO_BASE_MS = 60 * 1000;
   const AUTO_MAX_MS = 5 * 60 * 1000;
-  let auto = { intervalMs: AUTO_BASE_MS, nextAt: null, timer: null, ticker: null, running: false };
+  let auto = { intervalMs: AUTO_BASE_MS, nextAt: null, timer: null, ticker: null, running: false, queued: false };
 
   const cents = (value) => BFX.usdCents(value);
   const plural = (count, one, many) =>
@@ -121,78 +124,101 @@ window.PAGE = (() => {
     const last = soldDays[soldDays.length - 1] || null;
     const lentDays = days.filter((day) => day.lent_usd_cents > 0);
     const lastLent = lentDays[lentDays.length - 1] || null;
-    const year = BFX.todaySaoPaulo().slice(0, 4) + '-01-01';
     const open = summary.interventions.open_temporary;
+    const change = reserves.changes['365'];
 
-    // Linhas já leiloadas cuja liquidação ainda não aconteceu: o dinheiro
-    // ainda não saiu, mas já tem dia para sair.
+    // Linhas ja leiloadas cuja liquidacao ainda nao aconteceu: o dinheiro
+    // ainda nao saiu, mas ja tem dia para sair.
     const today = BFX.todaySaoPaulo();
-    const pendingLent = days.flatMap((day) => day.lent_returns || [])
+    const pending = days.flatMap((day) => day.lent_returns || [])
       .filter((leg) => leg.settlement_date && leg.settlement_date >= today
-        && leg.settlement_date > (open.as_of || ''))
-      .reduce((total, leg) => total + leg.amount_usd_cents, 0);
+        && leg.settlement_date > (open.as_of || ''));
+    const pendingLent = pending.reduce((total, leg) => total + leg.amount_usd_cents, 0);
+    const pendingDates = [...new Set(pending.map((leg) => leg.settlement_date))].sort();
+
+    const sold12 = sumSince(days, 'sold_usd_cents', daysAgo(365));
+    const sold24 = sumSince(days, 'sold_usd_cents', daysAgo(730));
+    const soldPrev = Math.max(0, sold24 - sold12);
+    const soldDaysCount = countSince(days, 'sold_usd_cents', daysAgo(365));
+
+    // A frase que o leitor veio buscar: ele chegou de uma noticia que diz
+    // "BC vendeu X". Se o X foi emprestimo, a pagina fala isso de cara.
+    const newsy = lastLent && (!last || lastLent.date >= last.date) ? lastLent : null;
+    const answer = newsy
+      ? `A operação mais recente foi em <strong>${BFX.date(newsy.date, { withWeekday: true })}</strong>:
+         ${cents(newsy.lent_usd_cents)} em <strong>leilão de linha</strong>, que a imprensa
+         costuma chamar de venda. Esse dólar tem data marcada para voltar
+         (${[...new Set(newsy.lent_returns.map((l) => l.maturity_date).filter(Boolean))].map(BFX.date).join(' e ') || 'data não informada'}),
+         então não é gasto e não derruba o saldo acima.`
+      : last
+        ? `A operação mais recente foi em <strong>${BFX.date(last.date, { withWeekday: true })}</strong>:
+           ${cents(last.sold_usd_cents)} em venda de vez. Esse dólar saiu e não volta.`
+        : 'Nenhuma operação no período carregado.';
 
     document.getElementById('headline').innerHTML = `
-      <div class="box box--wide">
-        <p class="label">Última vez que o BC vendeu dólar de vez</p>
-        <div class="big neg">${last ? cents(last.sold_usd_cents) : 'US$ 0'}</div>
+      <div class="card card--hero">
+        <div>
+          <p class="card__label">Quanto ainda tem</p>
+          <div class="big">${BFX.usd(reserves.current_usd)}</div>
+          <p class="sub">
+            Saldo de ${BFX.date(reserves.reference_date)} no conceito liquidez, ou seja,
+            contando também o que está emprestado e ainda vai voltar. É o número que o
+            Banco Central e a imprensa usam.
+            ${gap && gap.liquidity_minus_cash_usd
+              ? `Tirando o que está emprestado, ficam
+                 ${BFX.usd(reserves.current_usd - gap.liquidity_minus_cash_usd)} em caixa.`
+              : ''}
+          </p>
+        </div>
+        <div>
+          <p class="card__label">Saiu de vez em 12 meses</p>
+          <div class="mid neg">${cents(sold12)}</div>
+          <p class="sub">
+            Em ${plural(soldDaysCount, 'dia', 'dias')} de venda definitiva.
+            Nos 12 meses anteriores ${soldPrev > 0 ? `foram ${cents(soldPrev)}` : 'não houve nenhuma'}.
+            O saldo ${change.change >= 0 ? 'subiu' : 'caiu'} ${BFX.usd(Math.abs(change.change))}
+            no mesmo período, porque ele também se mexe sozinho com o câmbio e o rendimento.
+          </p>
+        </div>
+        <p class="answer">${answer}</p>
+      </div>
+
+      <div class="card">
+        <p class="card__label">Emprestado, ainda fora</p>
+        <div class="mid" style="color:var(--warn)">${cents(open.outstanding_usd_cents)}</div>
+        <p class="sub">
+          Posição de ${BFX.date(open.as_of)}, em
+          ${plural(open.count || 0, 'leilão de linha', 'leilões de linha')} que ainda não
+          venceram. Esse dinheiro volta para a reserva nas datas já contratadas.
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__label">Já leiloado, ainda saindo</p>
+        <div class="mid" style="color:var(--warn)">${cents(pendingLent)}</div>
+        <p class="sub">
+          ${pendingLent
+            ? `Leilões já fechados cujo dinheiro sai
+               ${pendingDates.length === 1 ? 'em' : 'entre'} ${pendingDates.map(BFX.date).join(' e ')}.
+               Ainda não aparece no saldo acima.`
+            : 'Nenhum leilão fechado com dinheiro a sair nos próximos dias.'}
+        </p>
+      </div>
+
+      <div class="card">
+        <p class="card__label">Última venda de vez</p>
+        <div class="mid neg">${last ? cents(last.sold_usd_cents) : cents(0)}</div>
         <p class="sub">
           ${last
-            ? `Leilão de <strong>${BFX.date(last.date, { withWeekday: true })}</strong>,
-               ${whenPhrase(last.date)}${last.sold_settles.length
-                 ? `, com o dinheiro saindo em ${last.sold_settles.map(BFX.date).join(' e ')}`
-                 : ''}.
-               ${last.live ? 'Encontrado agora, consultando o Banco Central direto do seu navegador. '
-                 : last.provisional ? 'Vem do comunicado que o Banco Central publicou no dia do leilão. ' : ''}
-               Em todos os dias úteis desde então a venda de vez publicada foi zero.`
+            ? `Leilão de <strong>${BFX.date(last.date)}</strong>, ${whenPhrase(last.date)}${
+                last.sold_settles.length
+                  ? `, com o dinheiro saindo em ${last.sold_settles.map(BFX.date).join(' e ')}`
+                  : ''}.
+               Em todos os dias úteis desde então a venda de vez foi zero.`
             : 'Nenhuma venda definitiva no período carregado.'}
-        </p>
-      </div>
-
-      <div class="box">
-        <p class="label">Vendeu de vez em 12 meses</p>
-        <div class="mid neg">${cents(sumSince(days, 'sold_usd_cents', daysAgo(365)))}</div>
-        <p class="sub">
-          Em ${plural(countSince(days, 'sold_usd_cents', daysAgo(365)), 'dia', 'dias')}.
-          Em ${BFX.todaySaoPaulo().slice(0, 4)}:
-          ${cents(sumSince(days, 'sold_usd_cents', year))} em
-          ${plural(countSince(days, 'sold_usd_cents', year), 'dia', 'dias')}.
-          Desde ${BFX.date(days[0] ? days[0].date : null)}:
-          ${cents(sumSince(days, 'sold_usd_cents', null))}.
-        </p>
-      </div>
-
-      <div class="box">
-        <p class="label">Emprestou com data para voltar</p>
-        <div class="mid" style="color:var(--warn)">${cents(sumSince(days, 'lent_usd_cents', daysAgo(30)))}</div>
-        <p class="sub">
-          Em 30 dias, em ${plural(countSince(days, 'lent_usd_cents', daysAgo(30)), 'leilão de linha', 'leilões de linha')}.
-          ${lastLent ? `O último foi em <strong>${BFX.date(lastLent.date)}</strong>, ${cents(lastLent.lent_usd_cents)},
-            voltando em ${[...new Set(lastLent.lent_returns.map((l) => l.maturity_date).filter(Boolean))].map(BFX.date).join(' e ') || 'data não informada'}.` : ''}
-          Fora da reserva hoje: <strong>${cents(open.outstanding_usd_cents)}</strong>
-          (posição de ${BFX.date(open.as_of)})${pendingLent
-            ? `, mais ${cents(pendingLent)} já leiloados e saindo nos próximos dias`
-            : ''}.
-        </p>
-      </div>
-
-      <div class="box">
-        <p class="label">Quanto ainda tem</p>
-        <div class="mid">${BFX.usd(reserves.current_usd)}</div>
-        <p class="sub">
-          Saldo de ${BFX.date(reserves.reference_date)}, no conceito liquidez, que é o
-          número que o Banco Central e a imprensa usam.
-          ${gap && gap.liquidity_minus_cash_usd
-            ? `Descontando o que está emprestado, ${BFX.usd(gap.open_line_operations_usd)},
-               ficam ${BFX.usd(reserves.current_usd - gap.liquidity_minus_cash_usd)} em caixa.`
-            : ''}
-          Em 12 meses ${reserves.changes['365'].change_pct >= 0 ? 'subiu' : 'caiu'}
-          ${BFX.usd(Math.abs(reserves.changes['365'].change))}
-          (${BFX.pct(reserves.changes['365'].change_pct)}).
         </p>
       </div>`;
   }
-
   /* ---------------------------------------------------------- anunciados */
 
   const CATEGORY_LABEL = {
@@ -237,7 +263,7 @@ window.PAGE = (() => {
     const container = document.getElementById('scheduled');
     if (!rows.length) { container.innerHTML = ''; return; }
     container.innerHTML = `
-      <div class="lag" style="border-left-color:var(--info)">
+      <div class="notice notice--info">
         <strong>Anunciado, ainda sem resultado.</strong>
         O valor é o <strong>teto</strong>; o que foi aceito sai no comunicado de resultado,
         minutos depois do leilão, e só então entra na tabela.
@@ -256,18 +282,11 @@ window.PAGE = (() => {
 
   function renderLag() {
     document.getElementById('lag').innerHTML = `
-      <strong>Como ler.</strong>
-      <em>Vendeu de vez</em> é dinheiro que saiu e não volta: é o gasto.
-      <em>Emprestou</em> é o leilão de linha: o dólar sai do caixa com data marcada para
-      voltar, por isso a imprensa fala "BC vendeu" e o saldo oficial (conceito liquidez)
-      não cai. Os dois aparecem lado a lado, cada um no <strong>dia do leilão</strong>,
-      que é a data da notícia; a data em que o dinheiro realmente se move fica embaixo
-      do valor.
-      <br><br>
-      <strong>De onde vem.</strong>
+      <strong>De onde vêm estes números.</strong>
       Até ${BFX.date(opsDoc.consolidated_until)}, do arquivo mensal consolidado do Banco
-      Central. De lá até ${BFX.date(opsDoc.covered_until)}, dos comunicados publicados no
-      mesmo dia do leilão, marcados como provisórios até o arquivo mensal confirmá-los.
+      Central. De lá até ${BFX.date(opsDoc.covered_until)}, dos comunicados que o Banco
+      Central publica no mesmo dia do leilão, marcados como provisórios até o arquivo
+      mensal confirmá-los.
       ${summary.concept_gap && summary.concept_gap.matches
         ? `Conferência contra o próprio BC: a diferença entre os dois conceitos de reserva,
            ${BFX.usd(summary.concept_gap.liquidity_minus_cash_usd)}, é exatamente o total
@@ -275,107 +294,161 @@ window.PAGE = (() => {
         : ''}`;
   }
 
-  /* -------------------------------------------------------------- tabela */
+  /** Uma unidade por coluna, declarada no cabecalho. Misturar "mi" e "bi" na
+   * mesma coluna faz o numero menor parecer maior para quem nao e do ramo:
+   * US$ 675,51 mi aparecia logo acima de US$ 1,00 bi. */
+  const UNIT_CENTS = { bi: 1e11, mi: 1e8 };
+  function inUnit(cents, unit) {
+    if (!cents) return '0';
+    return BFX.number((cents || 0) / UNIT_CENTS[unit], 2);
+  }
 
-  function rowHtml(day, balanceDay) {
+  function rowHtml(day, balanceDay, units) {
     const sold = day.sold_usd_cents || 0;
     const lent = day.lent_usd_cents || 0;
     const swap = day.swap_notional_usd_cents || 0;
-    // Um selo só por dia, apontando para o primeiro comunicado; os demais
-    // ficam no título. Dois leilões no mesmo dia não são dois avisos.
     const numbers = day.communications || [];
-    const state = numbers.length
-      ? `<a href="${COMMUNICATION_URL(numbers[0])}" target="_blank" rel="noopener noreferrer"
-            class="state"
-            title="${BFX.escapeHtml('Comunicado' + (numbers.length > 1 ? 's ' : ' ') + numbers.join(', ') + '. Vale até o arquivo mensal confirmar.')}">provisório</a>`
-      : '<span class="state" title="Vale até o arquivo mensal confirmar.">provisório</span>';
     const returns = [...new Set((day.lent_returns || []).map((l) => l.maturity_date).filter(Boolean))];
     const balance = balanceDay ? balanceDay.closing_usd : day.balance_liquidity_usd;
     const change = balanceDay ? balanceDay.variation_usd : null;
     const trend = BFX.trend(change);
     const dates = (list) => list.map(BFX.date).join(', ');
+
+    // "provisorio" e estado e nao leva a lugar nenhum; o link e o numero do
+    // comunicado, com alvo de toque proprio.
+    const state = day.provisional
+      ? `<span class="state">provisório</span>${numbers.length
+          ? ` <a class="source-link" href="${COMMUNICATION_URL(numbers[0])}" target="_blank" rel="noopener noreferrer"
+                >comunicado ${BFX.escapeHtml(String(numbers[0]))}<span aria-hidden="true">&#8599;</span><span class="visually-hidden">, abre o site do Banco Central</span></a>`
+          : ''}`
+      : '';
+
     const swapNote = !swap ? ''
       : (day.swap_rollover_usd_cents || 0) >= swap
         ? `renova o que vence em ${dates(day.swap_starts || []) || 'data não informada'}`
-        : day.swap_rollover_usd_cents ? `${cents(day.swap_rollover_usd_cents)} é renovação` : '';
+        : day.swap_rollover_usd_cents ? `${inUnit(day.swap_rollover_usd_cents, units.money)} é renovação` : '';
+
     return `<tr>
-      <td><span class="day">${BFX.date(day.date, { withWeekday: true })}</span>
-          ${day.provisional ? state : ''}
-          ${day.live ? '<span class="state">ao vivo</span>' : ''}</td>
-      <td class="lead ${sold ? 'neg' : 'neutral'}">
-        ${sold ? cents(sold) : 'US$ 0'}
+      <td data-label="Dia">
+        <span class="day">${BFX.date(day.date, { withWeekday: true })}</span>
+        ${state}
+        ${day.live ? '<span class="state">ao vivo</span>' : ''}
+      </td>
+      <td class="${sold ? 'lead neg' : 'quiet'}" data-label="Vendeu de vez · US$ ${units.money}">
+        ${inUnit(sold, units.money)}
         ${sold && day.sold_settles.length ? `<span class="note">sai em ${dates(day.sold_settles)}</span>` : ''}
       </td>
-      <td class="${lent ? '' : 'neutral'}" style="${lent ? 'color:var(--warn)' : ''}">
-        ${lent ? cents(lent) : '—'}
+      <td class="${lent ? '' : 'quiet'}" style="${lent ? 'color:var(--warn)' : ''}" data-label="Emprestou · US$ ${units.money}">
+        ${inUnit(lent, units.money)}
         ${lent && returns.length ? `<span class="note">volta em ${dates(returns)}</span>` : ''}
       </td>
-      <td class="neutral" style="${swap ? 'color:var(--notional)' : ''}">
-        ${swap ? cents(swap) : '—'}
+      <td class="${swap ? '' : 'quiet'}" style="${swap ? 'color:var(--notional)' : ''}" data-label="Swap · US$ ${units.money}">
+        ${inUnit(swap, units.money)}
         ${swapNote ? `<span class="note">${swapNote}</span>` : ''}
       </td>
-      <td>${BFX.usd(balance)}</td>
-      <td class="${trend.cls}">${change === null || change === undefined ? '—' : BFX.usd(change, { sign: true })}</td>
+      <td data-label="Quanto tinha · US$ ${units.balance}">${balance === null || balance === undefined
+        ? '<span class="quiet" title="O Banco Central ainda não publicou o saldo deste dia">—</span>'
+        : inUnit(Math.round(balance * 100), units.balance)}</td>
+      <td class="${change === null || change === undefined ? 'quiet' : trend.cls}" data-label="Mudança · US$ ${units.change}">${
+        change === null || change === undefined
+          ? '<span class="quiet">—</span>'
+          : `${change >= 0 ? '+' : '−'}${inUnit(Math.abs(Math.round(change * 100)), units.change)}`
+      }</td>
     </tr>`;
+  }
+
+  function visibleDays() {
+    const onlyOps = document.getElementById('only-spending').checked;
+    const days = opsByDay();
+    const limit = visible > 0 ? daysAgo(visible) : null;
+    const inRange = (date) => !limit || date >= limit;
+    if (onlyOps) {
+      return days.filter((day) => inRange(day.date)
+        && (day.sold_usd_cents > 0 || day.lent_usd_cents > 0)).reverse();
+    }
+    const byDate = new Map(days.map((day) => [day.date, day]));
+    return statement.days.filter((d) => inRange(d.date)).map((balanceDay) => byDate.get(balanceDay.date) || {
+      date: balanceDay.date, sold_usd_cents: 0, lent_usd_cents: 0,
+      swap_notional_usd_cents: 0, sold_settles: [], lent_returns: [],
+      communications: [], provisional: false
+    }).reverse();
   }
 
   function renderTable() {
     const onlyOps = document.getElementById('only-spending').checked;
     const days = opsByDay();
-    const byDate = new Map(days.map((day) => [day.date, day]));
     const balances = new Map(statement.days.map((day) => [day.date, day]));
+    const rows = visibleDays();
 
-    let rows;
-    if (onlyOps) {
-      rows = days.filter((day) => day.sold_usd_cents > 0 || day.lent_usd_cents > 0)
-        .map((day) => rowHtml(day, balances.get(day.date)));
-    } else {
-      rows = statement.days.slice(-visible).map((balanceDay) => {
-        const day = byDate.get(balanceDay.date) || {
-          date: balanceDay.date, sold_usd_cents: 0, lent_usd_cents: 0,
-          swap_notional_usd_cents: 0, sold_settles: [], lent_returns: [],
-          communications: [], provisional: false
-        };
-        return rowHtml(day, balanceDay);
-      });
-    }
-    rows.reverse();
-    document.getElementById('rows').innerHTML = rows.join('')
-      || '<tr><td colspan="6" class="pending">Nenhum dia no período.</td></tr>';
+    // A unidade de cada coluna sai do maior valor que a coluna vai mostrar.
+    const maxMoney = rows.reduce((m, d) => Math.max(m,
+      d.sold_usd_cents || 0, d.lent_usd_cents || 0, d.swap_notional_usd_cents || 0), 0);
+    const units = {
+      money: maxMoney >= 1e11 ? 'bi' : 'mi',
+      balance: 'bi',
+      change: 'mi'
+    };
+    paintUnits(units);
 
-    // Com o filtro ligado a tabela pula dias, e um dia pulado parece dado que
-    // faltou. Dizer quantos ficaram de fora, e por quê, evita essa leitura.
-    const count = onlyOps
-      ? days.filter((day) => day.sold_usd_cents > 0 || day.lent_usd_cents > 0).length
-      : rows.length;
+    document.getElementById('rows').innerHTML =
+      rows.map((day) => rowHtml(day, balances.get(day.date), units)).join('')
+      || '<tr><td colspan="6" class="pending">Nenhum dia no período escolhido.</td></tr>';
+
     const hiddenSwap = onlyOps
       ? days.filter((day) => !(day.sold_usd_cents > 0 || day.lent_usd_cents > 0)
-          && (day.swap_notional_usd_cents || 0) > 0).length
+          && (day.swap_notional_usd_cents || 0) > 0
+          && (visible <= 0 || day.date >= daysAgo(visible))).length
       : 0;
+    const period = visible > 0 ? `nos últimos ${plural(visible, 'dia', 'dias')}` : 'em toda a série';
     document.getElementById('row-count').textContent = onlyOps
-      ? `${plural(count, 'dia', 'dias')} com venda ou empréstimo desde ${BFX.date(days[0] ? days[0].date : null)}, toda a série.`
+      ? `${plural(rows.length, 'dia', 'dias')} com venda ou empréstimo ${period}.`
         + (hiddenSwap ? ` ${plural(hiddenSwap, 'dia', 'dias')} só com swap ${hiddenSwap === 1 ? 'está escondido' : 'estão escondidos'}: desmarque para ver.` : '')
-      : `${plural(count, 'dia útil', 'dias úteis')}, do mais recente para o mais antigo.`;
-    document.getElementById('day-buttons').hidden = onlyOps;
+      : `${plural(rows.length, 'dia útil', 'dias úteis')} ${period}, do mais recente para o mais antigo.`;
+
+    document.getElementById('table-caption').textContent = onlyOps
+      ? `Dias com venda ou empréstimo de dólar pelo Banco Central, ${period}`
+      : `Operações do Banco Central e saldo das reservas, ${period}`;
+    document.getElementById('table-note').textContent = rows.length
+      ? `Valores em US$ ${units.money === 'bi' ? 'bilhões' : 'milhões'}; saldo em US$ bilhões; mudança em US$ milhões.`
+      : '';
+
     document.querySelectorAll('[data-days]').forEach((button) => {
-      button.classList.toggle('btn--active', Number(button.dataset.days) === visible);
+      const on = Number(button.dataset.days) === visible;
+      button.classList.toggle('btn--active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
+  /** A unidade vive no cabecalho, para a celula poder ser so o numero. */
+  function paintUnits(units) {
+    const head = document.querySelectorAll('table.simple thead th');
+    const text = {
+      1: `sai e não volta · US$ ${units.money}`,
+      2: `volta na data · US$ ${units.money}`,
+      3: `pago em reais · US$ ${units.money}`,
+      4: `fim do dia · US$ ${units.balance}`,
+      5: `ante a véspera · US$ ${units.change}`
+    };
+    for (const [index, label] of Object.entries(text)) {
+      const small = head[index] && head[index].querySelector('small');
+      if (small) small.textContent = label;
+    }
+  }
   /* ------------------------------------------------------------ ao vivo */
 
-  async function runRefresh(button, { automatic = false } = {}) {
+  async function runRefresh(button, { automatic = false, manual = false } = {}) {
     const status = document.getElementById('checked');
-    const original = button.textContent;
-    if (auto.running) return;
+    if (auto.running) {
+      // Clique durante uma consulta nao morre: entra na fila.
+      if (manual) auto.queued = true;
+      return;
+    }
     auto.running = true;
     let healthy = false;
-    button.disabled = true;
-    button.textContent = 'Consultando o BC…';
+    paintCountdown();
     try {
       const result = await BFXLive.refresh({
         lastCommunication: live.lastProbed || (recent && recent.last_communication_number) || null,
-        onProgress: (n) => { button.textContent = `Consultando o BC… (${n})`; },
         auto: automatic
       });
       healthy = result.ok;
@@ -384,7 +457,7 @@ window.PAGE = (() => {
       live.auctions = result.auctions;
       live.scheduled = result.scheduled;
 
-      // Cada conceito recebe só a própria série; nunca caixa dentro de liquidez.
+      // Cada conceito recebe so a propria serie; nunca caixa dentro de liquidez.
       for (const concept of ['liquidity', 'cash']) {
         const series = (result.reserves && result.reserves[concept]) || [];
         const newest = series[series.length - 1];
@@ -403,21 +476,45 @@ window.PAGE = (() => {
       renderHeadline(); renderScheduled(); renderTable();
 
       const fresh = result.auctions.filter((a) => a.category === 'spot_sale' || a.category === 'sale_with_repurchase');
+      const at = live.at.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
       const warn = (result.warnings || []).length
         ? ` · <span class="na">${BFX.escapeHtml(result.warnings.join('; '))}</span>` : '';
+      status.className = '';
       status.innerHTML = result.ok
-        ? `Banco Central consultado às ${live.at.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
-          + (fresh.length ? ` · <strong>${fresh.length} operação(ões) nova(s) encontrada(s)</strong>` : ' · nada de novo além do que já estava na tela')
+        ? `Banco Central consultado às ${at}`
+          + (fresh.length ? ` · <strong>${fresh.length} operação(ões) nova(s) encontrada(s)</strong>` : ' · nada de novo')
           + warn
-        : `<span class="na">consulta parcial: ${BFX.escapeHtml(result.errors.join('; '))}</span>`;
+        : `<span class="na">${BFX.escapeHtml(explain(result.errors))}</span>`;
     } catch (error) {
-      status.innerHTML = `<span class="na">não foi possível consultar o Banco Central agora: ${BFX.escapeHtml(error.message)}</span>`;
+      status.className = 'na';
+      status.textContent = explain([error.message]);
+      console.error(error);
     } finally {
-      button.disabled = false;
-      button.textContent = original;
       auto.running = false;
       scheduleAuto(healthy);
+      paintCountdown();
+      if (auto.queued) { auto.queued = false; runRefresh(button, { manual: true }); }
     }
+  }
+
+  /** Mensagem em portugues de gente, com o proximo passo e sem jargao de
+   * subsistema. O texto cru do navegador fica so no console. */
+  function explain(errors) {
+    const raw = (errors || []).join(' ').toLowerCase();
+    const stamp = live.at
+      ? ` Os números na tela são os da última consulta que deu certo, às `
+        + `${live.at.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}.`
+      : ' Os números na tela vêm do arquivo publicado e continuam válidos.';
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return 'Sem internet aqui no seu aparelho. A página tenta de novo sozinha quando a conexão voltar.' + stamp;
+    }
+    if (/failed to fetch|networkerror|load failed|abort/.test(raw)) {
+      return 'Não deu para falar com o site do Banco Central agora. A página tenta de novo em alguns minutos.' + stamp;
+    }
+    if (/http 5|502|503|504/.test(raw)) {
+      return 'O site do Banco Central respondeu com erro. É problema do lado deles e costuma passar sozinho.' + stamp;
+    }
+    return 'A consulta ao Banco Central não completou agora. A página tenta de novo sozinha.' + stamp;
   }
 
   function scheduleAuto(healthy) {
@@ -430,12 +527,14 @@ window.PAGE = (() => {
     }, auto.intervalMs);
   }
 
+  /** Numero correndo so enquanto a consulta acontece. No resto do tempo, uma
+   * frase parada: um contador por segundo em dado diario e so movimento. */
   function paintCountdown() {
     const element = document.getElementById('next-check');
     if (!element) return;
-    if (document.hidden || !auto.nextAt) { element.textContent = auto.nextAt ? '' : 'pausado com a aba escondida'; return; }
-    const seconds = Math.max(0, Math.round((auto.nextAt - Date.now()) / 1000));
-    element.textContent = auto.running ? 'consultando…' : `próxima consulta em ${seconds} s`;
+    if (auto.running) { element.textContent = 'consultando o Banco Central…'; return; }
+    if (document.hidden || !auto.nextAt) { element.textContent = 'pausado enquanto a aba está escondida'; return; }
+    element.textContent = 'atualiza sozinho a cada minuto';
   }
 
   function paintQuote(quote) {
@@ -465,30 +564,54 @@ window.PAGE = (() => {
   async function init() {
     await reload();
 
+    // Estado na URL: a pagina inteira existe para ser mandada para alguem.
+    const params = new URLSearchParams(window.location.search);
+    // `Number(null)` é 0, que aqui significa "toda a série": sem o has() a
+    // página abriria em 27 anos sempre que a URL não trouxesse o parâmetro.
+    const urlDays = params.has('dias') ? Number(params.get('dias')) : null;
+    const urlOnly = params.get('filtro');
+
+    const onlyOps = document.getElementById('only-spending');
+    onlyOps.checked = urlOnly === null
+      ? BFX.recall('onlySpending', true)
+      : urlOnly !== '0';
+    const storedDays = Number(BFX.recall('homeDays', 30));
+    if (PERIODS.includes(urlDays)) visible = urlDays;
+    else if (PERIODS.includes(storedDays)) visible = storedDays;
+
+    function syncUrl() {
+      const next = new URLSearchParams();
+      next.set('dias', String(visible));
+      next.set('filtro', onlyOps.checked ? '1' : '0');
+      window.history.replaceState(null, '', `?${next}${window.location.hash}`);
+    }
+
     document.getElementById('day-buttons').addEventListener('click', (event) => {
       const button = event.target.closest('[data-days]');
       if (!button) return;
       visible = Number(button.dataset.days);
       BFX.store('homeDays', visible);
+      syncUrl();
       renderTable();
     });
-    const stored = Number(BFX.recall('homeDays', 30));
-    if ([7, 30, 90, 540].includes(stored)) visible = stored;
-
-    const onlyOps = document.getElementById('only-spending');
-    onlyOps.checked = BFX.recall('onlySpending', true);
-    onlyOps.addEventListener('change', () => { BFX.store('onlySpending', onlyOps.checked); renderTable(); });
+    onlyOps.addEventListener('change', () => {
+      BFX.store('onlySpending', onlyOps.checked);
+      syncUrl();
+      renderTable();
+    });
+    syncUrl();
     renderTable();
 
+    // O CSV baixa exatamente o que esta na tela, nem mais nem menos.
     document.getElementById('export').addEventListener('click', () => {
-      const days = opsByDay().filter((day) => day.sold_usd_cents > 0 || day.lent_usd_cents > 0 || day.swap_notional_usd_cents > 0);
-      BFX.exportCsv('operacoes-do-bc-por-dia.csv', days.slice().reverse(), [
+      const days = visibleDays();
+      BFX.exportCsv('operacoes-do-bc-por-dia.csv', days.slice(), [
         { label: 'dia_do_leilao', value: 'date' },
-        { label: 'vendeu_de_vez_usd', value: (d) => d.sold_usd_cents / 100 },
+        { label: 'vendeu_de_vez_usd', value: (d) => (d.sold_usd_cents || 0) / 100 },
         { label: 'dinheiro_sai_em', value: (d) => (d.sold_settles || []).join(' ') },
-        { label: 'emprestou_usd', value: (d) => d.lent_usd_cents / 100 },
+        { label: 'emprestou_usd', value: (d) => (d.lent_usd_cents || 0) / 100 },
         { label: 'volta_em', value: (d) => [...new Set((d.lent_returns || []).map((l) => l.maturity_date).filter(Boolean))].join(' ') },
-        { label: 'swap_nocional_usd', value: (d) => d.swap_notional_usd_cents / 100 },
+        { label: 'swap_nocional_usd', value: (d) => (d.swap_notional_usd_cents || 0) / 100 },
         { label: 'saldo_liquidez_usd', value: 'balance_liquidity_usd' },
         { label: 'saldo_caixa_usd', value: 'balance_cash_usd' },
         { label: 'fonte', value: (d) => (d.provisional ? 'comunicado (provisorio)' : 'arquivo mensal') },
@@ -497,11 +620,11 @@ window.PAGE = (() => {
     });
 
     const refresh = document.getElementById('refresh');
-    refresh.addEventListener('click', () => runRefresh(refresh));
+    refresh.addEventListener('click', () => runRefresh(refresh, { manual: true }));
     runRefresh(refresh);
     auto.ticker = setInterval(paintCountdown, 1000);
     document.addEventListener('visibilitychange', () => {
-      // Voltou para a aba: consulta na hora em vez de esperar o relógio.
+      // Voltou para a aba: consulta na hora em vez de esperar o relogio.
       if (!document.hidden && (!auto.nextAt || auto.nextAt <= Date.now())) runRefresh(refresh, { automatic: true });
       paintCountdown();
     });
@@ -510,6 +633,5 @@ window.PAGE = (() => {
     if (BFX.lastQuote()) paintQuote(BFX.lastQuote());
     setInterval(() => { reload().catch(() => {}); }, 10 * 60 * 1000);
   }
-
   return { init };
 })();
