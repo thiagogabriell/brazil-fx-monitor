@@ -166,11 +166,12 @@ body.simple {
 /* ---------------------------------------------------------------- tabela */
 /* Altura limitada: sem isso o container vira o scrollport e o cabeçalho
    grudado nunca encosta em nada. */
+/* Sem moldura em volta: a tabela já se delimita sozinha pelo cabeçalho fixo e
+   pelas linhas. Uma borda encostada no conteúdo aperta a leitura e não
+   acrescenta informação nenhuma. */
 .table-scroll {
   overflow: auto;
   max-height: min(70vh, 720px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
@@ -187,7 +188,6 @@ table.simple th, table.simple td {
   vertical-align: middle;
   height: 54px;
 }
-table.simple tbody tr:last-child td { border-bottom: 0; }
 table.simple th {
   font-size: 11px;
   line-height: 1.25;
@@ -219,6 +219,8 @@ table.simple th:first-child, table.simple td:first-child {
   box-shadow: 1px 0 0 var(--border);
 }
 table.simple th:first-child { z-index: 3; background: var(--bg-raised); }
+table.simple thead th { border-top: 1px solid var(--border); }
+table.simple tbody tr:last-child td { border-bottom: 1px solid var(--border); }
 table.simple td { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.simple tbody tr:hover td { background: var(--bg-hover); }
 table.simple td.pending { color: var(--unavailable); font-style: italic; font-family: var(--sans); }
@@ -292,7 +294,8 @@ table.simple .note {
   /* No celular a tabela vira um cartão por dia: as três categorias ficam
      visíveis juntas, que é a comparação inteira da página. Em tabela elas
      só caberiam com rolagem lateral linha a linha. */
-  .table-scroll { max-height: none; overflow: visible; border: 0; border-radius: 0; }
+  .table-scroll { max-height: none; overflow: visible; }
+  table.simple thead th, table.simple tbody tr:last-child td { border-top: 0; border-bottom: 0; }
   table.simple, table.simple tbody, table.simple tr, table.simple td { display: block; }
   table.simple thead { display: none; }
   table.simple tr {
