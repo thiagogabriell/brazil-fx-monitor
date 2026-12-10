@@ -1,9 +1,9 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-10T01:26:23+00:00",
- "generated_at_sao_paulo": "2026-12-09T22:26:23-03:00",
+ "generated_at": "2026-12-10T09:03:39+00:00",
+ "generated_at_sao_paulo": "2026-12-10T06:03:39-03:00",
  "timezone": "America/Sao_Paulo",
- "date_sao_paulo": "2026-12-09",
+ "date_sao_paulo": "2026-12-10",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
   "reserves": "2026-12-08",
@@ -91,7 +91,7 @@
   }
  ],
  "pending_information": [
-  "O saldo das reservas de 9 de dezembro de 2026 ainda não foi publicado; o último disponível é de 8 de dezembro de 2026.",
+  "O saldo das reservas de 10 de dezembro de 2026 ainda não foi publicado; o último disponível é de 8 de dezembro de 2026.",
   "As atuações no mercado de câmbio posteriores a 8 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
