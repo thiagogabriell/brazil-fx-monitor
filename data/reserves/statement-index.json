@@ -1,6 +1,6 @@
 {
  "schema": "reserves-statement-index/v1",
- "generated_at": "2026-12-08T21:09:13+00:00",
+ "generated_at": "2026-12-10T01:26:23+00:00",
  "methodology": {
   "variation": "saldo final menos saldo do dia util anterior publicado",
   "operation_date_used": "data de liquidacao para vendas e compras; data de vencimento para o retorno de operacoes temporarias",
@@ -19,8 +19,8 @@
   {
    "concept": "cash",
    "label": "Conceito caixa",
-   "reference_date": "2026-12-07",
-   "day_count": 7013,
+   "reference_date": "2026-12-08",
+   "day_count": 7014,
    "latest_file": "data/reserves/statement-latest-cash.json",
    "years": [
     {
@@ -161,15 +161,15 @@
     {
      "year": 2026,
      "file": "data/reserves/statement/cash/2026.json",
-     "day_count": 232
+     "day_count": 233
     }
    ]
   },
   {
    "concept": "liquidity",
    "label": "Conceito liquidez",
-   "reference_date": "2026-12-07",
-   "day_count": 4755,
+   "reference_date": "2026-12-08",
+   "day_count": 4756,
    "latest_file": "data/reserves/statement-latest-liquidity.json",
    "years": [
     {
@@ -265,7 +265,7 @@
     {
      "year": 2026,
      "file": "data/reserves/statement/liquidity/2026.json",
-     "day_count": 232
+     "day_count": 233
     }
    ]
   }

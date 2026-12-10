@@ -1,9 +1,9 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-08T21:09:13+00:00",
+ "generated_at": "2026-12-10T01:26:23+00:00",
  "anchor_interventions": "2026-12-08",
- "anchor_reserves": "2026-12-07",
- "anchor_exchange_rate": "2026-12-08",
+ "anchor_reserves": "2026-12-08",
+ "anchor_exchange_rate": "2026-12-09",
  "evidence_policy": "Cada padrao lista os dados que levaram a sua identificacao. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de series, nao previsao.",
  "detected_count": 6,
  "patterns": [
@@ -45,8 +45,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "variacao de 30 dias: -2.3487%",
-    "variacao de 90 dias: -3.7719%"
+    "variacao de 30 dias: -2.2686%",
+    "variacao de 90 dias: -3.6002%"
    ],
    "detail": "Criterio desta aplicacao: queda de 1% ou mais em 30 dias."
   },
@@ -56,8 +56,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "PTAX em 30 dias: 4.9316%",
-    "PTAX em 90 dias: 13.2349%"
+    "PTAX em 30 dias: 3.0954%",
+    "PTAX em 90 dias: 11.1517%"
    ],
    "detail": "Alta do dolar nas duas janelas ao mesmo tempo."
   },
@@ -88,7 +88,7 @@
    "detected": true,
    "evidence": [
     "9 operacao(oes) em aberto em 2026-12-08",
-    "equivalente a 2.0905% das reservas"
+    "equivalente a 2.0887% das reservas"
    ],
    "detail": "Saldo em aberto calculado pelas datas de liquidacao e de vencimento publicadas. A fonte nao reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
@@ -98,7 +98,7 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "saldo atual US$ 358773000000",
+    "saldo atual US$ 359067000000",
     "minimo de 12 meses US$ 357567000000"
    ],
    "detail": "Criterio desta aplicacao: saldo a 0,5% ou menos do minimo de 12 meses."
@@ -109,8 +109,8 @@
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
-    "saldo atual US$ 358773000000",
-    "media dos ultimos cinco anos uteis US$ 351311140476.19"
+    "saldo atual US$ 359067000000",
+    "media dos ultimos cinco anos uteis US$ 351304430158.73"
    ],
    "detail": "Criterio desta aplicacao: afastamento de 5% ou mais da media de cinco anos."
   }
