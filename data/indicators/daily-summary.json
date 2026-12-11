@@ -1,7 +1,7 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-11T10:39:30+00:00",
- "generated_at_sao_paulo": "2026-12-11T07:39:30-03:00",
+ "generated_at": "2026-12-11T11:04:53+00:00",
+ "generated_at_sao_paulo": "2026-12-11T08:04:53-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-11",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",

@@ -1,6 +1,6 @@
 {
  "schema": "alerts-active/v1",
- "generated_at": "2026-12-11T10:39:30+00:00",
+ "generated_at": "2026-12-11T11:04:53+00:00",
  "timezone": "America/Sao_Paulo",
  "thresholds": "padrao",
  "disclaimer": "Os limites são criterios configuráveis de monitoramento desta aplicação e não indicadores oficiais de crise.",
@@ -27,8 +27,8 @@
    "page": "pages/transactions.html",
    "reference_date": "2026-11-24",
    "detected_date_sao_paulo": "2026-12-11",
-   "detected_time_sao_paulo": "07:39:30",
-   "detected_at_utc": "2026-12-11T10:39:30+00:00",
+   "detected_time_sao_paulo": "08:04:53",
+   "detected_at_utc": "2026-12-11T11:04:53+00:00",
    "thresholds_used": "padrao"
   },
   {
@@ -46,8 +46,8 @@
    "page": "pages/reserves.html",
    "reference_date": "2026-12-09",
    "detected_date_sao_paulo": "2026-12-11",
-   "detected_time_sao_paulo": "07:39:30",
-   "detected_at_utc": "2026-12-11T10:39:30+00:00",
+   "detected_time_sao_paulo": "08:04:53",
+   "detected_at_utc": "2026-12-11T11:04:53+00:00",
    "thresholds_used": "padrao"
   },
   {
@@ -65,8 +65,8 @@
    "page": "pages/interventions.html",
    "reference_date": "2026-10-27",
    "detected_date_sao_paulo": "2026-12-11",
-   "detected_time_sao_paulo": "07:39:30",
-   "detected_at_utc": "2026-12-11T10:39:30+00:00",
+   "detected_time_sao_paulo": "08:04:53",
+   "detected_at_utc": "2026-12-11T11:04:53+00:00",
    "thresholds_used": "padrao",
    "official_url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46184"
   }
