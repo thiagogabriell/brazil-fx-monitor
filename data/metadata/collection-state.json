@@ -2,39 +2,39 @@
  "sources": {
   "reserves_cash": {
    "status": "ok",
-   "reference_date": "2026-12-08",
-   "record_count": 7014,
-   "detail": null,
-   "collected_at": "2026-12-10T11:18:45+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:18:45+00:00"
-  },
-  "reserves_liquidity": {
-   "status": "ok",
-   "reference_date": "2026-12-08",
-   "record_count": 4756,
-   "detail": null,
-   "collected_at": "2026-12-10T11:18:48+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:18:48+00:00"
-  },
-  "exchange_rate_ptax": {
-   "status": "ok",
    "reference_date": "2026-12-09",
    "record_count": 7015,
    "detail": null,
-   "collected_at": "2026-12-10T11:18:54+00:00",
+   "collected_at": "2026-12-11T04:19:38+00:00",
    "last_successful_reference_date": "2026-12-09",
-   "last_successful_at": "2026-12-10T11:18:54+00:00"
+   "last_successful_at": "2026-12-11T04:19:38+00:00"
+  },
+  "reserves_liquidity": {
+   "status": "ok",
+   "reference_date": "2026-12-09",
+   "record_count": 4757,
+   "detail": null,
+   "collected_at": "2026-12-11T04:19:59+00:00",
+   "last_successful_reference_date": "2026-12-09",
+   "last_successful_at": "2026-12-11T04:19:59+00:00"
+  },
+  "exchange_rate_ptax": {
+   "status": "ok",
+   "reference_date": "2026-12-10",
+   "record_count": 7016,
+   "detail": null,
+   "collected_at": "2026-12-11T04:19:20+00:00",
+   "last_successful_reference_date": "2026-12-10",
+   "last_successful_at": "2026-12-11T04:19:20+00:00"
   },
   "exchange_rate_olinda": {
    "status": "ok",
-   "reference_date": "2026-12-09",
+   "reference_date": "2026-12-10",
    "record_count": 14,
    "detail": null,
-   "collected_at": "2026-12-10T11:18:54+00:00",
-   "last_successful_reference_date": "2026-12-09",
-   "last_successful_at": "2026-12-10T11:18:54+00:00"
+   "collected_at": "2026-12-11T04:19:21+00:00",
+   "last_successful_reference_date": "2026-12-10",
+   "last_successful_at": "2026-12-11T04:19:21+00:00"
   },
   "interventions": {
    "status": "ok",
@@ -74,49 +74,49 @@
   },
   "reconciliation": {
    "status": "ok",
-   "reference_date": "2026-12-08",
-   "record_count": 11770,
+   "reference_date": "2026-12-09",
+   "record_count": 11772,
    "detail": null,
-   "collected_at": "2026-12-10T11:19:24+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:19:24+00:00"
+   "collected_at": "2026-12-11T04:20:36+00:00",
+   "last_successful_reference_date": "2026-12-09",
+   "last_successful_at": "2026-12-11T04:20:36+00:00"
   },
   "indicators": {
    "status": "ok",
-   "reference_date": "2026-12-08",
+   "reference_date": "2026-12-09",
    "record_count": 4613,
    "detail": null,
-   "collected_at": "2026-12-10T11:20:08+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:20:08+00:00"
+   "collected_at": "2026-12-11T04:20:37+00:00",
+   "last_successful_reference_date": "2026-12-09",
+   "last_successful_at": "2026-12-11T04:20:37+00:00"
   },
   "alerts": {
    "status": "ok",
-   "reference_date": "2026-12-08",
+   "reference_date": "2026-12-09",
    "record_count": 3,
    "detail": null,
-   "collected_at": "2026-12-10T11:19:25+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:19:25+00:00"
+   "collected_at": "2026-12-11T04:20:37+00:00",
+   "last_successful_reference_date": "2026-12-09",
+   "last_successful_at": "2026-12-11T04:20:37+00:00"
   },
   "daily_summary": {
    "status": "ok",
-   "reference_date": "2026-12-08",
+   "reference_date": "2026-12-09",
    "record_count": 11,
    "detail": null,
-   "collected_at": "2026-12-10T11:19:25+00:00",
-   "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:19:25+00:00"
+   "collected_at": "2026-12-11T04:20:37+00:00",
+   "last_successful_reference_date": "2026-12-09",
+   "last_successful_at": "2026-12-11T04:20:37+00:00"
   },
   "recent_auctions": {
    "status": "ok",
    "reference_date": "2026-12-08",
    "record_count": 53,
    "detail": "1 venda(s) a vista após 2026-10-27",
-   "collected_at": "2026-12-10T11:20:08+00:00",
+   "collected_at": "2026-12-11T04:20:36+00:00",
    "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-10T11:20:08+00:00"
+   "last_successful_at": "2026-12-11T04:20:36+00:00"
   }
  },
- "updated_at": "2026-12-10T11:20:08+00:00"
+ "updated_at": "2026-12-11T04:20:37+00:00"
 }

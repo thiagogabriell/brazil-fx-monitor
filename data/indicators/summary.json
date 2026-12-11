@@ -1,10 +1,10 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-10T11:19:25+00:00",
+ "generated_at": "2026-12-11T04:20:37+00:00",
  "anchors": {
-  "reserves": "2026-12-08",
+  "reserves": "2026-12-09",
   "interventions": "2026-12-08",
-  "exchange_rate": "2026-12-09",
+  "exchange_rate": "2026-12-10",
   "exchange_flow": "2026-10-01"
  },
  "anchor_note": "Cada bloco usa a data de referência da sua propria fonte. As atuações no mercado de câmbio tem divulgação mensal e por isso a ancora delas e anterior a das reservas e do câmbio.",
@@ -13,114 +13,114 @@
    "concept": "cash",
    "label": "Conceito caixa",
    "unit": "USD",
-   "reference_date": "2026-12-08",
-   "current_usd": 359067000000,
-   "previous_date": "2026-12-07",
-   "previous_usd": 358773000000,
-   "daily_change_usd": 294000000,
-   "daily_change_pct": 0.0819,
+   "reference_date": "2026-12-09",
+   "current_usd": 359397000000,
+   "previous_date": "2026-12-08",
+   "previous_usd": 359067000000,
+   "daily_change_usd": 330000000,
+   "daily_change_pct": 0.0919,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-12-01",
-     "from_value": 359063000000,
-     "change": 4000000,
-     "change_pct": 0.0011
+     "from_date": "2026-12-02",
+     "from_value": 357567000000,
+     "change": 1830000000,
+     "change_pct": 0.5118
     },
     "30": {
      "days": 30,
      "available": true,
-     "from_date": "2026-11-06",
-     "from_value": 367402000000,
-     "change": -8335000000,
-     "change_pct": -2.2686
+     "from_date": "2026-11-09",
+     "from_value": 367923000000,
+     "change": -8526000000,
+     "change_pct": -2.3173
     },
     "90": {
      "days": 90,
      "available": true,
-     "from_date": "2026-09-09",
-     "from_value": 372477000000,
-     "change": -13410000000,
-     "change_pct": -3.6002
+     "from_date": "2026-09-10",
+     "from_value": 371417000000,
+     "change": -12020000000,
+     "change_pct": -3.2363
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-08",
-     "from_value": 359855000000,
-     "change": -788000000,
-     "change_pct": -0.219
+     "from_date": "2025-12-09",
+     "from_value": 360072000000,
+     "change": -675000000,
+     "change_pct": -0.1875
     }
    },
    "all_time_high_usd": 390510000000,
    "all_time_high_date": "2019-06-25",
-   "gap_to_all_time_high_usd": -31443000000,
-   "gap_to_all_time_high_pct": -8.0518,
+   "gap_to_all_time_high_usd": -31113000000,
+   "gap_to_all_time_high_pct": -7.9673,
    "low_12m_usd": 357567000000,
    "low_12m_date": "2026-12-02",
    "high_12m_usd": 376017000000,
-   "observation_count": 7014,
+   "observation_count": 7015,
    "first_date": "1999-01-04"
   },
   "liquidity": {
    "concept": "liquidity",
    "label": "Conceito liquidez",
    "unit": "USD",
-   "reference_date": "2026-12-08",
-   "current_usd": 366567000000,
-   "previous_date": "2026-12-07",
-   "previous_usd": 366273000000,
-   "daily_change_usd": 294000000,
-   "daily_change_pct": 0.0803,
+   "reference_date": "2026-12-09",
+   "current_usd": 366897000000,
+   "previous_date": "2026-12-08",
+   "previous_usd": 366567000000,
+   "daily_change_usd": 330000000,
+   "daily_change_pct": 0.09,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-12-01",
-     "from_value": 365063000000,
-     "change": 1504000000,
-     "change_pct": 0.412
+     "from_date": "2026-12-02",
+     "from_value": 365067000000,
+     "change": 1830000000,
+     "change_pct": 0.5013
     },
     "30": {
      "days": 30,
      "available": true,
-     "from_date": "2026-11-06",
-     "from_value": 370402000000,
-     "change": -3835000000,
-     "change_pct": -1.0354
+     "from_date": "2026-11-09",
+     "from_value": 370923000000,
+     "change": -4026000000,
+     "change_pct": -1.0854
     },
     "90": {
      "days": 90,
      "available": true,
-     "from_date": "2026-09-09",
-     "from_value": 374477000000,
-     "change": -7910000000,
-     "change_pct": -2.1123
+     "from_date": "2026-09-10",
+     "from_value": 373417000000,
+     "change": -6520000000,
+     "change_pct": -1.746
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-08",
-     "from_value": 370105000000,
-     "change": -3538000000,
-     "change_pct": -0.9559
+     "from_date": "2025-12-09",
+     "from_value": 370322000000,
+     "change": -3425000000,
+     "change_pct": -0.9249
     }
    },
    "all_time_high_usd": 401630000000,
    "all_time_high_date": "2019-08-23",
-   "gap_to_all_time_high_usd": -35063000000,
-   "gap_to_all_time_high_pct": -8.7302,
+   "gap_to_all_time_high_usd": -34733000000,
+   "gap_to_all_time_high_pct": -8.648,
    "low_12m_usd": 365063000000,
    "low_12m_date": "2026-12-01",
    "high_12m_usd": 382824000000,
-   "observation_count": 4756,
+   "observation_count": 4757,
    "first_date": "2008-01-02"
   }
  },
  "reserves_default_concept": "liquidity",
  "concept_gap": {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "liquidity_minus_cash_usd": 7500000000,
   "open_line_operations_usd": 7500000000.0,
   "difference_usd": 0.0,
@@ -332,37 +332,37 @@
  "market": {
   "ptax": {
    "unit": "BRL per USD",
-   "reference_date": "2026-12-09",
-   "published_at_sao_paulo": "2026-12-09 13:04:38.045005",
-   "sell": 5.6853,
-   "buy": 5.6847,
-   "previous_date": "2026-12-08",
-   "previous_sell": 5.7726,
-   "daily_change_pct": -1.5123,
+   "reference_date": "2026-12-10",
+   "published_at_sao_paulo": "2026-12-10 13:06:31.34112",
+   "sell": 5.7344,
+   "buy": 5.7338,
+   "previous_date": "2026-12-09",
+   "previous_sell": 5.6853,
+   "daily_change_pct": 0.8636,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-12-02",
-     "from_value": 5.5912,
-     "change": 0.0941,
-     "change_pct": 1.683
+     "from_date": "2026-12-03",
+     "from_value": 5.6065,
+     "change": 0.1279,
+     "change_pct": 2.2813
     },
     "30": {
      "days": 30,
      "available": true,
-     "from_date": "2026-11-09",
-     "from_value": 5.5146,
-     "change": 0.1707,
-     "change_pct": 3.0954
+     "from_date": "2026-11-10",
+     "from_value": 5.584,
+     "change": 0.1504,
+     "change_pct": 2.6934
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-09",
-     "from_value": 5.457,
-     "change": 0.2283,
-     "change_pct": 4.1836
+     "from_date": "2025-12-10",
+     "from_value": 5.4656,
+     "change": 0.2688,
+     "change_pct": 4.918
     }
    },
    "high_12m": 5.9708,
@@ -417,7 +417,7 @@
     "accumulated_12m": 76254.9,
     "year_to_date": 62711.3,
     "moving_average_3m": 6970.77,
-    "moving_average_12m": 6354.58,
+    "moving_average_12m": 6354.57,
     "negative_month_streak": 0,
     "trend": "entrada_liquida"
    },
@@ -544,13 +544,13 @@
   "not_the_same_as": "Não é o 'fluxo cambial contratado' semanal (comercial e financeiro) divulgado na nota do setor externo. Esse fluxo não possui API publica nem série no SGS; a verificação do catalogo completo do Portal de Dados Abertos em 2026-11-24 não retornou nenhum conjunto de dados de câmbio contratado."
  },
  "latest_statement_day": {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "concept": "cash",
-  "opening_date": "2026-12-07",
-  "opening_usd": 358773000000,
-  "closing_usd": 359067000000,
-  "variation_usd": 294000000,
-  "variation_pct": 0.081946,
+  "opening_date": "2026-12-08",
+  "opening_usd": 359067000000,
+  "closing_usd": 359397000000,
+  "variation_usd": 330000000,
+  "variation_pct": 0.091905,
   "calendar_gap_days": 1,
   "interventions_coverage": "not_yet_published",
   "direct_sold_usd_cents": 0,
