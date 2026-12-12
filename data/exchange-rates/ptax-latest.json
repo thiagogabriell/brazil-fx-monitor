@@ -4,11 +4,11 @@
  "timezone": "America/Sao_Paulo",
  "source": {
   "name": "BCB Olinda - servico PTAX (OData v1)",
-  "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='11-20-2026'&@dataFinalCotacao='12-11-2026'&$format=json",
+  "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='11-21-2026'&@dataFinalCotacao='12-12-2026'&$format=json",
   "entity_set": "CotacaoDolarPeriodo"
  },
- "reference_date": "2026-12-10",
- "collected_at": "2026-12-11T04:19:21+00:00",
+ "reference_date": "2026-12-11",
+ "collected_at": "2026-12-12T04:05:37+00:00",
  "bulletins": [
   {
    "date": "2026-11-23",
@@ -93,6 +93,12 @@
    "published_at_sao_paulo": "2026-12-10 13:06:31.34112",
    "buy": 5.7338,
    "sell": 5.7344
+  },
+  {
+   "date": "2026-12-11",
+   "published_at_sao_paulo": "2026-12-11 13:09:20.232493",
+   "buy": 5.7401,
+   "sell": 5.7407
   }
  ]
 }

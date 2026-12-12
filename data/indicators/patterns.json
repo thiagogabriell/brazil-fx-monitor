@@ -1,11 +1,11 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-11T04:20:37+00:00",
+ "generated_at": "2026-12-12T04:06:17+00:00",
  "anchor_interventions": "2026-12-08",
- "anchor_reserves": "2026-12-09",
- "anchor_exchange_rate": "2026-12-10",
+ "anchor_reserves": "2026-12-10",
+ "anchor_exchange_rate": "2026-12-11",
  "evidence_policy": "Cada padrão lista os dados que levaram a sua identificação. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de séries, não previsão.",
- "detected_count": 5,
+ "detected_count": 6,
  "patterns": [
   {
    "key": "sale_frequency_up",
@@ -45,8 +45,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "variação de 30 dias: -2.3173%",
-    "variação de 90 dias: -3.2363%"
+    "variação de 30 dias: -2.5881%",
+    "variação de 90 dias: -3.8206%"
    ],
    "detail": "Critério desta aplicação: queda de 1% ou mais em 30 dias."
   },
@@ -56,8 +56,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "PTAX em 30 dias: 2.6934%",
-    "PTAX em 90 dias: 12.6203%"
+    "PTAX em 30 dias: 3.2389%",
+    "PTAX em 90 dias: 12.744%"
    ],
    "detail": "Alta do dólar nas duas janelas ao mesmo tempo."
   },
@@ -88,7 +88,7 @@
    "detected": true,
    "evidence": [
     "9 operação(oes) em aberto em 2026-12-08",
-    "equivalente a 2.0868% das reservas"
+    "equivalente a 2.1018% das reservas"
    ],
    "detail": "Saldo em aberto calculado pelas datas de liquidação e de vencimento publicadas. A fonte não reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
@@ -96,10 +96,10 @@
    "key": "near_12m_low",
    "title": "Aproximação do menor saldo dos últimos 12 meses",
    "kind": "tendencia_observada",
-   "detected": false,
+   "detected": true,
    "evidence": [
-    "saldo atual US$ 359397000000",
-    "mínimo de 12 meses US$ 357567000000"
+    "saldo atual US$ 356843000000",
+    "mínimo de 12 meses US$ 356843000000"
    ],
    "detail": "Critério desta aplicação: saldo a 0,5% ou menos do mínimo de 12 meses."
   },
@@ -109,8 +109,8 @@
    "kind": "tendencia_observada",
    "detected": false,
    "evidence": [
-    "saldo atual US$ 359397000000",
-    "média dos últimos cinco anos úteis US$ 351297967460.32"
+    "saldo atual US$ 356843000000",
+    "média dos últimos cinco anos úteis US$ 351290292063.49"
    ],
    "detail": "Critério desta aplicação: afastamento de 5% ou mais da média de cinco anos."
   }
