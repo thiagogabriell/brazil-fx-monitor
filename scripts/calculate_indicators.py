@@ -1382,7 +1382,14 @@ def build_summary(
         liquidity_at = reserves["liquidity"].at(gap_date)
         if cash_at is not None and liquidity_at is not None:
             gap_value = liquidity_at - cash_at
-    outstanding = open_temporary["outstanding_usd_cents"] / 100
+    # As duas pontas da conta precisam ser medidas no MESMO dia. O saldo das
+    # reservas costuma estar um ou dois dias à frente da âncora das operações,
+    # e uma linha que liquidou nesse intervalo já saiu do caixa. Comparar
+    # 10/12 com 08/12 fazia a conferência falhar sem nada estar errado.
+    outstanding = (
+        _open_temporary(operations, gap_date)["outstanding_usd_cents"] / 100
+        if gap_date else open_temporary["outstanding_usd_cents"] / 100
+    )
     concept_gap = {
         "date": gap_date,
         "liquidity_minus_cash_usd": gap_value,

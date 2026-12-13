@@ -578,6 +578,9 @@ def test_the_gap_between_the_two_reserve_concepts_equals_the_open_lines(summary)
     """
     gap = summary["concept_gap"]
     assert gap["date"]
+    # As duas pontas vem do mesmo dia: o saldo costuma estar a frente da
+    # ancora das operacoes, e uma linha liquidada nesse intervalo ja saiu.
+    assert gap["date"] >= summary["interventions"]["consolidated_until"]
     assert gap["liquidity_minus_cash_usd"] is not None
     assert gap["matches"] is True, (
         f"liquidez - caixa = {gap['liquidity_minus_cash_usd']}, "

@@ -18,12 +18,12 @@ window.PAGE = (() => {
   // Períodos oferecidos; 0 é a série inteira. O padrão é 30 dias: abrir em
   // 27 anos é a mesma coisa que não ter resposta.
   const PERIODS = [30, 90, 365, 0];
-  let live = { auctions: [], scheduled: [], at: null, lastProbed: null };
+  let live = { auctions: [], scheduled: [], at: null, okAt: null, lastProbed: null };
   // Checagem automática: 60 s quando tudo responde; se o site do BC falhar,
   // o intervalo dobra até 5 min e volta a 60 s na primeira resposta boa.
   // Com a aba escondida não consulta nada.
   const AUTO_BASE_MS = 60 * 1000;
-  const AUTO_MAX_MS = 5 * 60 * 1000;
+  const AUTO_MAX_MS = 3 * 60 * 1000;
   let auto = { intervalMs: AUTO_BASE_MS, nextAt: null, timer: null, ticker: null, running: false, queued: false };
 
   const cents = (value) => BFX.usdCents(value);
@@ -476,18 +476,14 @@ window.PAGE = (() => {
       renderHeadline(); renderScheduled(); renderTable();
 
       const fresh = result.auctions.filter((a) => a.category === 'spot_sale' || a.category === 'sale_with_repurchase');
-      const at = live.at.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+      if (result.ok) live.okAt = live.at;
       const warn = (result.warnings || []).length
         ? ` · <span class="na">${BFX.escapeHtml(result.warnings.join('; '))}</span>` : '';
-      status.className = '';
-      status.innerHTML = result.ok
-        ? `Banco Central consultado às ${at}`
-          + (fresh.length ? ` · <strong>${fresh.length} operação(ões) nova(s) encontrada(s)</strong>` : ' · nada de novo')
-          + warn
-        : `<span class="na">${BFX.escapeHtml(explain(result.errors))}</span>`;
+      paintStatus(result.ok
+        ? (fresh.length ? `<strong>${fresh.length} operação(ões) nova(s) encontrada(s)</strong>` : 'nada de novo') + warn
+        : `<span class="na">${BFX.escapeHtml(explain(result.errors))}</span>`);
     } catch (error) {
-      status.className = 'na';
-      status.textContent = explain([error.message]);
+      paintStatus(`<span class="na">${BFX.escapeHtml(explain([error.message]))}</span>`);
       console.error(error);
     } finally {
       auto.running = false;
@@ -495,6 +491,18 @@ window.PAGE = (() => {
       paintCountdown();
       if (auto.queued) { auto.queued = false; runRefresh(button, { manual: true }); }
     }
+  }
+
+  /** O horário da última consulta que deu certo fica sempre na tela: é a
+   * prova de que a página está viva. O problema do momento entra depois
+   * dele, não no lugar dele. */
+  function paintStatus(extra) {
+    const element = document.getElementById('checked');
+    if (!element) return;
+    const base = live.okAt
+      ? `Banco Central consultado às ${live.okAt.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' })}`
+      : 'consultando o Banco Central pela primeira vez';
+    element.innerHTML = `${base}${extra ? ' · ' + extra : ''}`;
   }
 
   /** Mensagem em portugues de gente, com o proximo passo e sem jargao de
@@ -519,7 +527,10 @@ window.PAGE = (() => {
 
   function scheduleAuto(healthy) {
     clearTimeout(auto.timer);
-    auto.intervalMs = healthy ? AUTO_BASE_MS : Math.min(auto.intervalMs * 2, AUTO_MAX_MS);
+    // Recuo suave: um soluço não vira dois minutos de silêncio.
+    auto.intervalMs = healthy
+      ? AUTO_BASE_MS
+      : Math.min(Math.round(auto.intervalMs * 1.5), AUTO_MAX_MS);
     auto.nextAt = Date.now() + auto.intervalMs;
     auto.timer = setTimeout(() => {
       if (document.hidden) { auto.nextAt = null; return; }
@@ -527,14 +538,16 @@ window.PAGE = (() => {
     }, auto.intervalMs);
   }
 
-  /** Numero correndo so enquanto a consulta acontece. No resto do tempo, uma
-   * frase parada: um contador por segundo em dado diario e so movimento. */
+  /** Prova de vida. A crítica pediu menos movimento, mas sem nada correndo
+   * na tela não há como saber se a página está viva, que é exatamente a
+   * dúvida que ela precisa responder. Fica pequeno e ao lado do horário. */
   function paintCountdown() {
     const element = document.getElementById('next-check');
     if (!element) return;
-    if (auto.running) { element.textContent = 'consultando o Banco Central…'; return; }
-    if (document.hidden || !auto.nextAt) { element.textContent = 'pausado enquanto a aba está escondida'; return; }
-    element.textContent = 'atualiza sozinho a cada minuto';
+    if (auto.running) { element.textContent = 'consultando…'; return; }
+    if (document.hidden || !auto.nextAt) { element.textContent = 'pausado com a aba escondida'; return; }
+    const seconds = Math.max(0, Math.round((auto.nextAt - Date.now()) / 1000));
+    element.textContent = `próxima em ${seconds} s`;
   }
 
   function paintQuote(quote) {

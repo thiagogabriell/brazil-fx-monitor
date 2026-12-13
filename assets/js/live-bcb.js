@@ -21,6 +21,7 @@ const BFXLive = (() => {
   const LOOKAHEAD = 10;   // quantos números vagos antes de desistir
   const MAX_PROBES = 30;  // teto de requisições por clique
   const BATCH = 5;        // pedidos em paralelo por rodada
+  const DEADLINE_MS = 25000;  // teto de uma rodada inteira
   const RETRIES = 3;      // tentativas por número antes de desistir dele
   const AUTO_LOOKAHEAD = 3; // na checagem automática, bastam 3 números vagos
 
@@ -378,10 +379,22 @@ const BFXLive = (() => {
       reserves: { liquidity: [], cash: [] }, ptax: [], probes: 0, lastProbed: lastCommunication
     };
 
+    // Prazo por fonte: uma rodada saudável leva meio segundo, mas sem teto
+    // um pedido pendurado deixa a tela em "consultando…" para sempre.
+    const comPrazo = (promessa, nome) => Promise.race([
+      promessa,
+      new Promise((_, rejeita) => setTimeout(
+        () => rejeita(new Error(`${nome} não respondeu em ${DEADLINE_MS / 1000} s`)),
+        DEADLINE_MS
+      ))
+    ]);
+
     const [walk, balances, rates] = await Promise.allSettled([
-      lastCommunication ? probe(lastCommunication, onProgress, auto ? AUTO_LOOKAHEAD : LOOKAHEAD) : Promise.resolve(null),
-      reserves(),
-      ptax()
+      lastCommunication
+        ? comPrazo(probe(lastCommunication, onProgress, auto ? AUTO_LOOKAHEAD : LOOKAHEAD), 'comunicados')
+        : Promise.resolve(null),
+      comPrazo(reserves(), 'reservas'),
+      comPrazo(ptax(), 'cotação')
     ]);
 
     if (walk.status === 'fulfilled' && walk.value) {
@@ -398,12 +411,16 @@ const BFXLive = (() => {
         );
       }
     } else if (walk.status === 'rejected') {
-      result.errors.push('comunicados: ' + walk.reason.message);
+      result.errors.push(walk.reason.message);
     }
+
+    // As três fontes são independentes e falham em momentos diferentes. Uma
+    // delas com soluço não pode apagar o que as outras trouxeram, nem fazer a
+    // página recuar o relógio: o que importa para esta tela são os leilões.
     if (balances.status === 'fulfilled') result.reserves = balances.value;
-    else result.errors.push('reservas: ' + balances.reason.message);
+    else result.warnings.push('o saldo das reservas não respondeu desta vez');
     if (rates.status === 'fulfilled') result.ptax = rates.value;
-    else result.errors.push('ptax: ' + rates.reason.message);
+    else result.warnings.push('a cotação do dólar não respondeu desta vez');
 
     result.ok = result.errors.length === 0;
     return result;
