@@ -457,6 +457,11 @@ window.PAGE = (() => {
       live.auctions = result.auctions;
       live.scheduled = result.scheduled;
 
+      // A tabela lê os dias do extrato, não do cartão do topo. Sem estender o
+      // extrato aqui, o último dia da tabela ficava preso no que a coleta do
+      // GitHub gravou por último, mesmo com o saldo novo já publicado.
+      estenderExtrato((result.reserves && result.reserves.liquidity) || []);
+
       // Cada conceito recebe so a propria serie; nunca caixa dentro de liquidez.
       for (const concept of ['liquidity', 'cash']) {
         const series = (result.reserves && result.reserves[concept]) || [];
@@ -491,6 +496,37 @@ window.PAGE = (() => {
       paintCountdown();
       if (auto.queued) { auto.queued = false; runRefresh(button, { manual: true }); }
     }
+  }
+
+  /** Acrescenta ao extrato os dias que o Banco Central já publicou e a coleta
+   * ainda não gravou. Só saldo: operação daquele dia, se houver, chega pelos
+   * comunicados e entra pelo mesmo caminho das outras. */
+  function estenderExtrato(serie) {
+    if (!serie.length || !statement || !statement.days) return;
+    const porData = new Map(statement.days.map((d) => [d.date, d]));
+    let mudou = false;
+    for (const ponto of serie.slice().sort((a, b) => a.date.localeCompare(b.date))) {
+      if (porData.has(ponto.date)) continue;
+      const anterior = statement.days[statement.days.length - 1];
+      if (!anterior || ponto.date <= anterior.date) continue;
+      const dia = {
+        date: ponto.date,
+        concept: 'liquidity',
+        opening_date: anterior.date,
+        opening_usd: anterior.closing_usd,
+        closing_usd: ponto.valueUsd,
+        variation_usd: ponto.valueUsd - anterior.closing_usd,
+        variation_pct: anterior.closing_usd
+          ? ((ponto.valueUsd - anterior.closing_usd) / anterior.closing_usd) * 100
+          : null,
+        interventions_coverage: 'not_yet_published',
+        live: true
+      };
+      statement.days.push(dia);
+      porData.set(dia.date, dia);
+      mudou = true;
+    }
+    return mudou;
   }
 
   /** O horário da última consulta que deu certo fica sempre na tela: é a
