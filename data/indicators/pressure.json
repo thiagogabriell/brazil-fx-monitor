@@ -1,5 +1,5 @@
 {
- "score": 46.4,
+ "score": 45.4,
  "classification": {
   "band": [
    41,
@@ -45,10 +45,10 @@
      100
     ]
    ],
-   "observed_value": -2.3748,
-   "score": 72.91,
+   "observed_value": -2.0272,
+   "score": 67.12,
    "available": true,
-   "justification": "As reservas variaram -2.37% em 30 dias. A escala atribui 73 pontos a essa variação."
+   "justification": "As reservas variaram -2.03% em 30 dias. A escala atribui 67 pontos a essa variação."
   },
   {
    "key": "reserves_change_90d_pct",
@@ -82,10 +82,10 @@
      100
     ]
    ],
-   "observed_value": -3.7349,
-   "score": 67.35,
+   "observed_value": -3.318,
+   "score": 63.18,
    "available": true,
-   "justification": "As reservas variaram -3.73% em 90 dias, equivalente a 67 pontos."
+   "justification": "As reservas variaram -3.32% em 90 dias, equivalente a 63 pontos."
   },
   {
    "key": "direct_sale_days_30d",
@@ -156,8 +156,8 @@
      100
     ]
    ],
-   "observed_value": 0.84,
-   "score": 39.67,
+   "observed_value": 0.8412,
+   "score": 39.71,
    "available": true,
    "justification": "As vendas diretas de 90 dias somam 0.84% das reservas atuais, o que vale 40 pontos."
   },
@@ -374,8 +374,8 @@
      100
     ]
    ],
-   "observed_value": 2.0999,
-   "score": 45.83,
+   "observed_value": 2.103,
+   "score": 45.86,
    "available": true,
    "justification": "As operações temporárias em aberto somam 2.10% das reservas, o que vale 46 pontos."
   },
@@ -444,8 +444,8 @@
      100
     ]
    ],
-   "observed_value": 14.005,
-   "score": 38.32,
+   "observed_value": 13.984,
+   "score": 38.39,
    "available": true,
    "justification": "As reservas cobrem 14.0 meses de importações, o que vale 38 pontos."
   }
@@ -492,26 +492,26 @@
  "disclaimer": "Indicador experimental desta aplicação. Não é classificação oficial do Banco Central, não é previsão de crise e não é recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponível. Cada sub_score vem de uma função linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-14T22:08:51+00:00",
+ "generated_at": "2026-12-15T15:09:14+00:00",
  "reference_dates": {
-  "reserves": "2026-12-11",
+  "reserves": "2026-12-14",
   "interventions": "2026-12-08",
   "exchange_rate": "2026-12-14",
   "exchange_flow": "2026-10-01"
  },
  "observed_values": {
-  "reserves_change_30d_pct": -2.3748,
-  "reserves_change_90d_pct": -3.7349,
+  "reserves_change_30d_pct": -2.0272,
+  "reserves_change_90d_pct": -3.318,
   "direct_sale_days_30d": 1.0,
-  "sold_vs_reserves_90d_pct": 0.84,
+  "sold_vs_reserves_90d_pct": 0.8412,
   "intervention_acceleration_ratio": 1.0,
   "brl_change_30d_pct": 2.0666,
   "brl_change_90d_pct": 12.0334,
   "financial_account_3m_usd_million": -20103.7,
   "persistence_after_intervention_pct": 39.87,
-  "open_temporary_vs_reserves_pct": 2.0999,
+  "open_temporary_vs_reserves_pct": 2.103,
   "reserves_to_short_term_debt": null,
-  "import_coverage_months": 14.005
+  "import_coverage_months": 13.984
  },
  "history": [
   {
