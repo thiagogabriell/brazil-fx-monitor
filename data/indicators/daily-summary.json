@@ -1,7 +1,7 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-16T05:00:31+00:00",
- "generated_at_sao_paulo": "2026-12-16T02:00:31-03:00",
+ "generated_at": "2026-12-16T09:20:38+00:00",
+ "generated_at_sao_paulo": "2026-12-16T06:20:38-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-16",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
@@ -78,7 +78,7 @@
   {
    "key": "alerts",
    "title": "Alertas",
-   "text": "3 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhão em um dia; Redução das reservas acima de 2% em 30 dias; Novo comunicado sobre intervenção.",
+   "text": "10 alerta(s) ativo(s) com os limites padrão: Falha na coleta de dados; Falha na coleta de dados; Venda direta acima de US$ 1 bilhão em um dia; Falha na coleta de dados; Redução das reservas acima de 2% em 30 dias; Falha na coleta de dados.",
    "source": "Central de alertas desta aplicação",
    "reference_date": null
   },

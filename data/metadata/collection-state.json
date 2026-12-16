@@ -1,47 +1,47 @@
 {
  "sources": {
   "reserves_cash": {
-   "status": "ok",
+   "status": "unavailable",
    "reference_date": "2026-12-14",
-   "record_count": 7018,
-   "detail": null,
-   "collected_at": "2026-12-16T05:00:11+00:00",
+   "record_count": null,
+   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13621/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:36+00:00",
    "last_successful_reference_date": "2026-12-14",
    "last_successful_at": "2026-12-16T05:00:11+00:00"
   },
   "reserves_liquidity": {
-   "status": "ok",
+   "status": "unavailable",
    "reference_date": "2026-12-14",
-   "record_count": 4760,
-   "detail": null,
-   "collected_at": "2026-12-16T05:00:22+00:00",
+   "record_count": null,
+   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13982/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:36+00:00",
    "last_successful_reference_date": "2026-12-14",
    "last_successful_at": "2026-12-16T05:00:22+00:00"
   },
   "exchange_rate_ptax": {
-   "status": "ok",
+   "status": "unavailable",
    "reference_date": "2026-12-15",
-   "record_count": 7019,
-   "detail": null,
-   "collected_at": "2026-12-16T04:59:55+00:00",
+   "record_count": null,
+   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:36+00:00",
    "last_successful_reference_date": "2026-12-15",
    "last_successful_at": "2026-12-16T04:59:55+00:00"
   },
   "exchange_rate_olinda": {
-   "status": "ok",
-   "reference_date": "2026-12-15",
-   "record_count": 15,
-   "detail": null,
-   "collected_at": "2026-12-16T04:59:56+00:00",
+   "status": "unavailable",
+   "reference_date": null,
+   "record_count": null,
+   "detail": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='11-25-2026'&@dataFinalCotacao='12-16-2026'&$format=json -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:36+00:00",
    "last_successful_reference_date": "2026-12-15",
    "last_successful_at": "2026-12-16T04:59:56+00:00"
   },
   "interventions": {
-   "status": "ok",
+   "status": "unavailable",
    "reference_date": "2026-10-27",
-   "record_count": 10507,
-   "detail": "9505 operações com resultado publicado",
-   "collected_at": "2026-12-15T15:36:51+00:00",
+   "record_count": null,
+   "detail": "https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/historico-atuacoes-mercado-cambio.csv -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:37+00:00",
    "last_successful_reference_date": "2026-10-27",
    "last_successful_at": "2026-12-15T15:36:51+00:00"
   },
@@ -50,16 +50,16 @@
    "reference_date": "2026-10-27",
    "record_count": 4327,
    "detail": null,
-   "collected_at": "2026-12-15T15:36:51+00:00",
+   "collected_at": "2026-12-16T09:20:37+00:00",
    "last_successful_reference_date": "2026-10-27",
-   "last_successful_at": "2026-12-15T15:36:51+00:00"
+   "last_successful_at": "2026-12-16T09:20:37+00:00"
   },
   "exchange_flow": {
-   "status": "ok",
+   "status": "unavailable",
    "reference_date": "2026-10-01",
-   "record_count": 3438,
-   "detail": null,
-   "collected_at": "2026-12-15T15:09:08+00:00",
+   "record_count": null,
+   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.22701/dados?formato=json&dataInicial=01/01/1995&dataFinal=30/12/2003 -> HTTP 403; https://api.bcb.gov.br/dados/serie/bcdata.sgs.22707/dados?formato=json&dataInicial=01/01/1995&dataFinal=30/12/2003 -> HTTP 403; https://api.bcb.gov.br/dados/serie/bcdata.sg",
+   "collected_at": "2026-12-16T09:20:37+00:00",
    "last_successful_reference_date": "2026-10-01",
    "last_successful_at": "2026-12-15T15:09:08+00:00"
   },
@@ -67,8 +67,8 @@
    "status": "unavailable_by_design",
    "reference_date": null,
    "record_count": 0,
-   "detail": "Nenhum conjunto de dados de composição das reservas foi encontrado no catalogo aberto do BCB.",
-   "collected_at": "2026-12-15T15:09:12+00:00",
+   "detail": null,
+   "collected_at": "2026-12-16T09:20:37+00:00",
    "last_successful_reference_date": null,
    "last_successful_at": "2026-11-24T19:37:08+00:00"
   },
@@ -77,46 +77,46 @@
    "reference_date": "2026-12-14",
    "record_count": 11778,
    "detail": null,
-   "collected_at": "2026-12-16T05:00:30+00:00",
+   "collected_at": "2026-12-16T09:20:38+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:30+00:00"
+   "last_successful_at": "2026-12-16T09:20:38+00:00"
   },
   "indicators": {
    "status": "ok",
    "reference_date": "2026-12-14",
    "record_count": 4613,
    "detail": null,
-   "collected_at": "2026-12-16T05:00:31+00:00",
+   "collected_at": "2026-12-16T09:20:38+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:31+00:00"
+   "last_successful_at": "2026-12-16T09:20:38+00:00"
   },
   "alerts": {
    "status": "ok",
    "reference_date": "2026-12-14",
-   "record_count": 3,
+   "record_count": 10,
    "detail": null,
-   "collected_at": "2026-12-16T05:00:31+00:00",
+   "collected_at": "2026-12-16T09:20:38+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:31+00:00"
+   "last_successful_at": "2026-12-16T09:20:38+00:00"
   },
   "daily_summary": {
    "status": "ok",
    "reference_date": "2026-12-14",
    "record_count": 11,
    "detail": null,
-   "collected_at": "2026-12-16T05:00:31+00:00",
+   "collected_at": "2026-12-16T09:20:38+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:31+00:00"
+   "last_successful_at": "2026-12-16T09:20:38+00:00"
   },
   "recent_auctions": {
-   "status": "ok",
-   "reference_date": "2026-12-08",
-   "record_count": 53,
-   "detail": "1 venda(s) a vista após 2026-10-27",
-   "collected_at": "2026-12-16T05:00:30+00:00",
+   "status": "unavailable",
+   "reference_date": null,
+   "record_count": null,
+   "detail": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibeoutrasnormas?p1=COMUNICADO&p2=46491 -> HTTP 403",
+   "collected_at": "2026-12-16T09:20:37+00:00",
    "last_successful_reference_date": "2026-12-08",
    "last_successful_at": "2026-12-16T05:00:30+00:00"
   }
  },
- "updated_at": "2026-12-16T05:00:31+00:00"
+ "updated_at": "2026-12-16T09:20:38+00:00"
 }
