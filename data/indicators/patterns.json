@@ -1,9 +1,9 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-15T15:09:14+00:00",
+ "generated_at": "2026-12-16T05:00:30+00:00",
  "anchor_interventions": "2026-12-08",
  "anchor_reserves": "2026-12-14",
- "anchor_exchange_rate": "2026-12-14",
+ "anchor_exchange_rate": "2026-12-15",
  "evidence_policy": "Cada padrão lista os dados que levaram a sua identificação. 'fato_confirmado' vem direto da fonte oficial; 'tendencia_observada' e uma leitura de séries, não previsão.",
  "detected_count": 6,
  "patterns": [
@@ -56,8 +56,8 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "PTAX em 30 dias: 2.0666%",
-    "PTAX em 90 dias: 12.0334%"
+    "PTAX em 30 dias: 2.3886%",
+    "PTAX em 90 dias: 12.3062%"
    ],
    "detail": "Alta do dólar nas duas janelas ao mesmo tempo."
   },

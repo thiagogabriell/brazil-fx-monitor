@@ -1,10 +1,10 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-15T15:09:14+00:00",
+ "generated_at": "2026-12-16T05:00:30+00:00",
  "anchors": {
   "reserves": "2026-12-14",
   "interventions": "2026-12-08",
-  "exchange_rate": "2026-12-14",
+  "exchange_rate": "2026-12-15",
   "exchange_flow": "2026-10-01"
  },
  "anchor_note": "Cada bloco usa a data de referência da sua propria fonte. As atuações no mercado de câmbio tem divulgação mensal e por isso a ancora delas e anterior a das reservas e do câmbio.",
@@ -332,37 +332,37 @@
  "market": {
   "ptax": {
    "unit": "BRL per USD",
-   "reference_date": "2026-12-14",
-   "published_at_sao_paulo": "2026-12-14 13:02:24.838967",
-   "sell": 5.7686,
-   "buy": 5.768,
-   "previous_date": "2026-12-11",
-   "previous_sell": 5.7407,
-   "daily_change_pct": 0.486,
+   "reference_date": "2026-12-15",
+   "published_at_sao_paulo": "2026-12-15 13:07:31.17371",
+   "sell": 5.7868,
+   "buy": 5.7862,
+   "previous_date": "2026-12-14",
+   "previous_sell": 5.7686,
+   "daily_change_pct": 0.3155,
    "changes": {
     "7": {
      "days": 7,
      "available": true,
-     "from_date": "2026-12-07",
-     "from_value": 5.6706,
-     "change": 0.098,
-     "change_pct": 1.7282
+     "from_date": "2026-12-08",
+     "from_value": 5.7726,
+     "change": 0.0142,
+     "change_pct": 0.246
     },
     "30": {
      "days": 30,
      "available": true,
      "from_date": "2026-11-13",
      "from_value": 5.6518,
-     "change": 0.1168,
-     "change_pct": 2.0666
+     "change": 0.135,
+     "change_pct": 2.3886
     },
     "365": {
      "days": 365,
      "available": true,
-     "from_date": "2025-12-12",
-     "from_value": 5.4011,
-     "change": 0.3675,
-     "change_pct": 6.8042
+     "from_date": "2025-12-15",
+     "from_value": 5.3929,
+     "change": 0.3939,
+     "change_pct": 7.304
     }
    },
    "high_12m": 5.9708,
