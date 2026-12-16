@@ -37,22 +37,22 @@
    "last_successful_at": "2026-12-16T04:59:56+00:00"
   },
   "interventions": {
-   "status": "unavailable",
+   "status": "ok",
    "reference_date": "2026-10-27",
-   "record_count": null,
-   "detail": "https://www.bcb.gov.br/conteudo/dadosabertos/BCBDepin/historico-atuacoes-mercado-cambio.csv -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:37+00:00",
+   "record_count": 10507,
+   "detail": "9505 operações com resultado publicado",
+   "collected_at": "2026-12-16T09:35:53+00:00",
    "last_successful_reference_date": "2026-10-27",
-   "last_successful_at": "2026-12-15T15:36:51+00:00"
+   "last_successful_at": "2026-12-16T09:35:53+00:00"
   },
   "announcements": {
    "status": "ok",
    "reference_date": "2026-10-27",
    "record_count": 4327,
    "detail": null,
-   "collected_at": "2026-12-16T09:20:37+00:00",
+   "collected_at": "2026-12-16T09:35:53+00:00",
    "last_successful_reference_date": "2026-10-27",
-   "last_successful_at": "2026-12-16T09:20:37+00:00"
+   "last_successful_at": "2026-12-16T09:35:53+00:00"
   },
   "exchange_flow": {
    "status": "unavailable",
@@ -77,46 +77,46 @@
    "reference_date": "2026-12-14",
    "record_count": 11778,
    "detail": null,
-   "collected_at": "2026-12-16T09:20:38+00:00",
+   "collected_at": "2026-12-16T09:35:58+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:20:38+00:00"
+   "last_successful_at": "2026-12-16T09:35:58+00:00"
   },
   "indicators": {
    "status": "ok",
    "reference_date": "2026-12-14",
    "record_count": 4613,
    "detail": null,
-   "collected_at": "2026-12-16T09:20:38+00:00",
+   "collected_at": "2026-12-16T09:35:58+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:20:38+00:00"
+   "last_successful_at": "2026-12-16T09:35:58+00:00"
   },
   "alerts": {
    "status": "ok",
    "reference_date": "2026-12-14",
-   "record_count": 10,
+   "record_count": 8,
    "detail": null,
-   "collected_at": "2026-12-16T09:20:38+00:00",
+   "collected_at": "2026-12-16T09:35:58+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:20:38+00:00"
+   "last_successful_at": "2026-12-16T09:35:58+00:00"
   },
   "daily_summary": {
    "status": "ok",
    "reference_date": "2026-12-14",
    "record_count": 11,
    "detail": null,
-   "collected_at": "2026-12-16T09:20:38+00:00",
+   "collected_at": "2026-12-16T09:35:59+00:00",
    "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:20:38+00:00"
+   "last_successful_at": "2026-12-16T09:35:59+00:00"
   },
   "recent_auctions": {
-   "status": "unavailable",
-   "reference_date": null,
-   "record_count": null,
-   "detail": "https://www.bcb.gov.br/api/conteudo/app/normativos/exibeoutrasnormas?p1=COMUNICADO&p2=46491 -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:37+00:00",
+   "status": "ok",
+   "reference_date": "2026-12-08",
+   "record_count": 53,
+   "detail": "1 venda(s) a vista após 2026-10-27",
+   "collected_at": "2026-12-16T09:35:57+00:00",
    "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-16T05:00:30+00:00"
+   "last_successful_at": "2026-12-16T09:35:57+00:00"
   }
  },
- "updated_at": "2026-12-16T09:20:38+00:00"
+ "updated_at": "2026-12-16T09:35:59+00:00"
 }
