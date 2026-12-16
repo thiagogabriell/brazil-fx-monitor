@@ -1,40 +1,40 @@
 {
  "sources": {
   "reserves_cash": {
-   "status": "unavailable",
-   "reference_date": "2026-12-14",
-   "record_count": null,
-   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13621/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:36+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:11+00:00"
+   "status": "ok",
+   "reference_date": "2026-12-15",
+   "record_count": 7019,
+   "detail": null,
+   "collected_at": "2026-12-16T20:14:52+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:14:52+00:00"
   },
   "reserves_liquidity": {
-   "status": "unavailable",
-   "reference_date": "2026-12-14",
-   "record_count": null,
-   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.13982/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:36+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T05:00:22+00:00"
+   "status": "ok",
+   "reference_date": "2026-12-15",
+   "record_count": 4761,
+   "detail": null,
+   "collected_at": "2026-12-16T20:15:03+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:15:03+00:00"
   },
   "exchange_rate_ptax": {
-   "status": "unavailable",
-   "reference_date": "2026-12-15",
-   "record_count": null,
-   "detail": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.1/dados?formato=json&dataInicial=01/01/1999&dataFinal=30/12/2007 -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:36+00:00",
-   "last_successful_reference_date": "2026-12-15",
-   "last_successful_at": "2026-12-16T04:59:55+00:00"
+   "status": "ok",
+   "reference_date": "2026-12-16",
+   "record_count": 7020,
+   "detail": null,
+   "collected_at": "2026-12-16T20:14:29+00:00",
+   "last_successful_reference_date": "2026-12-16",
+   "last_successful_at": "2026-12-16T20:14:29+00:00"
   },
   "exchange_rate_olinda": {
-   "status": "unavailable",
-   "reference_date": null,
-   "record_count": null,
-   "detail": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='11-25-2026'&@dataFinalCotacao='12-16-2026'&$format=json -> HTTP 403",
-   "collected_at": "2026-12-16T09:20:36+00:00",
-   "last_successful_reference_date": "2026-12-15",
-   "last_successful_at": "2026-12-16T04:59:56+00:00"
+   "status": "ok",
+   "reference_date": "2026-12-16",
+   "record_count": 16,
+   "detail": null,
+   "collected_at": "2026-12-16T20:14:37+00:00",
+   "last_successful_reference_date": "2026-12-16",
+   "last_successful_at": "2026-12-16T20:14:37+00:00"
   },
   "interventions": {
    "status": "ok",
@@ -74,49 +74,49 @@
   },
   "reconciliation": {
    "status": "ok",
-   "reference_date": "2026-12-14",
-   "record_count": 11778,
+   "reference_date": "2026-12-15",
+   "record_count": 11780,
    "detail": null,
-   "collected_at": "2026-12-16T09:35:58+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:35:58+00:00"
+   "collected_at": "2026-12-16T20:15:11+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:15:11+00:00"
   },
   "indicators": {
    "status": "ok",
-   "reference_date": "2026-12-14",
+   "reference_date": "2026-12-15",
    "record_count": 4613,
    "detail": null,
-   "collected_at": "2026-12-16T09:35:58+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:35:58+00:00"
+   "collected_at": "2026-12-16T20:15:12+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:15:12+00:00"
   },
   "alerts": {
    "status": "ok",
-   "reference_date": "2026-12-14",
-   "record_count": 8,
+   "reference_date": "2026-12-15",
+   "record_count": 3,
    "detail": null,
-   "collected_at": "2026-12-16T09:35:58+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:35:58+00:00"
+   "collected_at": "2026-12-16T20:15:12+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:15:12+00:00"
   },
   "daily_summary": {
    "status": "ok",
-   "reference_date": "2026-12-14",
+   "reference_date": "2026-12-15",
    "record_count": 11,
    "detail": null,
-   "collected_at": "2026-12-16T09:35:59+00:00",
-   "last_successful_reference_date": "2026-12-14",
-   "last_successful_at": "2026-12-16T09:35:59+00:00"
+   "collected_at": "2026-12-16T20:15:12+00:00",
+   "last_successful_reference_date": "2026-12-15",
+   "last_successful_at": "2026-12-16T20:15:12+00:00"
   },
   "recent_auctions": {
    "status": "ok",
    "reference_date": "2026-12-08",
    "record_count": 53,
    "detail": "1 venda(s) a vista após 2026-10-27",
-   "collected_at": "2026-12-16T09:35:57+00:00",
+   "collected_at": "2026-12-16T20:15:10+00:00",
    "last_successful_reference_date": "2026-12-08",
-   "last_successful_at": "2026-12-16T09:35:57+00:00"
+   "last_successful_at": "2026-12-16T20:15:10+00:00"
   }
  },
- "updated_at": "2026-12-16T09:35:59+00:00"
+ "updated_at": "2026-12-16T20:15:12+00:00"
 }
