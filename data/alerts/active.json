@@ -1,13 +1,13 @@
 {
  "schema": "alerts-active/v1",
- "generated_at": "2026-12-17T04:08:40+00:00",
+ "generated_at": "2026-12-17T17:11:31+00:00",
  "timezone": "America/Sao_Paulo",
  "thresholds": "padrao",
  "disclaimer": "Os limites são criterios configuráveis de monitoramento desta aplicação e não indicadores oficiais de crise.",
- "count": 2,
+ "count": 3,
  "by_severity": {
   "critica": 0,
-  "alta": 1,
+  "alta": 2,
   "atencao": 0,
   "info": 1
  },
@@ -27,8 +27,27 @@
    "page": "pages/transactions.html",
    "reference_date": "2026-11-24",
    "detected_date_sao_paulo": "2026-12-17",
-   "detected_time_sao_paulo": "01:08:40",
-   "detected_at_utc": "2026-12-17T04:08:40+00:00",
+   "detected_time_sao_paulo": "14:11:31",
+   "detected_at_utc": "2026-12-17T17:11:31+00:00",
+   "thresholds_used": "padrao"
+  },
+  {
+   "id": "reserves_drop_30d_above_2pct:2026-12-16",
+   "rule_key": "reserves_drop_30d_above_2pct",
+   "label": "Redução das reservas acima de 2% em 30 dias",
+   "indicator": "Variação das reservas em 30 dias",
+   "severity": "alta",
+   "unit": "%",
+   "observed_value": -2.0792,
+   "threshold": -2.0,
+   "comparison": "<=",
+   "description": "As reservas caíram -2.08% em 30 dias, de 2026-11-16 a 2026-12-16.",
+   "source": "SGS 13621 - reservas internacionais, conceito caixa",
+   "page": "pages/reserves.html",
+   "reference_date": "2026-12-16",
+   "detected_date_sao_paulo": "2026-12-17",
+   "detected_time_sao_paulo": "14:11:31",
+   "detected_at_utc": "2026-12-17T17:11:31+00:00",
    "thresholds_used": "padrao"
   },
   {
@@ -46,8 +65,8 @@
    "page": "pages/interventions.html",
    "reference_date": "2026-10-27",
    "detected_date_sao_paulo": "2026-12-17",
-   "detected_time_sao_paulo": "01:08:40",
-   "detected_at_utc": "2026-12-17T04:08:40+00:00",
+   "detected_time_sao_paulo": "14:11:31",
+   "detected_at_utc": "2026-12-17T17:11:31+00:00",
    "thresholds_used": "padrao",
    "official_url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46184"
   }
