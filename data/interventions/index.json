@@ -23,19 +23,19 @@
   "Não ha horário de execução por operação, apenas o horário de divulgação do comunicado e do anuncio.",
   "Quando o BCB publica linhas identicas em todos os campos não é possível distinguir duas operações iguais de uma repetição do registro; essas linhas ficam marcadas com 'ambiguous_duplicate'."
  ],
- "reference_date": "2026-10-27",
+ "reference_date": "2026-11-30",
  "first_date": "1999-01-22",
- "collected_at": "2026-12-10T11:18:41+00:00",
+ "collected_at": "2026-12-17T23:54:28+00:00",
  "statistics": {
-  "row_count": 10507,
-  "operation_count": 10507,
+  "row_count": 10546,
+  "operation_count": 10546,
   "unmapped": [],
   "ambiguous_duplicate_count": 2,
   "by_category": {
-   "spot_sale": 493,
+   "spot_sale": 494,
    "spot_purchase": 1506,
-   "sale_with_repurchase": 467,
-   "swap_traditional": 6917,
+   "sale_with_repurchase": 473,
+   "swap_traditional": 6949,
    "spot_sale_with_return": 37,
    "swap_reverse": 1031,
    "loan": 13,
@@ -43,9 +43,10 @@
    "repurchase_agreement": 15
   },
   "by_status": {
-   "liquidada": 9505,
-   "anunciada": 989,
-   "pendente_de_confirmacao": 13
+   "liquidada": 9531,
+   "anunciada": 990,
+   "pendente_de_confirmacao": 13,
+   "realizada": 12
   }
  },
  "categories": {
@@ -135,8 +136,8 @@
  "asset_class_by_modality": {
   "Títulos Soberanos (Global Bonds)": "Títulos soberanos (Global Bonds)"
  },
- "executed_count": 9505,
- "operation_count": 10507,
+ "executed_count": 9543,
+ "operation_count": 10546,
  "years": [
   {
    "year": 1999,
@@ -303,8 +304,8 @@
   {
    "year": 2026,
    "file": "data/interventions/by-year/2026.json",
-   "operation_count": 331,
-   "executed_count": 312
+   "operation_count": 370,
+   "executed_count": 350
   }
  ],
  "full_dataset_file": "data/interventions/operations.json",
@@ -6558,6 +6559,20 @@
   "2026-09-28": [
    "6738498ee65e6f60-1",
    "d4ed0eb28a9847dd-1"
+  ],
+  "2026-11-23": [
+   "021c745a1dd2b87f-1",
+   "bbba243de2ce6f11-1"
+  ],
+  "2026-11-24": [
+   "2b98b7836293690a-1"
+  ],
+  "2026-11-30": [
+   "9ed9f40ed4b7dcc2-1"
+  ],
+  "2026-12-02": [
+   "1b87f5faabbe3bd4-1",
+   "c07a54e999f9d62c-1"
   ]
  }
 }

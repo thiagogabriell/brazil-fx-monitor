@@ -1,6 +1,6 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-17T17:11:31+00:00",
+ "generated_at": "2026-12-17T23:54:34+00:00",
  "anchors": {
   "reserves": "2026-12-16",
   "interventions": "2026-12-08",
@@ -130,7 +130,7 @@
  "interventions": {
   "unit": "USD cents",
   "anchor_date": "2026-12-08",
-  "consolidated_until": "2026-10-27",
+  "consolidated_until": "2026-11-30",
   "covered_until": "2026-12-08",
   "coverage_note": "Os números vem do arquivo mensal consolidado do Banco Central até a data de consolidação e, dali em diante, dos comunicados que o Banco Central publica no mesmo dia do leilão, marcados como provisorios até o arquivo mensal alcanca-los.",
   "anchor_day": {
@@ -168,10 +168,10 @@
     "temporary_returned_usd_cents": 0,
     "swap_traditional_notional_usd_cents": 6775000000000,
     "swap_reverse_notional_usd_cents": 0,
-    "operation_count": 43,
+    "operation_count": 42,
     "sale_operation_count": 1,
     "days_with_direct_sale": 1,
-    "announced_without_result_count": 0
+    "announced_without_result_count": 1
    },
    "90": {
     "days": 90,
@@ -184,10 +184,10 @@
     "temporary_returned_usd_cents": 100000000000,
     "swap_traditional_notional_usd_cents": 14200000000000,
     "swap_reverse_notional_usd_cents": 200000000000,
-    "operation_count": 99,
+    "operation_count": 98,
     "sale_operation_count": 3,
     "days_with_direct_sale": 3,
-    "announced_without_result_count": 8
+    "announced_without_result_count": 9
    },
    "365": {
     "days": 365,
@@ -200,19 +200,19 @@
     "temporary_returned_usd_cents": 2455000000000,
     "swap_traditional_notional_usd_cents": 46340000000000,
     "swap_reverse_notional_usd_cents": 750000000000,
-    "operation_count": 385,
+    "operation_count": 384,
     "sale_operation_count": 8,
     "days_with_direct_sale": 8,
-    "announced_without_result_count": 19
+    "announced_without_result_count": 20
    }
   },
   "total_operations": 10560,
-  "executed_operations": 9505,
+  "executed_operations": 9543,
   "by_category": {
-   "spot_sale": 493,
+   "spot_sale": 494,
    "spot_purchase": 1506,
-   "sale_with_repurchase": 467,
-   "swap_traditional": 6917,
+   "sale_with_repurchase": 473,
+   "swap_traditional": 6949,
    "spot_sale_with_return": 37,
    "swap_reverse": 1031,
    "loan": 13,
@@ -220,20 +220,21 @@
    "repurchase_agreement": 15
   },
   "by_status": {
-   "liquidada": 9505,
-   "anunciada": 989,
-   "pendente_de_confirmacao": 13
+   "liquidada": 9531,
+   "anunciada": 990,
+   "pendente_de_confirmacao": 13,
+   "realizada": 12
   },
   "last_direct_sale": {
-   "id": "comunicado-354-2026",
+   "id": "2b98b7836293690a-1",
    "trade_date": "2026-11-19",
    "settlement_date": "2026-11-24",
    "accepted_usd_cents": 100000000000,
    "offered_usd_cents": null,
-   "modality": "Venda À vista",
+   "modality": "Mercado",
    "cut_rate": 5.86,
-   "communication_number": "46328",
-   "provisional": true
+   "communication_number": "46327",
+   "provisional": false
   },
   "last_operation": {
    "id": "comunicado-384-2026",
@@ -276,35 +277,35 @@
      "accepted_usd_cents": 50000000000
     },
     {
-     "id": "comunicado-352-2026",
+     "id": "bbba243de2ce6f11-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-11-23",
      "maturity_date": "2027-04-02",
      "accepted_usd_cents": 25000000000
     },
     {
-     "id": "comunicado-369-2026",
+     "id": "c07a54e999f9d62c-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-12-02",
      "maturity_date": "2027-04-02",
      "accepted_usd_cents": 50000000000
     },
     {
-     "id": "comunicado-353-2026",
+     "id": "021c745a1dd2b87f-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-11-23",
      "maturity_date": "2027-07-02",
      "accepted_usd_cents": 75000000000
     },
     {
-     "id": "comunicado-362-2026",
+     "id": "9ed9f40ed4b7dcc2-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-11-30",
      "maturity_date": "2027-07-02",
      "accepted_usd_cents": 200000000000
     },
     {
-     "id": "comunicado-370-2026",
+     "id": "1b87f5faabbe3bd4-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-12-02",
      "maturity_date": "2027-10-04",

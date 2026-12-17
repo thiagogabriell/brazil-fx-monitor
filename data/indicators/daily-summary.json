@@ -1,7 +1,7 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-17T21:29:02+00:00",
- "generated_at_sao_paulo": "2026-12-17T18:29:02-03:00",
+ "generated_at": "2026-12-17T23:54:35+00:00",
+ "generated_at_sao_paulo": "2026-12-17T20:54:35-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-17",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
@@ -36,7 +36,7 @@
   {
    "key": "last_sale",
    "title": "Última venda direta",
-   "text": "A última venda direta de dólares com resultado publicado ocorreu em 19 de novembro de 2026, no valor de US$ 1,00 bilhões, com liquidação em 24 de novembro de 2026 e modalidade Venda À vista. Comunicado 46328.",
+   "text": "A última venda direta de dólares com resultado publicado ocorreu em 19 de novembro de 2026, no valor de US$ 1,00 bilhões, com liquidação em 24 de novembro de 2026 e modalidade Mercado. Comunicado 46327.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
    "reference_date": "2026-11-19"
   },
