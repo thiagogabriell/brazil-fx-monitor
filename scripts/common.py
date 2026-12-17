@@ -127,6 +127,20 @@ def fetch_bytes(url: str, *, timeout: int = TIMEOUT_SECONDS) -> bytes:
             return payload
         except urllib.error.HTTPError as exc:
             last = exc
+            # O edge do Banco Central devolve 403 para faixas de datacenter de
+            # vez em quando, e o mesmo pedido passa minutos depois. Medido em
+            # 17/12/2026: as duas fontes de PTAX deram 403 no runner do GitHub
+            # e 200 na máquina de casa no mesmo minuto. Vale repetir, com
+            # espera maior, só para hosts do BCB; nos demais, 4xx é definitivo.
+            edge_do_bcb = exc.code == 403 and "bcb.gov.br" in url
+            if edge_do_bcb and attempt < MAX_ATTEMPTS:
+                espera = BACKOFF_BASE ** (attempt + 1) + random.uniform(0, 1.5)
+                log.warning(
+                    "GET %s -> HTTP 403 do edge do BCB; nova tentativa em %.1fs (tentativa %s)",
+                    url, espera, attempt,
+                )
+                time.sleep(espera)
+                continue
             # 4xx other than 429 will not be fixed by retrying.
             if exc.code != 429 and 400 <= exc.code < 500:
                 raise SourceUnavailable(f"{url} -> HTTP {exc.code}") from exc

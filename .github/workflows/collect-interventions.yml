@@ -32,10 +32,24 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          set -euo pipefail
-          python3 scripts/collect_interventions.py
-          python3 scripts/collect_announcements.py
-          python3 scripts/collect_recent_auctions.py
+          set -uo pipefail
+          # Uma fonte fora do ar não pode cancelar as outras. O Banco Central
+          # devolve 403 para o IP do GitHub de vez em quando (17/12/2026 foi a
+          # PTAX), e com `set -e` isso abortava a coleta inteira: reservas e
+          # comunicados, que são o que a página precisa, nem rodavam.
+          # Cada coletor preserva o último dado válido quando a fonte falha.
+          falhas=0
+          for script in collect_interventions collect_announcements collect_recent_auctions; do
+            echo "::group::$script"
+            python3 "scripts/$script.py" || { echo "$script falhou"; falhas=$((falhas+1)); }
+            echo "::endgroup::"
+          done
+          echo "coletores que falharam: $falhas"
+          # Só desiste se TODAS falharem: aí o problema é de rede, não de fonte.
+          if [ "$falhas" -ge 3 ]; then
+            echo "::error::todas as fontes falharam nesta execução" >&2
+            exit 1
+          fi
 
       - name: Processar e publicar
         id: process
