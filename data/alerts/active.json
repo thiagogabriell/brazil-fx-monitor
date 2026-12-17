@@ -1,37 +1,17 @@
 {
  "schema": "alerts-active/v1",
- "generated_at": "2026-12-16T20:15:12+00:00",
+ "generated_at": "2026-12-17T01:38:51+00:00",
  "timezone": "America/Sao_Paulo",
  "thresholds": "padrao",
  "disclaimer": "Os limites são criterios configuráveis de monitoramento desta aplicação e não indicadores oficiais de crise.",
- "count": 3,
+ "count": 2,
  "by_severity": {
   "critica": 0,
-  "alta": 2,
+  "alta": 1,
   "atencao": 0,
   "info": 1
  },
  "alerts": [
-  {
-   "id": "collection_failure:2026-10-01",
-   "rule_key": "collection_failure",
-   "label": "Falha na coleta de dados",
-   "indicator": "Status da última coleta",
-   "severity": "alta",
-   "unit": "status",
-   "observed_value": "unavailable",
-   "threshold": "ok",
-   "comparison": "!= ok",
-   "description": "A fonte 'exchange_flow' terminou com status 'unavailable'. https://api.bcb.gov.br/dados/serie/bcdata.sgs.22701/dados?formato=json&dataInicial=01/01/1995&dataFinal=30/12/2003 -> HTTP 403; https://api.bcb.gov.br/dados/serie/bcdata.sgs.22707/dados?formato=json&dataInicial=01/01/1995&dataFinal=30/12/2003 -> HTTP 403; https://api.bcb.gov.br/dados/serie/bcdata.sg",
-   "source": "Estado da coleta desta aplicação",
-   "page": "pages/sources.html",
-   "reference_date": "2026-10-01",
-   "detected_date_sao_paulo": "2026-12-16",
-   "detected_time_sao_paulo": "17:15:12",
-   "detected_at_utc": "2026-12-16T20:15:12+00:00",
-   "thresholds_used": "padrao",
-   "source_key": "exchange_flow"
-  },
   {
    "id": "direct_sale_day_above_1bn:2026-11-24",
    "rule_key": "direct_sale_day_above_1bn",
@@ -47,8 +27,8 @@
    "page": "pages/transactions.html",
    "reference_date": "2026-11-24",
    "detected_date_sao_paulo": "2026-12-16",
-   "detected_time_sao_paulo": "17:15:12",
-   "detected_at_utc": "2026-12-16T20:15:12+00:00",
+   "detected_time_sao_paulo": "22:38:51",
+   "detected_at_utc": "2026-12-17T01:38:51+00:00",
    "thresholds_used": "padrao"
   },
   {
@@ -66,8 +46,8 @@
    "page": "pages/interventions.html",
    "reference_date": "2026-10-27",
    "detected_date_sao_paulo": "2026-12-16",
-   "detected_time_sao_paulo": "17:15:12",
-   "detected_at_utc": "2026-12-16T20:15:12+00:00",
+   "detected_time_sao_paulo": "22:38:51",
+   "detected_at_utc": "2026-12-17T01:38:51+00:00",
    "thresholds_used": "padrao",
    "official_url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46184"
   }

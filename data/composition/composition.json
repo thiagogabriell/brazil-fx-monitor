@@ -163,8 +163,16 @@
   }
  ],
  "catalogue_survey": {
-  "checked": false,
-  "detail": "https://dadosabertos.bcb.gov.br/api/3/action/package_list -> HTTP 403"
+  "checked": true,
+  "catalogue_size": 4261,
+  "reserve_datasets_found": [
+   "13621-reservas-internacionais---conceito-caixa---total---diaria",
+   "13982-reservas-internacionais---conceito-liquidez---total---diaria",
+   "24026-ativo---derivativos-financeiros-exceto-reservas---estoque",
+   "estatisticas-do-str-sistema-de-transferencia-de-reservas"
+  ],
+  "composition_candidates_found": [],
+  "conclusion": "Nenhum conjunto de dados de composição das reservas foi encontrado no catalogo aberto do BCB."
  },
- "collected_at": "2026-12-16T09:20:37+00:00"
+ "collected_at": "2026-12-17T01:38:43+00:00"
 }
