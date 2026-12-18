@@ -1,6 +1,6 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-18T16:42:12+00:00",
+ "generated_at": "2026-12-18T23:55:14+00:00",
  "anchor_interventions": "2026-12-08",
  "anchor_reserves": "2026-12-17",
  "anchor_exchange_rate": "2026-12-18",
@@ -67,7 +67,7 @@
    "kind": "tendencia_observada",
    "detected": true,
    "evidence": [
-    "conta financeira de 3 meses: US$ -20103.7 milhões"
+    "conta financeira de 3 meses: US$ -13089.2 milhões"
    ],
    "detail": "Baseado no balanco de pagamentos mensal, não no fluxo cambial contratado, que não tem API publica. Saída liquida não é, por si, fuga de capital."
   },

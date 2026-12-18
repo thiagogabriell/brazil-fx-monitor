@@ -1,7 +1,7 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-18T21:03:26+00:00",
- "generated_at_sao_paulo": "2026-12-18T18:03:26-03:00",
+ "generated_at": "2026-12-18T23:55:14+00:00",
+ "generated_at_sao_paulo": "2026-12-18T20:55:14-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-18",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
@@ -9,7 +9,7 @@
   "reserves": "2026-12-17",
   "interventions": "2026-12-08",
   "exchange_rate": "2026-12-18",
-  "exchange_flow": "2026-10-01"
+  "exchange_flow": "2026-11-01"
  },
  "blocks": [
   {
@@ -57,9 +57,9 @@
   {
    "key": "flow",
    "title": "Fluxo mais recente",
-   "text": "O balanço de pagamentos mais recente é de 1 de outubro de 2026. A conta financeira dos três últimos meses publicados soma US$ -20.104 milhões. Os investimentos em carteira acumulam US$ -209 milhões em três meses. com 1 mês(es) negativo(s) em sequência. Esse indicador não é o fluxo cambial contratado semanal. que não tem API pública.",
+   "text": "O balanço de pagamentos mais recente é de 1 de novembro de 2026. A conta financeira dos três últimos meses publicados soma US$ -13.089 milhões. Os investimentos em carteira acumulam US$ -470 milhões em três meses. com 0 mês(es) negativo(s) em sequência. Esse indicador não é o fluxo cambial contratado semanal. que não tem API pública.",
    "source": "SGS 22864/22905/22969 (BCB)",
-   "reference_date": "2026-10-01"
+   "reference_date": "2026-11-01"
   },
   {
    "key": "reconciliation",
@@ -85,7 +85,7 @@
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 42.3 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 41.3 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
