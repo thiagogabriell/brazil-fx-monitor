@@ -1618,8 +1618,19 @@ def main() -> int:
     anchor_interventions = max(
         [consolidated_until] + ([covered_until] if covered_until else [])
     )
-    open_temporary = _open_temporary(operations, anchor_interventions)
-    swap_outstanding = _swap_outstanding(operations, anchor_interventions)
+    # "Quanto está emprestado agora" tem de ser medido na data mais recente em
+    # que dá para medir, que é a do saldo publicado, e não na âncora das
+    # operações. As duas costumam estar a dias de distância, e uma linha que
+    # liquidou nesse intervalo já saiu do caixa: medindo na âncora, o cartão
+    # dizia 7,50 bi enquanto a conferência logo abaixo dizia 9,50 bi na mesma
+    # tela. Uma liquidação futura não entra, porque _open_temporary só conta o
+    # que já liquidou até a data pedida.
+    balance_date = max(
+        [anchor_interventions]
+        + [s.last_date for s in reserves.values() if s.last_date]
+    )
+    open_temporary = _open_temporary(operations, balance_date)
+    swap_outstanding = _swap_outstanding(operations, balance_date)
 
     flow_summary = build_flow_summary(flow)
     effectiveness = build_effectiveness(operations, ptax)

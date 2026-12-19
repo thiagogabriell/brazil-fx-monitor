@@ -1,5 +1,5 @@
 {
- "score": 41.3,
+ "score": 41.6,
  "classification": {
   "band": [
    41,
@@ -374,10 +374,10 @@
      100
     ]
    ],
-   "observed_value": 2.1065,
-   "score": 45.89,
+   "observed_value": 2.6683,
+   "score": 50.57,
    "available": true,
-   "justification": "As operações temporárias em aberto somam 2.11% das reservas, o que vale 46 pontos."
+   "justification": "As operações temporárias em aberto somam 2.67% das reservas, o que vale 51 pontos."
   },
   {
    "key": "reserves_to_short_term_debt",
@@ -492,7 +492,7 @@
  "disclaimer": "Indicador experimental desta aplicação. Não é classificação oficial do Banco Central, não é previsão de crise e não é recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponível. Cada sub_score vem de uma função linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-18T23:55:14+00:00",
+ "generated_at": "2026-12-19T12:46:09+00:00",
  "reference_dates": {
   "reserves": "2026-12-17",
   "interventions": "2026-12-08",
@@ -509,7 +509,7 @@
   "brl_change_90d_pct": 10.1444,
   "financial_account_3m_usd_million": -13089.2,
   "persistence_after_intervention_pct": 39.87,
-  "open_temporary_vs_reserves_pct": 2.1065,
+  "open_temporary_vs_reserves_pct": 2.6683,
   "reserves_to_short_term_debt": null,
   "import_coverage_months": 13.732
  },

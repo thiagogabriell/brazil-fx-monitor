@@ -1,6 +1,6 @@
 {
  "schema": "indicator-summary/v1",
- "generated_at": "2026-12-18T23:55:14+00:00",
+ "generated_at": "2026-12-19T12:46:09+00:00",
  "anchors": {
   "reserves": "2026-12-17",
   "interventions": "2026-12-08",
@@ -244,9 +244,9 @@
    "accepted_usd_cents": 150000000000
   },
   "open_temporary": {
-   "as_of": "2026-12-08",
-   "count": 9,
-   "outstanding_usd_cents": 750000000000,
+   "as_of": "2026-12-17",
+   "count": 11,
+   "outstanding_usd_cents": 950000000000,
    "operations": [
     {
      "id": "482c13c17c0621db-1",
@@ -259,6 +259,13 @@
      "id": "6738498ee65e6f60-1",
      "category": "sale_with_repurchase",
      "settlement_date": "2026-09-28",
+     "maturity_date": "2027-02-02",
+     "accepted_usd_cents": 50000000000
+    },
+    {
+     "id": "comunicado-383-2026",
+     "category": "sale_with_repurchase",
+     "settlement_date": "2026-12-10",
      "maturity_date": "2027-02-02",
      "accepted_usd_cents": 50000000000
     },
@@ -310,12 +317,19 @@
      "settlement_date": "2026-12-02",
      "maturity_date": "2027-10-04",
      "accepted_usd_cents": 100000000000
+    },
+    {
+     "id": "comunicado-384-2026",
+     "category": "sale_with_repurchase",
+     "settlement_date": "2026-12-10",
+     "maturity_date": "2027-10-04",
+     "accepted_usd_cents": 150000000000
     }
    ],
    "note": "Saldo em aberto calculado pelas datas de liquidação e de vencimento publicadas. A fonte não reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
   "swap_outstanding": {
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-17",
    "traditional_notional_usd_cents": 9025000000000,
    "reverse_notional_usd_cents": 0,
    "traditional_contract_count": 59,

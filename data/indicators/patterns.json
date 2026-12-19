@@ -1,6 +1,6 @@
 {
  "schema": "patterns/v1",
- "generated_at": "2026-12-18T23:55:14+00:00",
+ "generated_at": "2026-12-19T12:46:09+00:00",
  "anchor_interventions": "2026-12-08",
  "anchor_reserves": "2026-12-17",
  "anchor_exchange_rate": "2026-12-18",
@@ -87,8 +87,8 @@
    "kind": "fato_confirmado",
    "detected": true,
    "evidence": [
-    "9 operação(oes) em aberto em 2026-12-08",
-    "equivalente a 2.1065% das reservas"
+    "11 operação(oes) em aberto em 2026-12-17",
+    "equivalente a 2.6683% das reservas"
    ],
    "detail": "Saldo em aberto calculado pelas datas de liquidação e de vencimento publicadas. A fonte não reflete pre-pagamentos, portanto este saldo e um limite superior."
   },
