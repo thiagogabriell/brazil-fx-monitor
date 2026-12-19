@@ -157,6 +157,22 @@ body.simple {
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
+/* Quando o BC passa dias sem operar, a tabela fica igual e parece travada.
+   Esta frase diz, com data, que não houve operação e que a consulta aconteceu. */
+.quiet-note {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 68ch;
+}
+.quiet-note strong { color: var(--text); }
+.quiet-note[hidden] { display: none; }
+
 .day-controls__count {
   margin: 0 0 10px;
   font-size: 12px;

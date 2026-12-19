@@ -669,16 +669,40 @@ def test_the_communication_parser_reproduces_the_official_monthly_file(
     for date, items in sorted(by_date.items()):
         if date not in monthly:
             continue
+        entries = [e for e in cra.parse_auctions(items).values() if e["parsed"]]
+        # Os dois lados precisam aplicar a MESMA regra. O arquivo mensal marca
+        # um leilão sem proposta aceita como counts_as_executed=False, e o laço
+        # acima já o descartou; o lado dos comunicados tem de descartar o mesmo,
+        # senão a comparação acusa divergência onde as fontes concordam.
         parsed = [
             (entry["category"], entry["accepted_usd_cents"], entry["maturity_date"])
-            for entry in cra.parse_auctions(items).values()
-            if entry["parsed"]
+            for entry in entries
+            if (entry["accepted_usd_cents"] or 0) > 0
         ]
         if not parsed:
             continue
         assert sorted(parsed) == sorted(monthly[date]), (
             f"{date}: comunicados {sorted(parsed)} != arquivo mensal "
             f"{sorted(monthly[date])}"
+        )
+
+        # E têm de concordar também sobre QUAIS leilões não tiveram proposta
+        # aceita: é isso que prova que o parser leu o resultado, e não que ele
+        # simplesmente ignorou a linha.
+        sem_proposta = sorted(
+            (e["category"], e["maturity_date"]) for e in entries
+            if (e["accepted_usd_cents"] or 0) == 0
+        )
+        oficiais_sem_proposta = sorted(
+            (o["category"], o["maturity_date"])
+            for o in operations_document["operations"]
+            if o["trade_date"] == date
+            and not o["counts_as_executed"]
+            and (o["volume_accepted_usd_cents"] or 0) == 0
+        )
+        assert sem_proposta == oficiais_sem_proposta, (
+            f"{date}: leilões sem proposta aceita divergem, comunicados "
+            f"{sem_proposta} != arquivo mensal {oficiais_sem_proposta}"
         )
         compared += 1
 

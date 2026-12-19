@@ -405,6 +405,8 @@ window.PAGE = (() => {
         + (hiddenSwap ? ` ${plural(hiddenSwap, 'dia', 'dias')} só com swap ${hiddenSwap === 1 ? 'está escondido' : 'estão escondidos'}: desmarque para ver.` : '')
       : `${plural(rows.length, 'dia útil', 'dias úteis')} ${period}, do mais recente para o mais antigo.`;
 
+    pintarSilencio(days);
+
     document.getElementById('table-caption').textContent = onlyOps
       ? `Dias com venda ou empréstimo de dólar pelo Banco Central, ${period}`
       : `Operações do Banco Central e saldo das reservas, ${period}`;
@@ -417,6 +419,30 @@ window.PAGE = (() => {
       button.classList.toggle('btn--active', on);
       button.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+  }
+
+  /** Dia parado não é página parada. Quando o Banco Central passa dias sem
+   * vender nem emprestar, a tabela fica idêntica e parece travada, então a
+   * página diz em uma frase o que está acontecendo, com as duas datas: a do
+   * último movimento e a do último saldo publicado. */
+  function pintarSilencio(days) {
+    const elemento = document.getElementById('quiet-note');
+    if (!elemento) return;
+    const comDinheiro = days.filter((d) => (d.sold_usd_cents || 0) > 0 || (d.lent_usd_cents || 0) > 0);
+    const ultimo = comDinheiro[comDinheiro.length - 1];
+    const dias = ultimo ? BFX.daysBetween(ultimo.date, BFX.todaySaoPaulo()) : null;
+    if (!ultimo || dias < 2) { elemento.hidden = true; return; }
+
+    const saldo = statement.days[statement.days.length - 1];
+    elemento.hidden = false;
+    elemento.innerHTML =
+      `<strong>Nenhuma venda nem empréstimo desde ${BFX.date(ultimo.date)}</strong>, `
+      + `${whenPhrase(ultimo.date)}. A página continua consultando o Banco Central `
+      + 'a cada minuto; é que não houve leilão de câmbio nesse período.'
+      + (saldo
+        ? ` O saldo das reservas segue mudando sozinho: o último publicado é de `
+          + `${BFX.date(saldo.date)}, ${BFX.usd(saldo.closing_usd)}.`
+        : '');
   }
 
   /** A unidade vive no cabecalho, para a celula poder ser so o numero. */
