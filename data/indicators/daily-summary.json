@@ -1,9 +1,9 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-19T00:50:22+00:00",
- "generated_at_sao_paulo": "2026-12-18T21:50:22-03:00",
+ "generated_at": "2026-12-21T00:38:04+00:00",
+ "generated_at_sao_paulo": "2026-12-20T21:38:04-03:00",
  "timezone": "America/Sao_Paulo",
- "date_sao_paulo": "2026-12-18",
+ "date_sao_paulo": "2026-12-20",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
   "reserves": "2026-12-17",
@@ -43,7 +43,7 @@
   {
    "key": "temporary_and_swaps",
    "title": "Operações temporárias e swaps",
-   "text": "Há 9 operação(ões) temporária(s) em aberto, somando US$ 7,50 bilhões. Essas operações têm recompra contratada e não são consumo permanente das reservas. O estoque nocional de swaps cambiais tradicionais é de US$ 90,25 bilhões e o de swaps reversos é de US$ 0. Valor nocional de swap não é dólar retirado das reservas.",
+   "text": "Há 11 operação(ões) temporária(s) em aberto, somando US$ 9,50 bilhões. Essas operações têm recompra contratada e não são consumo permanente das reservas. O estoque nocional de swaps cambiais tradicionais é de US$ 90,25 bilhões e o de swaps reversos é de US$ 0. Valor nocional de swap não é dólar retirado das reservas.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
    "reference_date": "2026-12-08"
   },
@@ -85,13 +85,13 @@
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 41.3 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 41.6 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
  ],
  "pending_information": [
-  "O saldo das reservas de 18 de dezembro de 2026 ainda não foi publicado; o último disponível é de 17 de dezembro de 2026.",
+  "O saldo das reservas de 20 de dezembro de 2026 ainda não foi publicado; o último disponível é de 17 de dezembro de 2026.",
   "As atuações no mercado de câmbio posteriores a 8 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
