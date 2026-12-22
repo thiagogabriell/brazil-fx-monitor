@@ -1,6 +1,6 @@
 {
  "schema": "reserves-index/v1",
- "generated_at": "2026-12-21T20:10:20+00:00",
+ "generated_at": "2026-12-22T17:56:21+00:00",
  "concepts": [
   {
    "key": "cash",
@@ -8,8 +8,8 @@
    "description": "Reservas internacionais no conceito caixa: ativos de reserva disponíveis, sem considerar compromissos de curto prazo em moeda estrangeira.",
    "file": "data/reserves/cash.json",
    "available": true,
-   "reference_date": "2026-12-18",
-   "observation_count": 7022,
+   "reference_date": "2026-12-21",
+   "observation_count": 7023,
    "sgs_code": 13621
   },
   {
@@ -18,8 +18,8 @@
    "description": "Reservas internacionais no conceito liquidez: inclui a posição de liquidez em moeda estrangeira, portanto não é comparável nem somável ao conceito caixa.",
    "file": "data/reserves/liquidity.json",
    "available": true,
-   "reference_date": "2026-12-18",
-   "observation_count": 4764,
+   "reference_date": "2026-12-21",
+   "observation_count": 4765,
    "sgs_code": 13982
   }
  ],
