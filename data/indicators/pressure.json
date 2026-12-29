@@ -1,12 +1,12 @@
 {
- "score": 40.6,
+ "score": 42.9,
  "classification": {
   "band": [
-   81,
-   100
+   41,
+   60
   ],
-  "label": "Pressao critica",
-  "key": "critical"
+  "label": "Pressao elevada",
+  "key": "elevated"
  },
  "coverage_pct": 100.0,
  "minimum_coverage_pct": 60.0,
@@ -45,10 +45,10 @@
      100
     ]
    ],
-   "observed_value": -2.1019,
-   "score": 68.37,
+   "observed_value": -1.6305,
+   "score": 60.51,
    "available": true,
-   "justification": "As reservas variaram -2.10% em 30 dias. A escala atribui 68 pontos a essa variação."
+   "justification": "As reservas variaram -1.63% em 30 dias. A escala atribui 61 pontos a essa variação."
   },
   {
    "key": "reserves_change_90d_pct",
@@ -82,10 +82,10 @@
      100
     ]
    ],
-   "observed_value": -2.5131,
-   "score": 55.13,
+   "observed_value": -2.4395,
+   "score": 53.99,
    "available": true,
-   "justification": "As reservas variaram -2.51% em 90 dias, equivalente a 55 pontos."
+   "justification": "As reservas variaram -2.44% em 90 dias, equivalente a 54 pontos."
   },
   {
    "key": "direct_sale_days_30d",
@@ -156,8 +156,8 @@
      100
     ]
    ],
-   "observed_value": 0.8443,
-   "score": 39.81,
+   "observed_value": 0.8427,
+   "score": 39.76,
    "available": true,
    "justification": "As vendas diretas de 90 dias somam 0.84% das reservas atuais, o que vale 40 pontos."
   },
@@ -230,10 +230,10 @@
      100
     ]
    ],
-   "observed_value": -3.0628,
-   "score": 3.87,
+   "observed_value": 2.2749,
+   "score": 32.29,
    "available": true,
-   "justification": "A PTAX variou -3.06% em 30 dias, o que vale 4 pontos."
+   "justification": "A PTAX variou +2.27% em 30 dias, o que vale 32 pontos."
   },
   {
    "key": "brl_change_90d_pct",
@@ -267,10 +267,10 @@
      100
     ]
    ],
-   "observed_value": 9.2093,
-   "score": 50.03,
+   "observed_value": 8.5951,
+   "score": 47.84,
    "available": true,
-   "justification": "A PTAX variou +9.21% em 90 dias, o que vale 50 pontos."
+   "justification": "A PTAX variou +8.60% em 90 dias, o que vale 48 pontos."
   },
   {
    "key": "financial_account_3m_usd_million",
@@ -374,8 +374,8 @@
      100
     ]
    ],
-   "observed_value": 2.6736,
-   "score": 50.61,
+   "observed_value": 2.6685,
+   "score": 50.57,
    "available": true,
    "justification": "As operações temporárias em aberto somam 2.67% das reservas, o que vale 51 pontos."
   },
@@ -444,8 +444,8 @@
      100
     ]
    ],
-   "observed_value": 13.704,
-   "score": 39.32,
+   "observed_value": 13.73,
+   "score": 39.23,
    "available": true,
    "justification": "As reservas cobrem 13.7 meses de importações, o que vale 39 pontos."
   }
@@ -492,26 +492,26 @@
  "disclaimer": "Indicador experimental desta aplicação. Não é classificação oficial do Banco Central, não é previsão de crise e não é recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponível. Cada sub_score vem de uma função linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-25T00:46:52+00:00",
+ "generated_at": "2026-12-29T03:14:53+00:00",
  "reference_dates": {
-  "reserves": "2026-12-23",
+  "reserves": "2026-12-24",
   "interventions": "2026-12-08",
-  "exchange_rate": "2026-12-24",
+  "exchange_rate": "2026-12-28",
   "exchange_flow": "2026-11-01"
  },
  "observed_values": {
-  "reserves_change_30d_pct": -2.1019,
-  "reserves_change_90d_pct": -2.5131,
+  "reserves_change_30d_pct": -1.6305,
+  "reserves_change_90d_pct": -2.4395,
   "direct_sale_days_30d": 1.0,
-  "sold_vs_reserves_90d_pct": 0.8443,
+  "sold_vs_reserves_90d_pct": 0.8427,
   "intervention_acceleration_ratio": 1.0,
-  "brl_change_30d_pct": -3.0628,
-  "brl_change_90d_pct": 9.2093,
+  "brl_change_30d_pct": 2.2749,
+  "brl_change_90d_pct": 8.5951,
   "financial_account_3m_usd_million": -13089.2,
   "persistence_after_intervention_pct": 39.87,
-  "open_temporary_vs_reserves_pct": 2.6736,
+  "open_temporary_vs_reserves_pct": 2.6685,
   "reserves_to_short_term_debt": null,
-  "import_coverage_months": 13.704
+  "import_coverage_months": 13.73
  },
  "history": [
   {
