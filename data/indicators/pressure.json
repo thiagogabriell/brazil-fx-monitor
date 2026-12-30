@@ -1,12 +1,12 @@
 {
- "score": 43.0,
+ "score": 35.2,
  "classification": {
   "band": [
-   41,
-   60
+   21,
+   40
   ],
-  "label": "Pressao elevada",
-  "key": "elevated"
+  "label": "Atencao",
+  "key": "attention"
  },
  "coverage_pct": 100.0,
  "minimum_coverage_pct": 60.0,
@@ -119,10 +119,10 @@
      100
     ]
    ],
-   "observed_value": 1.0,
-   "score": 20.0,
+   "observed_value": 0.0,
+   "score": 0.0,
    "available": true,
-   "justification": "Houve venda direta de dólares em 1 dia(s) nos últimos 30 dias cobertos pela fonte, o que vale 20 pontos."
+   "justification": "Houve venda direta de dólares em 0 dia(s) nos últimos 30 dias cobertos pela fonte, o que vale 0 pontos."
   },
   {
    "key": "sold_vs_reserves_90d_pct",
@@ -156,10 +156,10 @@
      100
     ]
    ],
-   "observed_value": 0.8439,
-   "score": 39.8,
+   "observed_value": 0.2813,
+   "score": 21.04,
    "available": true,
-   "justification": "As vendas diretas de 90 dias somam 0.84% das reservas atuais, o que vale 40 pontos."
+   "justification": "As vendas diretas de 90 dias somam 0.28% das reservas atuais, o que vale 21 pontos."
   },
   {
    "key": "intervention_acceleration_ratio",
@@ -193,10 +193,10 @@
      100
     ]
    ],
-   "observed_value": 1.0,
-   "score": 35.0,
+   "observed_value": 0.0,
+   "score": 0.0,
    "available": true,
-   "justification": "A venda direta dos últimos 30 dias equivale a 1.00 vez(es) a média mensal dos 90 dias anteriores, o que vale 35 pontos."
+   "justification": "A venda direta dos últimos 30 dias equivale a 0.00 vez(es) a média mensal dos 90 dias anteriores, o que vale 0 pontos."
   },
   {
    "key": "brl_change_30d_pct",
@@ -492,19 +492,19 @@
  "disclaimer": "Indicador experimental desta aplicação. Não é classificação oficial do Banco Central, não é previsão de crise e não é recomendacao financeira.",
  "formula": "score = soma(sub_score_i * peso_i) / soma(peso_i), apenas sobre os componentes com dado disponível. Cada sub_score vem de uma função linear por partes com pontos de quebra declarados.",
  "schema": "pressure-index/v1",
- "generated_at": "2026-12-30T18:23:59+00:00",
+ "generated_at": "2026-12-30T23:57:03+00:00",
  "reference_dates": {
   "reserves": "2026-12-29",
-  "interventions": "2026-12-08",
+  "interventions": "2026-12-30",
   "exchange_rate": "2026-12-30",
   "exchange_flow": "2026-11-01"
  },
  "observed_values": {
   "reserves_change_30d_pct": -1.8827,
   "reserves_change_90d_pct": -2.0228,
-  "direct_sale_days_30d": 1.0,
-  "sold_vs_reserves_90d_pct": 0.8439,
-  "intervention_acceleration_ratio": 1.0,
+  "direct_sale_days_30d": 0.0,
+  "sold_vs_reserves_90d_pct": 0.2813,
+  "intervention_acceleration_ratio": 0.0,
   "brl_change_30d_pct": 2.2828,
   "brl_change_90d_pct": 9.0036,
   "financial_account_3m_usd_million": -13089.2,

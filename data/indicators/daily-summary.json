@@ -1,13 +1,13 @@
 {
  "schema": "daily-summary/v1",
- "generated_at": "2026-12-30T18:24:00+00:00",
- "generated_at_sao_paulo": "2026-12-30T15:24:00-03:00",
+ "generated_at": "2026-12-30T23:57:04+00:00",
+ "generated_at_sao_paulo": "2026-12-30T20:57:04-03:00",
  "timezone": "America/Sao_Paulo",
  "date_sao_paulo": "2026-12-30",
  "method": "Texto gerado por regras determinísticas sobre os dados coletados. Nenhum modelo de linguagem e nenhum serviço pago é utilizado.",
  "anchors": {
   "reserves": "2026-12-29",
-  "interventions": "2026-12-08",
+  "interventions": "2026-12-30",
   "exchange_rate": "2026-12-30",
   "exchange_flow": "2026-11-01"
  },
@@ -29,9 +29,9 @@
   {
    "key": "interventions",
    "title": "Intervenções confirmadas",
-   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 8 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 1,00 bilhões em 30 dias, US$ 3,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
+   "text": "A fonte oficial de atuações no mercado de câmbio está publicada até 30 de dezembro de 2026. Nessa base, as vendas diretas de dólares somam US$ 0 em 7 dias, US$ 0 em 30 dias, US$ 1,00 bilhões em 90 dias e US$ 8,00 bilhões em 365 dias. As compras diretas no mesmo período de 365 dias somam US$ 0, o que deixa um saldo líquido de US$ -8,00 bilhões.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-08"
+   "reference_date": "2026-12-30"
   },
   {
    "key": "last_sale",
@@ -45,7 +45,7 @@
    "title": "Operações temporárias e swaps",
    "text": "Há 11 operação(ões) temporária(s) em aberto, somando US$ 9,50 bilhões. Essas operações têm recompra contratada e não são consumo permanente das reservas. O estoque nocional de swaps cambiais tradicionais é de US$ 90,25 bilhões e o de swaps reversos é de US$ 0. Valor nocional de swap não é dólar retirado das reservas.",
    "source": "Histórico de atuações no mercado de câmbio (BCB)",
-   "reference_date": "2026-12-08"
+   "reference_date": "2026-12-30"
   },
   {
    "key": "exchange_rate",
@@ -71,28 +71,28 @@
   {
    "key": "patterns",
    "title": "Padrões identificados",
-   "text": "Padrões identificados: Aumento na frequência de vendas diretas de dólares; Redução acelerada das reservas; Desvalorização persistente do real; Saída liquida persistente de dólares; Aumento de operações temporárias em aberto; Aproximação do menor saldo dos últimos 12 meses.",
+   "text": "Padrões identificados: Redução acelerada das reservas; Desvalorização persistente do real; Saída liquida persistente de dólares; Aumento de operações temporárias em aberto; Aproximação do menor saldo dos últimos 12 meses.",
    "source": "Análise desta aplicação",
    "reference_date": "2026-12-29"
   },
   {
    "key": "alerts",
    "title": "Alertas",
-   "text": "2 alerta(s) ativo(s) com os limites padrão: Venda direta acima de US$ 1 bilhão em um dia; Novo comunicado sobre intervenção.",
+   "text": "1 alerta(s) ativo(s) com os limites padrão: Novo comunicado sobre intervenção.",
    "source": "Central de alertas desta aplicação",
    "reference_date": null
   },
   {
    "key": "pressure",
    "title": "Indicador de pressão cambial",
-   "text": "O indicador experimental de pressão cambial está em 43.0 pontos, faixa \"Pressao elevada\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
+   "text": "O indicador experimental de pressão cambial está em 35.2 pontos, faixa \"Atencao\", com 100.0% de cobertura dos componentes. É uma metodologia desta aplicação, não uma classificação oficial do Banco Central.",
    "source": "Metodologia desta aplicação",
    "reference_date": null
   }
  ],
  "pending_information": [
   "O saldo das reservas de 30 de dezembro de 2026 ainda não foi publicado; o último disponível é de 29 de dezembro de 2026.",
-  "As atuações no mercado de câmbio posteriores a 8 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
+  "As atuações no mercado de câmbio posteriores a 30 de dezembro de 2026 ainda não foram publicadas, porque a fonte é atualizada mensalmente.",
   "A composição das reservas por moeda e por classe de ativo não é publicada em API pelo Banco Central."
  ],
  "headline": "Reservas em US$ 355,48 bilhões (-0,10% no dia) e PTAX em R$ 5,6768 (-0,05%)."
