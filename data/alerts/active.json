@@ -1,6 +1,6 @@
 {
  "schema": "alerts-active/v1",
- "generated_at": "2027-01-01T01:41:16+00:00",
+ "generated_at": "2027-01-01T02:01:39+00:00",
  "timezone": "America/Sao_Paulo",
  "thresholds": "padrao",
  "disclaimer": "Os limites são criterios configuráveis de monitoramento desta aplicação e não indicadores oficiais de crise.",
@@ -27,8 +27,8 @@
    "page": "pages/interventions.html",
    "reference_date": "2026-11-30",
    "detected_date_sao_paulo": "2026-12-31",
-   "detected_time_sao_paulo": "22:41:16",
-   "detected_at_utc": "2027-01-01T01:41:16+00:00",
+   "detected_time_sao_paulo": "23:01:39",
+   "detected_at_utc": "2027-01-01T02:01:39+00:00",
    "thresholds_used": "padrao",
    "official_url": "https://www.bcb.gov.br/estabilidadefinanceira/exibenormativo?tipo=Comunicado&numero=46382"
   }
