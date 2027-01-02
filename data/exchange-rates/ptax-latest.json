@@ -4,18 +4,12 @@
  "timezone": "America/Sao_Paulo",
  "source": {
   "name": "BCB Olinda - servico PTAX (OData v1)",
-  "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='12-10-2026'&@dataFinalCotacao='12-31-2026'&$format=json",
+  "endpoint": "https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='12-11-2026'&@dataFinalCotacao='01-01-2027'&$format=json",
   "entity_set": "CotacaoDolarPeriodo"
  },
  "reference_date": "2026-12-31",
- "collected_at": "2027-01-01T01:40:40+00:00",
+ "collected_at": "2027-01-02T01:41:35+00:00",
  "bulletins": [
-  {
-   "date": "2026-12-10",
-   "published_at_sao_paulo": "2026-12-10 13:06:31.34112",
-   "buy": 5.7338,
-   "sell": 5.7344
-  },
   {
    "date": "2026-12-11",
    "published_at_sao_paulo": "2026-12-11 13:09:20.232493",
